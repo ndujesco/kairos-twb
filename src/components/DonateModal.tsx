@@ -7,6 +7,7 @@ import { naira } from "@/lib/format";
 import { SHOW_SIMULATED } from "@/lib/simulated";
 import NavIcon from "./NavIcon";
 import KairosMark from "./KairosMark";
+import NoPersonalAccounts from "./NoPersonalAccounts";
 
 const PRESETS = [1000, 2000, 5000, 7000, 10000, 25000];
 
@@ -297,6 +298,8 @@ export default function DonateModal({
                 <dd className="amount text-[20px] font-semibold">{naira(finalAmount)}</dd>
               </div>
             </dl>
+
+            <NoPersonalAccounts where="transfer" className="mt-4" />
 
             <button
               onClick={confirmPayment}

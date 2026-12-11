@@ -48,6 +48,7 @@ Scale in use: 12.5 (fine print), 13 (`text-meta`), 14 to 15 (body and controls),
 
 - **Budget strip** (`components/BudgetStrip.tsx`). One segment per published budget line, sized by amount. Green is spent; hatched ochre is escrow poured into the unpaid lines in published order; the rest is still needed. It replaces cover images and progress bars.
 - **Receipt slip** (`.receipt-edge`). A torn bottom edge, tabular figures and a dashed rule above the total. Used for alerts, the Remita receipt and the cause page receipts. It is the only place the product looks like paper.
+- **Safety note** (`components/NoPersonalAccounts.tsx`). "Do not send money to a personal account." Shown to givers beside the Give button on every cause page and on the bank-transfer step. A shield and a hairline box, not a red banner: it is guidance, and red is kept for errors.
 - **The hourglass** (`KairosMark`, `sand`). Held sand above, paid sand below. It doubles as the loading mark (`animate-breathe`).
 
 ## Motion

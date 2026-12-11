@@ -15,6 +15,7 @@ import VerifiedBadge from "@/components/VerifiedBadge";
 import BudgetStrip from "@/components/BudgetStrip";
 import NavIcon from "@/components/NavIcon";
 import CauseActions from "./CauseActions";
+import NoPersonalAccounts from "@/components/NoPersonalAccounts";
 import EvidenceViewer from "@/components/EvidenceViewer";
 import EvidenceUpload from "@/components/EvidenceUpload";
 import CommentForm from "./CommentForm";
@@ -195,6 +196,7 @@ export default async function CausePage(props: {
           guest={!viewer}
           isOwner={isOwner}
         />
+        {!isOwner && <NoPersonalAccounts where="cause" className="mt-4" />}
       </section>
 
       {/* the published budget */}

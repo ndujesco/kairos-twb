@@ -16,6 +16,7 @@ const PATHS: Record<string, string> = {
   Lock: "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13z",
   Send: "M4 12 20 4l-4 16-4.5-6.5zM11.5 13.5 20 4",
   Flag: "M5 21V4.5M5 5h11l-2 4 2 4H5",
+  Shield: "M12 3.5 19 6v5.5c0 4.3-2.9 7.9-7 9-4.1-1.1-7-4.7-7-9V6zM9 12l2.2 2.2L15.5 10",
 };
 
 export default function NavIcon({
