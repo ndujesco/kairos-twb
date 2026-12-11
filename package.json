@@ -1,0 +1,47 @@
+{
+  "name": "kairos-twb",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "seed": "node --env-file=.env.local scripts/seed.mjs",
+    "accounts:passwords": "node --env-file=.env.local scripts/reset-account-passwords.mjs",
+    "demo:reset": "node scripts/demo-reset.mjs",
+    "demo:record": "node scripts/demo-reset.mjs --recording",
+    "demo:clean": "node scripts/demo-clean.mjs",
+    "demo:prep": "node scripts/prep-ugo-cause.mjs",
+    "demo:verify": "node --env-file=.env.local scripts/verify-demo-flow.mjs",
+    "snapshot:save": "node scripts/snapshot-save.mjs",
+    "snapshot:restore": "node scripts/snapshot-restore.mjs",
+    "snapshot:verify": "node scripts/snapshot-verify.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "stage": "bash scripts/stage.sh",
+    "test:interview": "node scripts/verify-interview-context.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.109.1",
+    "cloudinary": "^2.11.0",
+    "mongoose": "^9.7.3",
+    "next": "16.2.10",
+    "nodemailer": "^10.0.16",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

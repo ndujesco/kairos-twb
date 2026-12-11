@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+/*
+ * Kairos, TWB edition. The design system in one place; DESIGN.md explains why.
+ *
+ * Colour is spent on one thing: the state of money.
+ *   held  (ochre)  money sitting in escrow, the sand in the hourglass
+ *   paid  (green)  money that has reached a named provider
+ *   indigo         something you can press (adire indigo, the Lagos dyed cloth)
+ * Everything else is ink on paper.
+ */
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --wash: #f3f4f8;
+  --ink: #141830;
+  --ink-2: #474d6b;
+  --muted: #676d8c;
+  --line: #e2e4ed;
+  --line-strong: #c8cbdb;
+
+  --indigo: #2a3b8f;
+  --indigo-hover: #22317a;
+  --on-indigo: #ffffff;
+  --indigo-wash: #eceef8;
+
+  --held: #b97509;
+  --held-ink: #8a5503;
+  --held-wash: #fbf2e1;
+  --held-stripe: rgba(255, 255, 255, 0.26);
+
+  --paid: #0b7a50;
+  --paid-ink: #08643f;
+  --paid-wash: #e3f2eb;
+
+  --alert: #b42318;
+  --alert-wash: #fdecea;
+
+  --scrim: rgba(20, 24, 48, 0.42);
+  --lift: 0 1px 2px rgba(20, 24, 48, 0.06), 0 8px 24px -12px rgba(20, 24, 48, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0e1124;
+    --wash: #161a31;
+    --ink: #eceef7;
+    --ink-2: #b8bcd2;
+    --muted: #8f94ae;
+    --line: #252a47;
+    --line-strong: #363c5e;
+
+    --indigo: #a9b5ff;
+    --indigo-hover: #c2cbff;
+    --on-indigo: #0e1124;
+    --indigo-wash: #1c2247;
+
+    --held: #e6a23c;
+    --held-ink: #f0b85e;
+    --held-wash: #2a2115;
+    --held-stripe: rgba(14, 17, 36, 0.28);
+
+    --paid: #3fbf8a;
+    --paid-ink: #62d2a3;
+    --paid-wash: #10291f;
+
+    --alert: #ff8a80;
+    --alert-wash: #33171a;
+
+    --scrim: rgba(4, 6, 16, 0.6);
+    --lift: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0e1124;
+  --wash: #161a31;
+  --ink: #eceef7;
+  --ink-2: #b8bcd2;
+  --muted: #8f94ae;
+  --line: #252a47;
+  --line-strong: #363c5e;
+
+  --indigo: #a9b5ff;
+  --indigo-hover: #c2cbff;
+  --on-indigo: #0e1124;
+  --indigo-wash: #1c2247;
+
+  --held: #e6a23c;
+  --held-ink: #f0b85e;
+  --held-wash: #2a2115;
+  --held-stripe: rgba(14, 17, 36, 0.28);
+
+  --paid: #3fbf8a;
+  --paid-ink: #62d2a3;
+  --paid-wash: #10291f;
+
+  --alert: #ff8a80;
+  --alert-wash: #33171a;
+
+  --scrim: rgba(4, 6, 16, 0.6);
+  --lift: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-wash: var(--wash);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-indigo: var(--indigo);
+  --color-indigo-hover: var(--indigo-hover);
+  --color-on-indigo: var(--on-indigo);
+  --color-indigo-wash: var(--indigo-wash);
+  --color-held: var(--held);
+  --color-held-ink: var(--held-ink);
+  --color-held-wash: var(--held-wash);
+  --color-paid: var(--paid);
+  --color-paid-ink: var(--paid-ink);
+  --color-paid-wash: var(--paid-wash);
+  --color-alert: var(--alert);
+  --color-alert-wash: var(--alert-wash);
+
+  /* Elms Sans carries what Kairos records: amounts, names, controls.
+     Literata carries what people say in their own words. */
+  --font-sans: var(--font-record), ui-sans-serif, system-ui, sans-serif;
+  --font-record: var(--font-record);
+  --font-voice: var(--font-voice-face), Georgia, serif;
+
+  --radius-chip: 4px;
+  --radius-panel: 10px;
+
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.25rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.45rem;
+  --text-title: 1.0625rem;
+  --text-title--line-height: 1.4rem;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.45;
+  font-feature-settings: "kern";
+  text-rendering: optimizeLegibility;
+}
+
+/* Every figure in the product lines up in columns. */
+.figures {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum", "lnum";
+}
+
+/* Amounts: tabular, lining, slightly tightened, like the figures on a receipt. */
+.amount {
+  font-family: var(--font-record);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum", "lnum";
+  letter-spacing: -0.01em;
+}
+
+/* People's own words. Slightly more leading than the sans, as serif text needs. */
+.voice {
+  font-family: var(--font-voice);
+  font-optical-sizing: auto;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--indigo-wash);
+  color: var(--ink);
+}
+
+button, a, summary, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+button, summary { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* Money in escrow is drawn hatched: present, but not yet released. */
+.held-hatch {
+  background-color: var(--held);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    var(--held-stripe) 4px 6px
+  );
+}
+
+/* The one orchestrated motion: money moving from held to paid. */
+@keyframes settle {
+  from { background-color: var(--held); }
+  to { background-color: var(--paid); }
+}
+.animate-settle {
+  animation: settle 900ms ease-in-out both;
+}
+
+@keyframes rise {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.animate-rise {
+  animation: rise 220ms ease-out both;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.animate-breathe {
+  animation: breathe 1.4s ease-in-out infinite;
+}
+
+@keyframes scanline {
+  0%   { top: 12px; }
+  100% { top: calc(100% - 14px); }
+}
+.animate-scanline {
+  animation: scanline 1.1s ease-in-out infinite alternate;
+}
+
+/* A sticky action fading into whatever panel sits behind it. */
+.fade-to-paper {
+  background: linear-gradient(to top, var(--paper) 0%, var(--paper) 62%, transparent 100%);
+}
+
+/* Receipts have a torn edge: the one place the product looks like paper. */
+.receipt-edge {
+  --tooth: 7px;
+  -webkit-mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+  padding-bottom: calc(var(--tooth) + 10px);
+}
+
+/* ---- LEGACY ALIASES: remove once every screen is on the new system ---- */
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-accent: var(--indigo);
+  --color-surface: var(--wash);
+  --color-raised: var(--line);
+  --color-hover: var(--wash);
+  --color-on-accent: var(--on-indigo);
+}
+.fade-to-bg { background: linear-gradient(to top, var(--paper) 0%, var(--paper) 62%, transparent 100%); }
+.animate-pulse-soft { animation: breathe 1.4s ease-in-out infinite; }
+.animate-slide-up { animation: rise 220ms ease-out both; }
+.brand-panel { background: var(--wash); color: var(--ink); }
+.brand-panel .brand-dim { color: var(--ink-2); }
+.banner-grad { background: var(--wash); }
+
+/* Avatar tones: quiet fills, readable initials, one pair per stored colour. */
+.tone-emerald { background: #dcefe5; color: #0b5e3e; }
+.tone-sky     { background: #e0e7f6; color: #26407a; }
+.tone-rose    { background: #f6e2e0; color: #8a2f2b; }
+.tone-amber   { background: #f6ead3; color: #7a4e06; }
+.tone-violet  { background: #e8e4f3; color: #4a3a7a; }
+.tone-slate   { background: #e5e7ee; color: #3b4158; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tone-emerald { background: #143528; color: #8fd8b6; }
+  :root:not([data-theme="light"]) .tone-sky     { background: #1b2a4d; color: #a9c0f2; }
+  :root:not([data-theme="light"]) .tone-rose    { background: #3a1e22; color: #f0b1aa; }
+  :root:not([data-theme="light"]) .tone-amber   { background: #352813; color: #efc77f; }
+  :root:not([data-theme="light"]) .tone-violet  { background: #2a2346; color: #c6b9f0; }
+  :root:not([data-theme="light"]) .tone-slate   { background: #23283f; color: #c0c5da; }
+}
+:root[data-theme="dark"] .tone-emerald { background: #143528; color: #8fd8b6; }
+:root[data-theme="dark"] .tone-sky     { background: #1b2a4d; color: #a9c0f2; }
+:root[data-theme="dark"] .tone-rose    { background: #3a1e22; color: #f0b1aa; }
+:root[data-theme="dark"] .tone-amber   { background: #352813; color: #efc77f; }
+:root[data-theme="dark"] .tone-violet  { background: #2a2346; color: #c6b9f0; }
+:root[data-theme="dark"] .tone-slate   { background: #23283f; color: #c0c5da; }
