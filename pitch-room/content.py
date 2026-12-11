@@ -58,9 +58,9 @@ SLIDES = [
         'Every integration with third parties is simulated for now.',
     ], 'Distinguish simulated identity, custody and settlement from the real Claude interview and hosted application and data services.'),
     section('Where we start. Where we go next.', [
-        "We start with school fees because they're easy to verify in Nigeria. We have spoken with our department bodies that help raise funds for students and have got very a positive response.",
+        "We start with school fees because they're easy to verify in Nigeria. We have spoken with our department bodies that help raise funds for students and have got a very positive response. We will also target church communities where there is already some level of trust.",
         'Then we plan to move to hospitals and other service providers.',
-    ], 'Retain the supplied phrasing. Departmental feedback is qualitative interest, not a completed live-money pilot.'),
+    ], 'Retain the supplied phrasing. Departmental feedback is qualitative interest, not a completed live-money pilot. Church communities are a target, not yet a partner.'),
     section('Abigail, Miracle and Ugochukwu.', [
         "And this is the team. I'm Miracle, the product designer. Abigail is our team lead and product manager, and Ugochukwu is our CTO and software engineer.",
     ], 'Introduce all three people on the slide. Either Ugochukwu or Miracle can lead this presentation.'),
