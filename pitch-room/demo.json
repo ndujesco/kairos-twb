@@ -1,0 +1,54 @@
+{
+  "filename": "Kairos-TWB-Demo.mp4",
+  "duration_seconds": 195.733,
+  "sha256": "589f348ddfbe9227dfb80d1976df13f843b66ff37c53b5ee85754490a901d647",
+  "source": "Blurred Faith & Tech finale cut (APWEN finale + anonymous donation), cards trimmed to 3 s",
+  "transcript_paragraphs": [
+    "Ugochukwu needs help with his school fees, and so having created an account, he signs up to the website and goes ahead to create a cause.",
+    "As you can see, he doesn't just fill a form. This is an interview with AI, and that is a real live model answering. It asks for what exactly the money is for. It asks for who exactly gets paid, how much will be paid, and when exactly the money is due.",
+    "You can see it asks for the Remita reference in this case, because he claims to be a student of a federal university who wants to pay his fees. This is the detail that he cannot forge, and even if it seems like the AI interviewer isn't thorough in drilling him for document proofs and the like, it notes this verifiable detail and goes ahead to create the case for him.",
+    "And then out comes the published itemised budget, with the receiver of the money clearly stated. In this case, three hundred thousand naira to be paid to the University of Lagos.",
+    "He then proves who he is, with his NIN and his face matched against the registry. This is important, because an NIN number can be leaked, but not a live face.",
+    "And this is where it runs the fraud check. It scans for reused images, contradictory dates and unrealistic budgets, and also in this case a valid Remita number that is actually owned by Ugochukwu.",
+    "Now, we see a donor named Okefe, who gives a hundred and fifty thousand naira. Before he agreed, he is shown what we would take. This is tentatively two percent, capped at five thousand naira. All this lands in escrow, not in Ugo's account.",
+    "While signing up on Kairos is very easy, some people might still choose not to and so Ugochukwu can copy this link and paste it on any social media platform, WhatsApp in this case.",
+    "Anyone who sees this link can click on it or copy it and paste it in any browser. Now this potential donor pastes it on the private browser and as you can see the donation will be anonymous.",
+    "Now, on the left is Ugochukwu's account, and on the right is another potential donor, namely Abigail. These are two separate browsers with the named accounts logged in.",
+    "Now as you can see, a hundred and forty seven thousand naira has been raised by Okefe, and a hundred and fifty three thousand naira is still needed. Abigail donates this balance.",
+    "Before she agrees to pay, notice that she is told what portion of the amount will be taken to maintain the app. As earlier mentioned, this is our tentative business model. We resort to this when we are unable to get any sponsors at all.",
+    "Notice also that as soon as she gives this money, it updates automatically everywhere, and Ugo gets a notification that his money is complete.",
+    "Now, let's look at Ugo's wallet. Notice that this money does not land in Ugo's account, neither can Ugo even withdraw any of it. The money is kept in escrow with a licensed partner, and Ugo cannot touch any of it.",
+    "He clicks on Pay fees, and the AI, after getting results from the API, confirms the biller, the amount, and checks if it is unpaid, and then it settles it. We then get a receipt from the university.",
+    "As soon as this payment is made, Abigail gets notified that Ugo's fees has been paid, as well as a breakdown of what portion of her donation paid the fees. She does not just get a thank you, she gets a receipt, one that she can inspect herself."
+  ],
+  "card_pauses": [
+    {
+      "before_paragraph": 0,
+      "start": 0.0,
+      "end": 3.0,
+      "seconds": 3.0,
+      "title": "Ugo Creates a School Fees Cause"
+    },
+    {
+      "before_paragraph": 6,
+      "start": 68.7667,
+      "end": 71.7667,
+      "seconds": 3.0,
+      "title": "Okefe Makes the First Donation"
+    },
+    {
+      "before_paragraph": 7,
+      "start": 85.6333,
+      "end": 88.6333,
+      "seconds": 3.0,
+      "title": "A Visitor Tries Donating Anonymously"
+    },
+    {
+      "before_paragraph": 9,
+      "start": 113.2667,
+      "end": 116.2667,
+      "seconds": 3.0,
+      "title": "Abby Donates the Balance."
+    }
+  ]
+}

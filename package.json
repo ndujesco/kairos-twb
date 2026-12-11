@@ -21,7 +21,8 @@
     "snapshot:verify": "node scripts/snapshot-verify.mjs",
     "icons": "node scripts/make-icons.mjs",
     "stage": "bash scripts/stage.sh",
-    "test:interview": "node scripts/verify-interview-context.mjs"
+    "test:interview": "node scripts/verify-interview-context.mjs",
+    "pitch:build": "python3 pitch-room/build_pitch.py"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.109.1",
