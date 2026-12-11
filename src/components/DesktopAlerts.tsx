@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { listen, type AlertPayload } from "@/lib/alerts";
+import NavIcon from "./NavIcon";
+
+const DISMISSED = "kairos-alerts-not-now";
 
 /**
  * Desktop alerts for the donor.
@@ -20,10 +23,17 @@ export default function DesktopAlerts() {
   const seen = useRef<Set<string>>(new Set());
   const primed = useRef(false);
   const [perm, setPerm] = useState<NotificationPermission>("default");
+  /* hidden until we know the browser can notify and the person has not said "not now" */
+  const [offer, setOffer] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined" || !("Notification" in window)) return;
     setPerm(Notification.permission);
+    try {
+      setOffer(localStorage.getItem(DISMISSED) !== "1");
+    } catch {
+      setOffer(true);
+    }
     navigator.serviceWorker?.register("/sw.js").catch(() => {});
 
     /** Raise one OS notification, through the worker when we have it. */
@@ -96,14 +106,42 @@ export default function DesktopAlerts() {
     };
   }, []);
 
-  if (perm === "granted" || perm === "denied") return null;
+  if (!offer || perm === "granted" || perm === "denied") return null;
 
   return (
-    <button
-      onClick={async () => setPerm(await Notification.requestPermission())}
-      className="fixed bottom-4 right-4 z-50 hidden rounded-full sm:block border border-accent/40 bg-background/90 px-4 py-2.5 text-sm font-bold text-accent shadow-lg backdrop-blur hover:bg-accent/10"
+    <div
+      role="region"
+      aria-label="Payment alerts"
+      className="animate-rise fixed bottom-5 right-5 z-50 hidden w-[300px] rounded-[10px] bg-paper p-4 shadow-[var(--lift)] ring-1 ring-line sm:block"
     >
-      Turn on payment alerts
-    </button>
+      <div className="flex gap-3">
+        <NavIcon name="Alerts" className="mt-0.5 h-5 w-5 shrink-0 text-indigo" />
+        <div>
+          <p className="text-[15px] font-semibold">Get payment alerts here</p>
+          <p className="mt-0.5 text-[14px] leading-snug text-ink-2">
+            This computer will tell you when money you gave is paid to a provider.
+          </p>
+          <div className="mt-3 flex gap-2">
+            <button
+              onClick={async () => setPerm(await Notification.requestPermission())}
+              className="rounded-full bg-indigo px-4 py-1.5 text-[14px] font-semibold text-on-indigo hover:bg-indigo-hover"
+            >
+              Turn on alerts
+            </button>
+            <button
+              onClick={() => {
+                setOffer(false);
+                try {
+                  localStorage.setItem(DISMISSED, "1");
+                } catch {}
+              }}
+              className="rounded-full px-3 py-1.5 text-[14px] font-medium text-ink-2 hover:bg-wash"
+            >
+              Not now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -4,10 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import RemitaReceipt from "./RemitaReceipt";
 import { announce } from "@/lib/alerts";
-
-function naira(n: number) {
-  return "₦" + Math.round(n).toLocaleString("en-NG");
-}
+import { naira } from "@/lib/format";
+import { SHOW_SIMULATED } from "@/lib/simulated";
 
 type Item = {
   label: string;
@@ -58,8 +56,8 @@ export default function DisburseForm({
         "Settling to the institution…",
       ]
     : [
-        "Checking the account name against CAC…",
-        "Confirming the account belongs to the vendor…",
+        "Matching the payment to its budget line…",
+        "Confirming the provider named on that line…",
         "Releasing from escrow…",
       ];
 
@@ -67,7 +65,7 @@ export default function DisburseForm({
     const amt = isFees
       ? (selected?.remaining ?? 0)
       : parseInt(amount.replace(/\D/g, ""), 10) || 0;
-    if (amt <= 0) return setError("Enter an amount");
+    if (amt <= 0) return setError("Enter how much to pay this provider.");
     setError("");
     setStage("paying");
     setStep(0);
@@ -99,152 +97,153 @@ export default function DisburseForm({
 
   if (stage === "done" && result && isFees && selected)
     return (
-      <div className="animate-slide-up">
+      <div className="animate-rise mt-4">
         <RemitaReceipt
           rrr={selected.rrr as string}
-          student={selected.rrrStudent || "—"}
-          matric={selected.rrrMatric || "—"}
+          student={selected.rrrStudent || "Not given"}
+          matric={selected.rrrMatric || "Not given"}
           institution={selected.vendor}
           amount={selected.remaining}
           invoiceNo={result.invoiceNo}
           paidAt={new Date()}
         />
-        <p className="mt-2 text-[12.5px] leading-snug text-muted">
-          <b className="text-foreground">{result.notified} donor
-          {result.notified === 1 ? "" : "s"}</b> received their share of this payment,
-          by notification and by email.
+        <p className="mt-3 text-[14px] text-ink-2">
+          <span className="font-medium text-ink">
+            {result.notified} {result.notified === 1 ? "giver was" : "givers were"} sent
+          </span>{" "}
+          their share of this payment, by alert and by email.
         </p>
       </div>
     );
 
   if (stage === "done" && result)
     return (
-      <div className="mt-3 animate-slide-up rounded-xl border border-accent/40 bg-accent/5 p-3.5 text-sm">
-        <p className="font-bold text-accent">Payment sent to {selected?.vendor}</p>
-        <p className="mt-1 leading-snug text-muted">
-          Invoice {result.invoiceNo} issued.{" "}
-          <b className="text-foreground">
-            {result.notified} donor{result.notified === 1 ? "" : "s"}
-          </b>{" "}
-          received a receipt for their share of this payment.
+      <div className="animate-rise mt-4 rounded-[10px] bg-paid-wash px-4 py-3.5">
+        <p className="font-medium text-paid-ink">Paid to {selected?.vendor}</p>
+        <p className="mt-1 text-[14px] text-ink-2">
+          Invoice {result.invoiceNo}.{" "}
+          <span className="font-medium text-ink">
+            {result.notified} {result.notified === 1 ? "giver was" : "givers were"} sent
+          </span>{" "}
+          a receipt for their share of this payment.
         </p>
       </div>
     );
 
   if (stage === "paying")
     return (
-      <div className="mt-3 rounded-xl border border-line bg-surface p-4">
-        <div className="flex items-center gap-3">
-          <div className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-line border-t-accent" />
-          <p className="text-sm font-bold">{STEPS[step]}</p>
+      <div className="mt-4 rounded-[10px] bg-wash px-4 py-4" role="status">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="text-[15px] font-medium">{STEPS[step]}</p>
+          {isFees && SHOW_SIMULATED && (
+            <span className="shrink-0 rounded-[4px] border border-line-strong px-1.5 py-0.5 text-[12px] text-ink-2">Simulated</span>
+          )}
         </div>
-        <div className="mt-3 flex gap-1.5">
+        <div className="mt-3 flex gap-1">
           {STEPS.map((_, i) => (
-            <span
-              key={i}
-              className={`h-1 flex-1 rounded-full transition-colors ${
-                i <= step ? "bg-accent" : "bg-line"
-              }`}
-            />
+            <span key={i} className={`h-1 flex-1 rounded-[2px] transition-colors ${i <= step ? "bg-ink" : "bg-line"}`} />
           ))}
         </div>
-        {isFees && (
-          <p className="mt-3 font-mono text-[12px] text-muted">RRR {selected?.rrr}</p>
-        )}
+        {isFees && <p className="figures mt-3 text-meta text-muted">Remita reference {selected?.rrr}</p>}
       </div>
     );
 
   return (
-    <div className="mt-3 border-t border-line pt-3">
-      <div className="mb-2 flex items-baseline justify-between">
-        <p className="text-sm font-bold">{isFees ? "Pay the school" : "Pay a vendor"}</p>
-        <p className="text-[13px] text-muted">{naira(escrow)} available</p>
+    <div className="mt-4 rounded-[10px] border border-line px-4 py-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-[16px] font-semibold">{isFees ? "Pay the school" : "Pay a provider"}</p>
+        <p className="figures text-meta text-ink-2">
+          <span className="amount font-medium text-held-ink">{naira(escrow)}</span> held
+        </p>
       </div>
 
-      <div className="flex flex-col gap-2">
+      <label className="mt-3 block">
+        <span className="sr-only">Budget line to pay</span>
         <select
           value={label}
           onChange={(e) => {
             setLabel(e.target.value);
             setAmount("");
           }}
-          className="w-full rounded-lg border border-line bg-background px-3 py-2.5 text-sm outline-none focus:border-accent"
+          className="figures w-full rounded-[8px] border border-line-strong bg-paper px-3 py-2.5 text-[14.5px] outline-none focus:border-indigo"
         >
           {payable.map((i) => (
             <option key={i.label} value={i.label}>
-              {i.label} · {i.vendor} · {naira(i.remaining)} left
+              {i.label}, to {i.vendor} ({naira(i.remaining)} left)
             </option>
           ))}
         </select>
+      </label>
 
-        {isFees ? (
-          <div className="rounded-lg border border-line p-3">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
-                Remita reference
-              </span>
-              <span className="font-mono text-sm font-bold">{selected?.rrr}</span>
+      {isFees ? (
+        <div className="mt-3">
+          <dl className="figures divide-y divide-line rounded-[8px] bg-wash px-3.5 text-[14px]">
+            <div className="flex justify-between gap-3 py-2.5">
+              <dt className="text-ink-2">Remita reference</dt>
+              <dd className="font-medium">{selected?.rrr}</dd>
             </div>
-            <p className="mt-1.5 text-[12px] leading-snug text-muted">
-              {selected?.rrrStudent} · {selected?.rrrMatric} · {selected?.vendor}
-            </p>
-            <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-3">
-              <span className="text-sm">
-                Amount due{" "}
-                <b className="text-foreground">{naira(selected?.remaining ?? 0)}</b>
-              </span>
-              <button
-                onClick={pay}
-                disabled={short > 0}
-                className="shrink-0 rounded-lg bg-accent px-4 py-2.5 text-sm font-bold text-on-accent transition hover:bg-accent/90 disabled:cursor-not-allowed disabled:bg-raised disabled:text-muted"
-              >
-                Pay fees
-              </button>
+            <div className="flex justify-between gap-3 py-2.5">
+              <dt className="text-ink-2">Student</dt>
+              <dd className="text-right">{selected?.rrrStudent}, {selected?.rrrMatric}</dd>
             </div>
-            {short > 0 && (
-              <p className="mt-2 text-[12px] leading-snug text-amber-400">
-                {naira(short)} more is needed before this can be settled. A fee reference is
-                paid in full or not at all, so there is no part payment.
-              </p>
-            )}
-            <p className="mt-2 text-[11.5px] leading-snug text-muted">
-              The reference is fixed to one student, one fee and one institution. There is
-              no amount to type and nowhere else it can go.
+            <div className="flex justify-between gap-3 py-2.5">
+              <dt className="text-ink-2">Amount due</dt>
+              <dd className="amount font-semibold">{naira(selected?.remaining ?? 0)}</dd>
+            </div>
+          </dl>
+          {short > 0 && (
+            <p className="mt-3 rounded-[8px] bg-held-wash px-3.5 py-2.5 text-[14px] text-held-ink">
+              {naira(short)} more is needed first. A fee reference is paid in full or not at all.
             </p>
-          </div>
-        ) : (
-        <div className="flex gap-2">
-          <div className="relative min-w-0 flex-1">
+          )}
+          <button
+            onClick={pay}
+            disabled={short > 0}
+            className="mt-3 w-full rounded-full bg-indigo py-3 text-[15px] font-semibold text-on-indigo transition-colors hover:bg-indigo-hover disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
+          >
+            Pay fees
+          </button>
+          <p className="mt-2.5 text-meta text-ink-2">
+            The reference belongs to one student, one fee and one institution. There is no amount to type and nowhere else the money can go.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-2 flex gap-2">
+          <label className="flex min-w-0 flex-1 items-center gap-1.5 rounded-[8px] border border-line-strong pl-3 pr-1.5 focus-within:border-indigo">
+            <span className="amount text-muted" aria-hidden="true">₦</span>
             <input
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              placeholder={`Up to ${naira(maxPay)}`}
+              placeholder={`Up to ${naira(maxPay).slice(1)}`}
+              aria-label="Amount to pay"
               inputMode="numeric"
-              className="w-full rounded-lg border border-line bg-transparent py-2.5 pl-3 pr-14 text-sm outline-none placeholder:text-muted focus:border-accent"
+              className="amount w-full min-w-0 bg-transparent py-2.5 text-[15px] outline-none placeholder:text-muted"
             />
             <button
               type="button"
               onClick={() => setAmount(String(maxPay))}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-xs font-bold text-accent hover:bg-accent/10"
+              className="rounded-[6px] px-2 py-1 text-[13px] font-medium text-indigo hover:bg-indigo-wash"
             >
-              Max
+              All
             </button>
-          </div>
+          </label>
           <button
             onClick={pay}
-            className="shrink-0 rounded-lg bg-accent px-4 py-2.5 text-sm font-bold text-on-accent transition hover:bg-accent/90"
+            className="shrink-0 rounded-full bg-indigo px-5 py-2.5 text-[15px] font-semibold text-on-indigo transition-colors hover:bg-indigo-hover"
           >
-            Pay vendor
+            Pay
           </button>
         </div>
-        )}
-      </div>
+      )}
 
-      {error && <p className="mt-2 text-sm text-rose-400">{error}</p>}
-      <p className="mt-2 text-[12px] leading-snug text-muted">
-        Sent to the vendor&rsquo;s verified account. Each donor gets a receipt for their exact
-        share.
-      </p>
+      {error && (
+        <p className="mt-3 rounded-[8px] bg-alert-wash px-3.5 py-2.5 text-[14px] text-alert" role="alert">{error}</p>
+      )}
+      {!isFees && (
+        <p className="mt-2.5 text-meta text-ink-2">
+          Paid to the provider&rsquo;s account on the budget, never to you. Each giver is sent a receipt for their share.
+        </p>
+      )}
     </div>
   );
 }

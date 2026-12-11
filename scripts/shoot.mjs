@@ -14,6 +14,8 @@
  *   --full     capture the full page height instead of the viewport
  *   --wait     extra milliseconds after load (default 900)
  *   --out      output folder (default .shots)
+ *   --eval     JavaScript to run after load, before the capture (e.g. open a dialog)
+ *   --tag      extra word for the file name
  */
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync, mkdtempSync } from "node:fs";
@@ -35,6 +37,8 @@ const THEMES = String(arg("themes", "light")).split(",");
 const FULL = arg("full", false) === true;
 const WAIT = Number(arg("wait", 900));
 const OUT = String(arg("out", ".shots"));
+const EVAL = arg("eval", "");
+const TAG = arg("tag", "");
 const CHROME =
   process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PORT = 9333 + Math.floor(Math.random() * 400);
@@ -137,6 +141,10 @@ async function main() {
         await s("Page.navigate", { url: BASE + route });
         await done;
         await sleep(WAIT);
+        if (EVAL) {
+          await s("Runtime.evaluate", { expression: String(EVAL), awaitPromise: true });
+          await sleep(700);
+        }
         let clip;
         if (FULL) {
           const { cssContentSize } = await s("Page.getLayoutMetrics");
@@ -148,7 +156,7 @@ async function main() {
           captureBeyondViewport: FULL,
           ...(clip ? { clip } : {}),
         });
-        const name = `${route.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "") || "home"}--${AS}--${w}x${h}--${theme}.png`;
+        const name = `${route.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "") || "home"}${TAG ? `--${TAG}` : ""}--${AS}--${w}x${h}--${theme}.png`;
         writeFileSync(path.join(OUT, name), Buffer.from(data, "base64"));
         console.log(path.join(OUT, name));
       }

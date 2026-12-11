@@ -28,7 +28,7 @@ export default function NavIcon({
   className?: string;
 }) {
   const key = name === "Notifications" ? "Alerts" : name;
-  const fillable = ["Home", "Alerts", "Profile", "Wallet"].includes(key);
+  const fillable = ["Home", "Alerts", "Profile"].includes(key);
   return (
     <svg
       viewBox="0 0 24 24"

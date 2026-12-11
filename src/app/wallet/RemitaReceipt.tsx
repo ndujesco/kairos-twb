@@ -1,7 +1,9 @@
+import { naira } from "@/lib/format";
+import { SHOW_SIMULATED } from "@/lib/simulated";
+
 /**
- * The receipt UNILAG's own system returns once a Remita reference is settled.
- * Kairos does not compose this: it is what comes back, and it is what lands on
- * the public ledger and in every donor's notification.
+ * The receipt the institution's system returns once a Remita reference is
+ * settled. It is what lands on the public ledger and in every giver's alert.
  */
 export default function RemitaReceipt({
   rrr, student, matric, institution, amount, invoiceNo, paidAt,
@@ -9,44 +11,39 @@ export default function RemitaReceipt({
   rrr: string; student: string; matric: string; institution: string;
   amount: number; invoiceNo: string; paidAt: Date;
 }) {
-  const naira = (n: number) => "₦" + Math.round(n).toLocaleString("en-NG");
-  const row = (k: string, v: string) => (
-    <div className="flex justify-between gap-4 py-[3px]">
-      <span className="shrink-0 text-muted">{k}</span>
-      <span className="text-right font-medium text-foreground">{v}</span>
-    </div>
-  );
+  const rows: [string, string][] = [
+    ["Institution", institution],
+    ["Student", student],
+    ["Matric number", matric],
+    ["Remita reference", rrr],
+    ["Description", "Tuition, 2025/2026 session"],
+    ["Channel", "Kairos escrow transfer"],
+    ["Date", paidAt.toLocaleString("en-NG", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })],
+    ["Receipt number", invoiceNo],
+  ];
   return (
-    <div className="mt-3 overflow-hidden rounded-xl border border-accent/40 bg-background">
-      <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-accent">
-          Payment successful
-        </span>
-        <span className="text-[11px] text-muted">via Remita</span>
+    <article className="receipt-edge bg-wash px-4 pt-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="font-semibold text-paid-ink">Payment successful</p>
+        <p className="text-meta text-muted">
+          via Remita{SHOW_SIMULATED ? ", simulated" : ""}
+        </p>
       </div>
-
-      <div className="px-4 py-3 font-mono text-[12px] leading-relaxed">
-        {row("Institution", institution)}
-        {row("Student", student)}
-        {row("Matric no.", matric)}
-        {row("RRR", rrr)}
-        {row("Description", "Tuition — 2025/2026 session")}
-        {row("Channel", "Kairos escrow transfer")}
-        {row("Date", paidAt.toLocaleString("en-NG", {
-          day: "2-digit", month: "short", year: "numeric",
-          hour: "2-digit", minute: "2-digit",
-        }))}
-        {row("Receipt no.", invoiceNo)}
-        <div className="mt-2 flex justify-between border-t border-line pt-2 text-[14px]">
-          <span className="font-bold">Amount paid</span>
-          <span className="font-bold text-accent">{naira(amount)}</span>
-        </div>
+      <dl className="figures mt-3 space-y-1.5 text-[14px]">
+        {rows.map(([k, v]) => (
+          <div key={k} className="flex justify-between gap-4">
+            <dt className="shrink-0 text-ink-2">{k}</dt>
+            <dd className="text-right">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-3 flex items-baseline justify-between border-t border-dashed border-line-strong pt-3">
+        <span className="font-medium">Amount paid</span>
+        <span className="amount text-[22px] font-semibold text-paid-ink">{naira(amount)}</span>
       </div>
-
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-snug text-muted">
-        Settled directly to {institution}. The reference is now closed and cannot be paid
-        again. Every donor has been sent their share of this payment.
+      <p className="mt-2 text-meta text-ink-2">
+        Settled directly to {institution}. The reference is now closed and cannot be paid again.
       </p>
-    </div>
+    </article>
   );
 }

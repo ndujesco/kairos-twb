@@ -153,6 +153,7 @@ body {
   font-family: var(--font-sans);
   font-size: var(--text-body);
   line-height: 1.45;
+  letter-spacing: -0.011em;
   font-feature-settings: "kern";
   text-rendering: optimizeLegibility;
 }
@@ -174,6 +175,7 @@ body {
 /* People's own words. Slightly more leading than the sans, as serif text needs. */
 .voice {
   font-family: var(--font-voice);
+  letter-spacing: 0;
   font-optical-sizing: auto;
   line-height: 1.6;
 }
@@ -264,23 +266,6 @@ button:disabled { cursor: not-allowed; }
   padding-bottom: calc(var(--tooth) + 10px);
 }
 
-/* ---- LEGACY ALIASES: remove once every screen is on the new system ---- */
-@theme inline {
-  --color-background: var(--paper);
-  --color-foreground: var(--ink);
-  --color-accent: var(--indigo);
-  --color-surface: var(--wash);
-  --color-raised: var(--line);
-  --color-hover: var(--wash);
-  --color-on-accent: var(--on-indigo);
-}
-.fade-to-bg { background: linear-gradient(to top, var(--paper) 0%, var(--paper) 62%, transparent 100%); }
-.animate-pulse-soft { animation: breathe 1.4s ease-in-out infinite; }
-.animate-slide-up { animation: rise 220ms ease-out both; }
-.brand-panel { background: var(--wash); color: var(--ink); }
-.brand-panel .brand-dim { color: var(--ink-2); }
-.banner-grad { background: var(--wash); }
-
 /* Avatar tones: quiet fills, readable initials, one pair per stored colour. */
 .tone-emerald { background: #dcefe5; color: #0b5e3e; }
 .tone-sky     { background: #e0e7f6; color: #26407a; }
@@ -302,3 +287,5 @@ button:disabled { cursor: not-allowed; }
 :root[data-theme="dark"] .tone-amber   { background: #352813; color: #efc77f; }
 :root[data-theme="dark"] .tone-violet  { background: #2a2346; color: #c6b9f0; }
 :root[data-theme="dark"] .tone-slate   { background: #23283f; color: #c0c5da; }
+
+h1, h2, h3 { letter-spacing: -0.022em; }

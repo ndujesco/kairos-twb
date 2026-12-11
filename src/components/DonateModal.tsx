@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { UPKEEP_CAP, UPKEEP_RATE, giftForNet, upkeepFor } from "@/lib/fees";
+import { naira } from "@/lib/format";
+import { SHOW_SIMULATED } from "@/lib/simulated";
+import NavIcon from "./NavIcon";
+import KairosMark from "./KairosMark";
 
 const PRESETS = [1000, 2000, 5000, 7000, 10000, 25000];
-
-function naira(n: number) {
-  return "₦" + Math.round(n).toLocaleString("en-NG");
-}
 
 export default function DonateModal({
   causeId,
@@ -58,7 +58,7 @@ export default function DonateModal({
 
   function toGateway() {
     if (finalAmount < 100) {
-      setError("Minimum donation is ₦100");
+      setError("The smallest gift is ₦100.");
       return;
     }
     if (causeGets > remaining) {
@@ -117,268 +117,223 @@ export default function DonateModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Donate to this cause"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#5b708366] p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
-      onClick={(e) =>
-        e.target === e.currentTarget && stage !== "confirming" && onClose()
-      }
+      aria-label={`Give to ${causeTitle}`}
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--scrim)] p-0 sm:items-center sm:p-4"
+      onClick={(e) => e.target === e.currentTarget && stage !== "confirming" && onClose()}
     >
-      <div className="flex max-h-[92dvh] w-full max-w-md animate-slide-up flex-col overflow-y-auto overscroll-contain rounded-t-2xl bg-background shadow-[0_0_40px_rgba(0,186,124,0.15)] ring-1 ring-line sm:max-h-[88dvh] sm:rounded-2xl">
-        {/* ------------------------------ amount ------------------------------ */}
+      <div className="animate-rise flex max-h-[92dvh] w-full max-w-[440px] flex-col overflow-y-auto overscroll-contain rounded-t-[14px] bg-paper shadow-[var(--lift)] ring-1 ring-line sm:max-h-[88dvh] sm:rounded-[12px]">
         {stage === "amount" && (
-          <div className="p-5 sm:p-6">
-            <div className="mb-1 flex items-center justify-between">
-              <h2 className="text-xl font-extrabold">Donate</h2>
-              <button
-                onClick={onClose}
-                className="rounded-full p-1 text-muted hover:bg-raised"
-              >
-                ✕
+          <div className="px-5 pt-5 sm:px-6 sm:pt-6">
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <h2 className="text-[21px] font-semibold tracking-[-0.01em]">Give</h2>
+                <p className="mt-0.5 text-[14px] text-ink-2">
+                  to <span className="text-ink">{causeTitle}</span>
+                </p>
+              </div>
+              <button onClick={onClose} aria-label="Close" className="-mr-1.5 rounded-full p-1.5 text-ink-2 hover:bg-wash">
+                <NavIcon name="Close" className="h-5 w-5" />
               </button>
             </div>
-            <p className="mb-1 text-sm text-muted">
-              to <span className="text-foreground">{causeTitle}</span>
-            </p>
-            <p className="mb-4 text-[13px] font-bold text-accent">
-              {naira(remaining)} still needed to reach the goal
+            <p className="figures mt-3 text-[14px] text-ink-2">
+              <span className="amount font-semibold text-ink">{naira(remaining)}</span> still needed
             </p>
 
-            <div className="mb-3 grid grid-cols-3 gap-2">
-              {PRESETS.map((p) => (
-                <button
-                  key={p}
-                  disabled={p > remaining}
-                  onClick={() => {
-                    setAmount(p);
-                    setCustom("");
-                  }}
-                  className={`rounded-full border px-2 py-2 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-30 ${
-                    !custom && amount === p
-                      ? "border-accent bg-accent/15 text-accent"
-                      : "border-line hover:bg-surface"
-                  }`}
-                >
-                  {naira(p)}
-                </button>
-              ))}
-            </div>
+            <fieldset className="mt-4">
+              <legend className="sr-only">Choose an amount</legend>
+              <div className="grid grid-cols-3 gap-2">
+                {PRESETS.map((p) => {
+                  const on = !custom && amount === p;
+                  return (
+                    <button
+                      key={p}
+                      disabled={p > remaining}
+                      aria-pressed={on}
+                      onClick={() => {
+                        setAmount(p);
+                        setCustom("");
+                      }}
+                      className={`amount rounded-[8px] border py-2.5 text-[15px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
+                        on ? "border-indigo bg-indigo-wash text-indigo" : "border-line-strong hover:bg-wash"
+                      }`}
+                    >
+                      {naira(p)}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+
             {remaining > 0 && (
               <button
                 onClick={() => {
                   setCustom(String(balanceGift));
                   setError("");
                 }}
-                className={`mb-3 w-full rounded-xl border px-4 py-3 text-left transition ${
-                  isBalance
-                    ? "border-accent bg-accent/15"
-                    : "border-accent/40 hover:bg-accent/10"
+                aria-pressed={isBalance}
+                className={`mt-2 w-full rounded-[8px] border px-3.5 py-3 text-left transition-colors ${
+                  isBalance ? "border-indigo bg-indigo-wash" : "border-line-strong hover:bg-wash"
                 }`}
               >
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className="text-sm font-bold text-accent">
-                    Donate the balance
-                  </span>
-                  <span className="text-base font-extrabold text-accent">
-                    {naira(balanceGift)}
-                  </span>
+                  <span className="text-[15px] font-medium">Give the balance</span>
+                  <span className="amount text-[16px] font-semibold">{naira(balanceGift)}</span>
                 </span>
-                <span className="mt-0.5 block text-[12px] leading-snug text-muted">
-                  Covers the {naira(remaining)} still needed plus the{" "}
-                  {naira(balanceGift - remaining)} upkeep, so the cause is fully
-                  funded.
+                <span className="mt-0.5 block text-meta text-ink-2">
+                  The {naira(remaining)} still needed plus {naira(balanceGift - remaining)} upkeep, so the cause is fully funded.
                 </span>
               </button>
             )}
 
-            <input
-              value={custom}
-              onChange={(e) => setCustom(e.target.value)}
-              placeholder="Custom amount (₦)"
-              inputMode="numeric"
-              className="mb-4 w-full rounded-xl border border-line bg-transparent px-4 py-3 outline-none placeholder:text-muted focus:border-accent"
-            />
+            <label className="mt-2 flex items-center gap-2 rounded-[8px] border border-line-strong px-3.5 focus-within:border-indigo">
+              <span className="amount text-[16px] text-muted" aria-hidden="true">₦</span>
+              <input
+                value={custom}
+                onChange={(e) => setCustom(e.target.value)}
+                placeholder="Another amount"
+                aria-label="Another amount in naira"
+                inputMode="numeric"
+                className="amount w-full bg-transparent py-3 text-[16px] outline-none placeholder:font-sans placeholder:text-muted"
+              />
+            </label>
 
-            <div className="mb-3 rounded-xl border border-line bg-surface p-3 text-[13px] leading-snug text-muted">
-              Your {naira(finalAmount || 0)} goes into{" "}
-              <b className="text-foreground">escrow</b>, not the
-              organizer&rsquo;s account. It is only paid out to verified
-              vendors, and you
+            {/* what happens to the money, in naira, before you confirm */}
+            <dl className="figures mt-5 text-[14.5px]">
+              <div className="flex justify-between py-1">
+                <dt className="text-ink-2">You pay</dt>
+                <dd className="amount">{naira(finalAmount || 0)}</dd>
+              </div>
+              <div className="flex justify-between py-1">
+                <dt className="text-ink-2">Kairos upkeep, 2% capped at ₦5,000</dt>
+                <dd className="amount">&minus;{naira(upkeep)}</dd>
+              </div>
+              <div className="mt-1 flex justify-between border-t border-line pt-2.5">
+                <dt className="font-medium">Held in escrow for the cause</dt>
+                <dd className="amount font-semibold text-held-ink">{naira(causeGets)}</dd>
+              </div>
+            </dl>
+            <p className="mt-3 text-[13.5px] leading-relaxed text-ink-2">
+              The organiser cannot touch it. It can only be paid to the providers in the published budget, and{" "}
               {guest
-                ? "can follow every payment on the public ledger."
-                : "get a receipt for your share of every payment."}
-            </div>
-
-            {/* the upkeep line, in naira, before you confirm */}
-            <div className="mb-3 rounded-xl border border-line p-3 text-[13px]">
-              <div className="flex justify-between py-0.5">
-                <span className="text-muted">You pay</span>
-                <span className="font-bold">{naira(finalAmount || 0)}</span>
-              </div>
-              <div className="flex justify-between py-0.5">
-                <span className="text-muted">
-                  Kairos upkeep (2%, capped at ₦5,000)
-                </span>
-                <span className="font-bold">&minus;{naira(upkeep)}</span>
-              </div>
-              <div className="mt-2 flex justify-between border-t border-line pt-2">
-                <span className="font-bold">The cause receives</span>
-                <span className="font-bold text-accent">
-                  {naira(causeGets)}
-                </span>
-              </div>
-              <p className="mt-2 text-[12px] leading-snug text-muted">
-                Deducted before the money reaches escrow, and posted on the
-                public ledger.
-              </p>
-            </div>
+                ? "every payment appears on the public ledger."
+                : "you get a receipt for your share of every payment."}
+            </p>
 
             {guest ? (
-              <div
-                className="mb-4 rounded-xl border border-accent/30 bg-accent/10 p-3 text-sm"
-                role="note"
-              >
-                <p className="font-bold">Your donation will be anonymous</p>
-                <p className="mt-1 text-muted">
-                  You’re giving as a guest. Your name won’t appear on the public
-                  ledger. Personal receipts and notifications require an
-                  account.
-                </p>
-              </div>
+              <p className="mt-4 rounded-[8px] bg-wash px-3.5 py-3 text-[13.5px] leading-relaxed text-ink-2" role="note">
+                <span className="font-medium text-ink">You are giving as a guest, so your gift is anonymous.</span>{" "}
+                Your name will not appear on the ledger. Personal receipts and alerts need an account.
+              </p>
             ) : (
-              <label className="mb-4 flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-line p-3">
+              <label className="mt-4 flex cursor-pointer items-center justify-between gap-4 rounded-[8px] border border-line px-3.5 py-3">
                 <span>
-                  <span className="block text-sm font-bold">
-                    Donate anonymously
-                  </span>
-                  <span className="mt-0.5 block text-[13px] leading-snug text-muted">
-                    Your name won&rsquo;t appear on the cause&rsquo;s public
-                    ledger. You still get your receipts.
+                  <span className="block text-[15px] font-medium">Give anonymously</span>
+                  <span className="mt-0.5 block text-meta text-ink-2">
+                    Your name stays off the public ledger. You still get your receipts.
                   </span>
                 </span>
                 <button
                   type="button"
                   role="switch"
-                  aria-label="Donate anonymously"
+                  aria-label="Give anonymously"
                   aria-checked={anonymous}
                   onClick={() => setAnonymous(!anonymous)}
-                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    anonymous ? "bg-accent" : "bg-raised"
-                  }`}
+                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${anonymous ? "bg-indigo" : "bg-line-strong"}`}
                 >
                   <span
-                    className={`absolute top-0.5 h-5 w-5 rounded-full bg-[var(--knob)] shadow-[0_1px_3px_rgba(0,0,0,0.35)] transition-transform ${
+                    className={`absolute left-0 top-0.5 h-5 w-5 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.3)] transition-transform ${
                       anonymous ? "translate-x-[22px]" : "translate-x-0.5"
                     }`}
-                    style={{ left: 0 }}
                   />
                 </button>
               </label>
             )}
 
-            {error && <p className="mb-3 text-sm text-rose-400">{error}</p>}
+            {error && (
+              <p className="mt-3 rounded-[8px] bg-alert-wash px-3.5 py-2.5 text-[14px] text-alert" role="alert">
+                {error}
+              </p>
+            )}
 
-            {/* sticky, so the way forward is on screen no matter how long the
-                form gets on a short window */}
-            <div className="fade-to-bg sticky bottom-0 -mx-5 -mb-5 px-5 pb-5 pt-3 sm:-mx-6 sm:-mb-6 sm:px-6 sm:pb-6">
+            {/* sticky, so the way forward stays on screen however long the form gets */}
+            <div className="fade-to-paper sticky bottom-0 -mx-5 mt-2 px-5 pb-5 pt-4 sm:-mx-6 sm:px-6 sm:pb-6">
               <button
                 onClick={toGateway}
-                className="w-full rounded-full bg-accent py-3 font-bold text-on-accent transition hover:bg-accent/90"
+                className="w-full rounded-full bg-indigo py-3 text-[16px] font-semibold text-on-indigo transition-colors hover:bg-indigo-hover"
               >
-                Continue to payment
+                Continue to bank transfer
               </button>
             </div>
           </div>
         )}
 
-        {/* ----------------------------- gateway ------------------------------ */}
         {stage === "gateway" && (
           <div className="p-5 sm:p-6">
-            <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
+            <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-muted">
-                  Kairos Secure Checkout
-                </p>
-                <p className="text-sm text-muted">Pay with bank transfer</p>
+                <h2 className="text-[19px] font-semibold">Pay by bank transfer</h2>
+                <p className="mt-0.5 text-[14px] text-ink-2">To a one-time escrow account. It expires in 30 minutes.</p>
               </div>
-              <span className="text-xl font-extrabold text-accent">
-                {naira(finalAmount)}
-              </span>
+              {SHOW_SIMULATED && (
+                <span className="shrink-0 rounded-[4px] border border-line-strong px-1.5 py-0.5 text-[12px] text-ink-2" title="No real money moves in this prototype">
+                  Simulated
+                </span>
+              )}
             </div>
 
-            <p className="mb-3 text-sm text-muted">
-              Transfer <b className="text-foreground">{naira(finalAmount)}</b>{" "}
-              to the one-time account below. It expires in 30 minutes.
-            </p>
-
-            <div className="mb-4 flex flex-col gap-2 rounded-xl border border-line bg-surface p-4 font-mono text-sm">
-              <div className="flex justify-between">
-                <span className="text-muted">Bank</span>
-                <b>Wema Bank (Kairos Escrow)</b>
+            <dl className="figures mt-5 divide-y divide-line rounded-[10px] bg-wash px-4 text-[14.5px]">
+              {[
+                ["Bank", "Wema Bank (Kairos Escrow)"],
+                ["Account number", checkout?.account.replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3")],
+                ["Account name", `KAIROS ESCROW / ${checkout?.reference}`],
+              ].map(([k, v]) => (
+                <div key={k} className="flex items-baseline justify-between gap-4 py-3">
+                  <dt className="text-ink-2">{k}</dt>
+                  <dd className="text-right font-medium">{v}</dd>
+                </div>
+              ))}
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="text-ink-2">Amount</dt>
+                <dd className="amount text-[20px] font-semibold">{naira(finalAmount)}</dd>
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted">Account number</span>
-                <b className="tracking-wider">{checkout?.account}</b>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted">Account name</span>
-                <b>KAIROS ESCROW / {checkout?.reference}</b>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted">Amount</span>
-                <b className="text-accent">{naira(finalAmount)}</b>
-              </div>
-            </div>
+            </dl>
 
             <button
               onClick={confirmPayment}
-              className="w-full rounded-full bg-accent py-3 font-bold text-on-accent transition hover:bg-accent/90"
+              className="mt-5 w-full rounded-full bg-indigo py-3 text-[16px] font-semibold text-on-indigo transition-colors hover:bg-indigo-hover"
             >
-              I have completed this transfer
+              I have sent the transfer
             </button>
             <button
               onClick={() => setStage("amount")}
-              className="mt-2 w-full rounded-full border border-line py-2.5 text-sm font-bold text-muted transition hover:bg-surface"
+              className="mt-2 w-full rounded-full py-2.5 text-[15px] font-medium text-ink-2 transition-colors hover:bg-wash"
             >
-              ← Change amount
+              Change the amount
             </button>
-            <p className="mt-3 text-center text-[12px] text-muted">
-              Use the payment reference above for this transfer.
-            </p>
           </div>
         )}
 
-        {/* ---------------------------- confirming ---------------------------- */}
         {stage === "confirming" && (
-          <div className="flex flex-col items-center gap-4 p-10">
-            <div className="h-10 w-10 animate-spin rounded-full border-[3px] border-line border-t-accent" />
-            <p className="animate-pulse-soft text-muted">
-              Confirming your transfer…
-            </p>
-            <p className="font-mono text-[12px] text-muted">
-              {checkout?.reference}
-            </p>
+          <div className="flex flex-col items-center gap-4 px-8 py-12 text-center" role="status">
+            <KairosMark size={40} sand className="animate-breathe text-ink" />
+            <p className="text-[16px] font-medium">Confirming your transfer</p>
+            <p className="figures text-meta text-muted">Reference {checkout?.reference}</p>
           </div>
         )}
 
-        {/* ------------------------------- done ------------------------------- */}
         {stage === "done" && (
-          <div className="flex flex-col items-center gap-3 p-8 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent/15 text-accent">
-              <svg viewBox="0 0 24 24" className="h-8 w-8 fill-current">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-              </svg>
-            </div>
-            <h2 className="text-xl font-extrabold">Donation received</h2>
-            <p className="text-sm leading-snug text-muted">
-              {naira(causeGets)} is now held in escrow for this cause after{" "}
-              {naira(upkeep)} upkeep.{" "}
+          <div className="flex flex-col items-center px-7 pb-7 pt-9 text-center" role="status">
+            <KairosMark size={44} sand className="text-ink" />
+            <h2 className="mt-4 text-[21px] font-semibold">Gift received</h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
+              <span className="amount font-semibold text-held-ink">{naira(causeGets)}</span> is held in escrow for this cause, after {naira(upkeep)} upkeep.{" "}
               {guest
-                ? "Your donation is anonymous. Follow this cause’s public ledger to see payments to vendors."
-                : "Whenever it is paid out to a vendor, you get a notification showing your share of the payment."}
+                ? "Your gift is anonymous. Every payment to a provider will show on the public ledger."
+                : "When it is paid to a provider, you will get an alert showing your share of that payment."}
             </p>
             <button
               onClick={onClose}
-              className="mt-2 w-full rounded-full bg-accent py-3 font-bold text-on-accent hover:bg-accent/90"
+              className="mt-6 w-full rounded-full bg-indigo py-3 text-[16px] font-semibold text-on-indigo hover:bg-indigo-hover"
             >
               Done
             </button>

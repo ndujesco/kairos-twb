@@ -12,6 +12,12 @@ import {
 } from "@/lib/interview";
 import KairosMark from "@/components/KairosMark";
 import EvidencePreview from "@/components/EvidencePreview";
+import NavIcon from "@/components/NavIcon";
+import { naira } from "@/lib/format";
+import { SHOW_SIMULATED } from "@/lib/simulated";
+
+/* The four steps really are a sequence, so they are numbered. */
+const STEPS = ["Your story", "Budget", "Identity", "Publish"] as const;
 
 function faceDelay(ms: number, signal: AbortSignal) {
   return new Promise<void>((resolve) => {
@@ -54,10 +60,6 @@ const DEFAULT_CHECKS: Check[] = [
       "Accepted uploads are available with the cause. More can be added later.",
   },
 ];
-
-function naira(n: number) {
-  return "₦" + Math.round(n).toLocaleString("en-NG");
-}
 
 const CATEGORIES = [
   "Medical",
@@ -131,6 +133,8 @@ export default function CreateWizard({
   const [checksShown, setChecksShown] = useState(0);
 
   useEffect(() => {
+    // leave the opening question where it is; follow the conversation once it starts
+    if (messages.length < 2 && !thinking) return;
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, thinking]);
 
@@ -221,7 +225,7 @@ export default function CreateWizard({
   );
 
   function validateCause() {
-    if (!title.trim() || !story.trim()) return "Title and story are required.";
+    if (!title.trim() || !story.trim()) return "Add a title and the story before you continue.";
     if (
       !budget.some(
         (b) => b.label.trim() && Number(b.amount.replace(/\D/g, "")) > 0,
@@ -229,8 +233,8 @@ export default function CreateWizard({
     )
       return "Add at least one budget line with an amount.";
     if (goal > user.raiseLimit)
-      return `Your trust level caps raises at ${naira(user.raiseLimit)}.`;
-    if (uploading) return "Please wait for the document upload to finish.";
+      return `You can raise up to ${naira(user.raiseLimit)} for now. Reduce the budget to fit.`;
+    if (uploading) return "Wait for the document upload to finish.";
     return "";
   }
   async function startIdentity() {
@@ -303,7 +307,7 @@ export default function CreateWizard({
 
   async function runChecksAndPublish() {
     if (!title.trim() || !story.trim())
-      return setError("Title and story are required.");
+      return setError("Add a title and the story before you continue.");
     const cleanBudget = budget.filter(
       (b) => b.label.trim() && parseInt(b.amount.replace(/\D/g, ""), 10) > 0,
     );
@@ -311,7 +315,7 @@ export default function CreateWizard({
       return setError("Add at least one budget line with an amount.");
     if (goal > user.raiseLimit)
       return setError(
-        `Your trust level caps raises at ${naira(user.raiseLimit)}. Reduce the budget or complete smaller causes first.`,
+        `You can raise up to ${naira(user.raiseLimit)} for now. Reduce the budget, or complete a smaller cause first to raise the limit.`,
       );
     setError("");
     setStage("checks");
@@ -349,7 +353,7 @@ export default function CreateWizard({
       });
       const j = await res.json();
       if (!res.ok) {
-        setError(j.error || "Failed to publish");
+        setError(j.error || "The cause was not published. Try again.");
         setStage("structure");
         return;
       }
@@ -363,35 +367,45 @@ export default function CreateWizard({
     }
   }
 
+  const stepIndex =
+    stage === "chat" ? 0 : stage === "structure" ? 1 : stage === "identity" ? 2 : 3;
+  const field =
+    "w-full rounded-[8px] border border-line-strong bg-paper px-3.5 py-2.5 text-[15px] outline-none placeholder:text-muted focus:border-indigo";
+  const overLimit = goal > user.raiseLimit;
+
   return (
-    <div className="flex min-h-screen flex-col">
-      <div className="sticky top-0 z-10 flex items-center gap-6 border-b border-line bg-background/80 px-4 py-3 backdrop-blur">
-        <Link href="/" className="rounded-full p-2 hover:bg-raised">
-          ←
-        </Link>
-        <div>
-          <h1 className="text-lg font-extrabold">Start a Cause</h1>
-          <p className="text-[13px] text-muted">
-            {stage === "chat" &&
-              "Step 1 of 4 - tell your story to the intake assistant"}
-            {stage === "structure" && "Step 2 of 4 - the verifiable structure"}
-            {stage === "identity" && "Step 3 of 4 - prove who you are"}
-            {(stage === "checks" || stage === "publishing") &&
-              "Step 4 of 4 - AI fraud screening"}
-          </p>
+    <div className="flex min-h-dvh flex-col">
+      <header className="sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur-md">
+        <div className="flex h-[57px] items-center gap-3 px-2">
+          <Link href="/" aria-label="Leave and go home" className="rounded-full p-2 text-ink hover:bg-wash">
+            <NavIcon name="Close" className="h-5 w-5" />
+          </Link>
+          <div className="min-w-0">
+            <h1 className="text-[17px] font-semibold leading-tight">Start a cause</h1>
+            <p className="text-meta leading-tight text-muted">
+              Step {stepIndex + 1} of 4: {STEPS[stepIndex]}
+            </p>
+          </div>
         </div>
-      </div>
+        <ol className="grid grid-cols-4 gap-1 px-4 pb-2.5" aria-label="Progress">
+          {STEPS.map((name, i) => (
+            <li key={name} aria-current={i === stepIndex ? "step" : undefined}>
+              <span className={`block h-[3px] rounded-[2px] ${i <= stepIndex ? "bg-indigo" : "bg-line"}`} />
+              <span className={`mt-1 hidden text-[12.5px] sm:block ${i === stepIndex ? "font-medium text-ink" : "text-muted"}`}>
+                {name}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </header>
 
       {error && stage !== "chat" && (
-        <p
-          role="alert"
-          className="mx-4 mt-3 rounded-xl border border-rose-400/40 p-3 text-sm text-rose-400"
-        >
+        <p role="alert" className="mx-4 mt-4 rounded-[8px] bg-alert-wash px-3.5 py-2.5 text-[14px] text-alert">
           {error}
         </p>
       )}
       {(stage === "chat" || stage === "structure" || stage === "identity") && (
-        <div className="px-4 pt-3">
+        <div className="px-4 pt-4">
           <EvidenceUpload
             files={uploads}
             onUploaded={(file) => setUploads((current) => [...current, file])}
@@ -399,58 +413,54 @@ export default function CreateWizard({
           />
         </div>
       )}
-      {/* ------------------------- STAGE 1: AI CHAT ------------------------- */}
+
+      {/* ------------------------- STAGE 1: THE INTERVIEW ------------------------- */}
       {stage === "chat" && (
         <>
-          <div className="flex-1 space-y-4 p-4">
-            {messages.map((m, i) => (
-              <div
-                key={i}
-                className={`flex ${m.from === "me" ? "justify-end" : "justify-start"}`}
-              >
-                <div
-                  className={`max-w-[85%] animate-slide-up rounded-2xl px-4 py-3 text-[15px] leading-relaxed ${
-                    m.from === "me"
-                      ? "rounded-br-sm bg-accent text-on-accent"
-                      : "rounded-bl-sm border border-line bg-surface"
-                  }`}
-                >
-                  {m.from === "ai" && (
-                    <span className="mb-1 flex items-center gap-1 text-xs font-bold text-accent">
-                      <KairosMark size={12} /> Kairos AI
-                    </span>
-                  )}
-                  {m.text}
-                  {m.hint && (
-                    <span className="mt-2 block text-[13px] text-muted">
-                      {m.hint}
-                    </span>
-                  )}
+          <div className="flex-1 space-y-5 px-4 py-5" aria-live="polite">
+            {messages.map((m, i) =>
+              m.from === "ai" ? (
+                <div key={i} className="animate-rise grid grid-cols-[22px_1fr] gap-x-2.5">
+                  <KairosMark size={18} sand className="mt-1 text-ink" />
+                  <div className="min-w-0">
+                    <p className="text-[13px] font-medium text-ink-2">Kairos</p>
+                    <p className="mt-0.5 whitespace-pre-line text-[15.5px] leading-relaxed">{m.text}</p>
+                    {m.hint && <p className="mt-1.5 text-meta text-muted">{m.hint}</p>}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ) : (
+                <div key={i} className="animate-rise flex justify-end">
+                  <p className="voice max-w-[85%] whitespace-pre-line rounded-[14px] rounded-br-[4px] bg-indigo-wash px-4 py-2.5 text-[16px]">
+                    {m.text}
+                  </p>
+                </div>
+              ),
+            )}
             {thinking && (
-              <div className="flex">
-                <div className="animate-pulse-soft rounded-2xl rounded-bl-sm border border-line bg-surface px-4 py-3 text-muted">
-                  typing…
-                </div>
+              <div className="grid grid-cols-[22px_1fr] gap-x-2.5" role="status">
+                <KairosMark size={18} sand className="animate-breathe mt-1 text-ink" />
+                <p className="pt-0.5 text-[14px] text-muted">Writing the next question</p>
               </div>
             )}
             <div ref={bottomRef} />
           </div>
-          <div className="sticky bottom-[68px] border-t border-line bg-background p-3 sm:bottom-0">
-            {error && <p role="alert" className="mb-2 text-sm text-rose-500">{error}</p>}
+          <div className="sticky bottom-[calc(60px+env(safe-area-inset-bottom))] border-t border-line bg-paper px-3 py-3 sm:bottom-0">
+            {error && (
+              <p role="alert" className="mb-2 rounded-[8px] bg-alert-wash px-3 py-2 text-[14px] text-alert">
+                {error}
+              </p>
+            )}
             <div className="flex items-end gap-2">
               <textarea
                 ref={inputRef}
                 value={input}
                 disabled={thinking}
                 rows={1}
+                aria-label="Your answer"
                 onChange={(e) => {
                   setInput(e.target.value);
                   e.target.style.height = "auto";
-                  e.target.style.height =
-                    Math.min(e.target.scrollHeight, 140) + "px";
+                  e.target.style.height = Math.min(e.target.scrollHeight, 140) + "px";
                 }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
@@ -458,374 +468,302 @@ export default function CreateWizard({
                     send();
                   }
                 }}
-                placeholder="Type your answer… (Shift+Enter for a new line)"
-                className="max-h-[140px] flex-1 resize-none overflow-y-auto rounded-2xl border border-line bg-transparent px-4 py-3 leading-snug outline-none placeholder:text-muted focus:border-accent"
+                placeholder="Your answer"
+                className="voice max-h-[140px] flex-1 resize-none overflow-y-auto rounded-[18px] border border-line-strong bg-paper px-4 py-2.5 text-[16px] leading-snug outline-none placeholder:font-sans placeholder:text-muted focus:border-indigo"
               />
               <button
                 onClick={send}
                 disabled={thinking || uploading || !input.trim()}
-                className="rounded-full bg-accent px-5 py-3 font-bold text-on-accent disabled:opacity-40"
+                aria-label={error ? "Send again" : "Send"}
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-indigo text-on-indigo transition-colors hover:bg-indigo-hover disabled:bg-line disabled:text-muted"
               >
-                {error ? "Try again" : "Send"}
+                <NavIcon name="Send" className="h-5 w-5" />
               </button>
             </div>
+            <p className="mt-1.5 hidden text-[12.5px] text-muted sm:block">Enter to send, Shift and Enter for a new line.</p>
           </div>
         </>
       )}
 
-      {/* --------------------- STAGE 2: STRUCTURED FORM --------------------- */}
+      {/* --------------------- STAGE 2: WHAT DONORS WILL SEE --------------------- */}
       {stage === "structure" && (
-        <div className="flex flex-col gap-4 p-4">
+        <div className="flex flex-col gap-6 px-4 py-5">
+          <p className="text-[15px] text-ink-2">
+            This is drafted from your answers. Check every line: once you publish, the budget cannot change and each line can only be paid to the provider you name.
+          </p>
           <EvidencePreview files={uploads} />
-          <div>
-            <label className="mb-1 block text-sm font-bold">Cause title</label>
-            <input
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-xl border border-line bg-transparent px-4 py-3 outline-none focus:border-accent"
-            />
-          </div>
 
-          <div>
-            <label className="mb-1 block text-sm font-bold">Category</label>
-            <div className="flex flex-wrap gap-2">
+          <label className="block">
+            <span className="mb-1.5 block text-[14px] font-medium">Title</span>
+            <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={70} className={`${field} text-[16px] font-medium`} />
+          </label>
+
+          <fieldset>
+            <legend className="mb-1.5 text-[14px] font-medium">Category</legend>
+            <div className="flex flex-wrap gap-1.5">
               {CATEGORIES.map((c) => (
                 <button
                   key={c}
+                  type="button"
+                  aria-pressed={category === c}
                   onClick={() => setCategory(c)}
-                  className={`rounded-full border px-4 py-1.5 text-sm font-bold transition ${
-                    category === c
-                      ? "border-accent bg-accent/15 text-accent"
-                      : "border-line text-muted hover:bg-surface"
+                  className={`rounded-[6px] border px-3 py-1.5 text-[14px] transition-colors ${
+                    category === c ? "border-ink bg-ink font-medium text-paper" : "border-line-strong text-ink-2 hover:bg-wash"
                   }`}
                 >
                   {c}
                 </button>
               ))}
             </div>
-          </div>
+          </fieldset>
 
-          <div>
-            <label className="mb-1 block text-sm font-bold">Your story</label>
-            <textarea
-              value={story}
-              onChange={(e) => setStory(e.target.value)}
-              rows={5}
-              className="w-full rounded-xl border border-line bg-transparent px-4 py-3 outline-none focus:border-accent"
-            />
-          </div>
+          <label className="block">
+            <span className="mb-1.5 block text-[14px] font-medium">The story</span>
+            <textarea value={story} onChange={(e) => setStory(e.target.value)} rows={6} className={`${field} voice text-[16px]`} />
+          </label>
 
-          <div>
-            <label className="mb-1 block text-sm font-bold">
-              Itemized budget{" "}
-              <span className="font-normal text-muted">
-                {" "}
-                - paid directly to vendors, never to you
-              </span>
-            </label>
-            <div className="flex flex-col gap-2">
+          <fieldset>
+            <legend className="text-[14px] font-medium">Budget</legend>
+            <p className="mt-0.5 text-meta text-ink-2">Each line is paid straight to the provider named on it, never to you.</p>
+            <div className="mt-3 hidden grid-cols-[1fr_8rem_11rem] gap-2 px-0.5 text-[12.5px] text-muted sm:grid" aria-hidden="true">
+              <span>What it pays for</span>
+              <span>Amount</span>
+              <span>Paid to</span>
+            </div>
+            <ol className="mt-1.5 flex flex-col gap-2">
               {budget.map((b, i) => (
-                <div
-                  key={i}
-                  className="flex flex-wrap gap-2 rounded-xl border border-line/60 p-2 sm:border-0 sm:p-0"
-                >
+                <li key={i} className="grid grid-cols-2 gap-2 rounded-[8px] border border-line p-2 sm:grid-cols-[1fr_8rem_11rem] sm:border-0 sm:p-0">
                   <input
                     value={b.label}
-                    onChange={(e) =>
-                      setBudget(
-                        budget.map((x, j) =>
-                          j === i ? { ...x, label: e.target.value } : x,
-                        ),
-                      )
-                    }
-                    placeholder="What for? e.g. Surgery"
-                    className="w-full flex-1 rounded-xl border border-line bg-transparent px-3 py-2 text-sm outline-none focus:border-accent sm:w-auto"
+                    aria-label={`Line ${i + 1}: what it pays for`}
+                    onChange={(e) => setBudget(budget.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))}
+                    placeholder="Surgery"
+                    className={`${field} col-span-2 sm:col-span-1`}
                   />
-                  <input
-                    value={b.amount}
-                    onChange={(e) =>
-                      setBudget(
-                        budget.map((x, j) =>
-                          j === i ? { ...x, amount: e.target.value } : x,
-                        ),
-                      )
-                    }
-                    placeholder="₦ amount"
-                    inputMode="numeric"
-                    className="min-w-0 flex-1 rounded-xl border border-line bg-transparent px-3 py-2 text-sm outline-none focus:border-accent sm:w-28 sm:flex-none"
-                  />
+                  <label className="flex items-center gap-1 rounded-[8px] border border-line-strong bg-paper pl-3 focus-within:border-indigo">
+                    <span className="amount text-muted" aria-hidden="true">₦</span>
+                    <input
+                      value={b.amount}
+                      aria-label={`Line ${i + 1}: amount in naira`}
+                      onChange={(e) => setBudget(budget.map((x, j) => (j === i ? { ...x, amount: e.target.value } : x)))}
+                      inputMode="numeric"
+                      className="amount w-full min-w-0 bg-transparent py-2.5 pr-3 text-[15px] outline-none"
+                    />
+                  </label>
                   <input
                     value={b.vendorName}
-                    onChange={(e) =>
-                      setBudget(
-                        budget.map((x, j) =>
-                          j === i ? { ...x, vendorName: e.target.value } : x,
-                        ),
-                      )
-                    }
-                    placeholder="Vendor e.g. LUTH"
-                    className="min-w-0 flex-1 rounded-xl border border-line bg-transparent px-3 py-2 text-sm outline-none focus:border-accent sm:w-36 sm:flex-none"
+                    aria-label={`Line ${i + 1}: provider paid`}
+                    onChange={(e) => setBudget(budget.map((x, j) => (j === i ? { ...x, vendorName: e.target.value } : x)))}
+                    placeholder="LUTH"
+                    className={field}
                   />
-                </div>
+                </li>
               ))}
-            </div>
-            <div className="mt-2 flex items-center justify-between">
-              <button
-                onClick={() =>
-                  setBudget([
-                    ...budget,
-                    { label: "", amount: "", vendorName: "" },
-                  ])
-                }
-                className="text-sm font-bold text-accent hover:underline"
-              >
-                + Add line item
-              </button>
-              <p className="text-sm">
-                Total goal: <b className="text-accent">{naira(goal)}</b>{" "}
-                <span className="text-muted">
-                  (your cap: {naira(user.raiseLimit)})
-                </span>
-              </p>
-            </div>
-          </div>
+            </ol>
+            <button
+              type="button"
+              onClick={() => setBudget([...budget, { label: "", amount: "", vendorName: "" }])}
+              className="mt-2 rounded-full px-2 py-1 text-[14px] font-medium text-indigo hover:bg-indigo-wash"
+            >
+              Add a line
+            </button>
+            <dl className="figures mt-3 border-t border-ink pt-2.5 text-[15px]">
+              <div className="flex items-baseline justify-between">
+                <dt className="font-medium">Goal</dt>
+                <dd className={`amount text-[20px] font-semibold ${overLimit ? "text-alert" : ""}`}>{naira(goal)}</dd>
+              </div>
+              <div className="flex items-baseline justify-between text-meta text-ink-2">
+                <dt>You can raise up to</dt>
+                <dd className="amount">{naira(user.raiseLimit)}</dd>
+              </div>
+            </dl>
+          </fieldset>
 
-          <div>
-            <label className="mb-1 block text-sm font-bold">
-              Evidence attached
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {evidence.map((ev, i) => (
-                <span
-                  key={i}
-                  className="flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 text-sm"
-                >
-                  {ev}
-                  <button
-                    onClick={() =>
-                      setEvidence(evidence.filter((_, j) => j !== i))
-                    }
-                    className="ml-1 text-muted hover:text-rose-400"
-                  >
-                    ✕
-                  </button>
-                </span>
-              ))}
-            </div>
-            <div className="mt-2 flex gap-2">
-              <input
-                value={evidenceInput}
-                onChange={(e) => setEvidenceInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && evidenceInput.trim()) {
-                    setEvidence([...evidence, evidenceInput.trim()]);
-                    setEvidenceInput("");
-                  }
-                }}
-                placeholder="e.g. Hospital bill from LUTH (press Enter)"
-                className="flex-1 rounded-xl border border-line bg-transparent px-3 py-2 text-sm outline-none focus:border-accent"
-              />
-            </div>
-            <p className="mt-1 text-[12px] text-muted">
-              These are document descriptions. Use Add documents above to attach
-              the actual files, now or after publishing.
+          <fieldset>
+            <legend className="text-[14px] font-medium">Documents you mention</legend>
+            <p className="mt-0.5 text-meta text-ink-2">
+              Short descriptions shown with the cause. Attach the files themselves with Add documents above, now or after publishing.
             </p>
+            {evidence.length > 0 && (
+              <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                {evidence.map((ev, i) => (
+                  <li key={i} className="flex items-center gap-1 rounded-[6px] bg-wash py-1 pl-2.5 pr-1 text-[14px]">
+                    <NavIcon name="Document" className="h-4 w-4 text-muted" />
+                    {ev}
+                    <button
+                      type="button"
+                      aria-label={`Remove ${ev}`}
+                      onClick={() => setEvidence(evidence.filter((_, j) => j !== i))}
+                      className="rounded-[4px] p-1 text-muted hover:bg-line hover:text-ink"
+                    >
+                      <NavIcon name="Close" className="h-3.5 w-3.5" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <input
+              value={evidenceInput}
+              onChange={(e) => setEvidenceInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && evidenceInput.trim()) {
+                  setEvidence([...evidence, evidenceInput.trim()]);
+                  setEvidenceInput("");
+                }
+              }}
+              aria-label="Describe a document, then press Enter"
+              placeholder="Hospital bill from LUTH, then Enter"
+              className={`${field} mt-2.5`}
+            />
+          </fieldset>
+
+          <div className="fade-to-paper sticky bottom-[calc(60px+env(safe-area-inset-bottom))] -mx-4 px-4 pb-4 pt-3 sm:bottom-0">
+            <button
+              onClick={startIdentity}
+              className="w-full rounded-full bg-indigo py-3 text-[16px] font-semibold text-on-indigo transition-colors hover:bg-indigo-hover"
+            >
+              Continue to the identity check
+            </button>
           </div>
-
-          {error && <p className="text-sm text-rose-400">{error}</p>}
-
-          <button
-            onClick={startIdentity}
-            className="rounded-full bg-accent py-3 font-bold text-on-accent transition hover:bg-accent/90"
-          >
-            Continue to identity check
-          </button>
         </div>
       )}
 
       {/* ------------------- STAGE 3: IDENTITY / FACE CHECK ------------------ */}
       {stage === "identity" && (
-        <div className="mx-auto w-full max-w-[560px] px-4 py-8">
-          <h2 className="text-xl font-extrabold">Prove it is you</h2>
-          <p className="mt-1 text-[15px] text-muted">
-            You are about to ask strangers for money, so this is the one moment
-            we check who you are. Donors never do this.
+        <div className="w-full px-4 py-6">
+          <div className="flex items-start justify-between gap-4">
+            <h2 className="text-[21px] font-semibold tracking-[-0.02em]">Confirm it is you</h2>
+            {SHOW_SIMULATED && (
+              <span className="mt-1 shrink-0 rounded-[4px] border border-line-strong px-1.5 py-0.5 text-[12px] text-ink-2">Simulated</span>
+            )}
+          </div>
+          <p className="mt-1 max-w-[52ch] text-[15px] text-ink-2">
+            You are about to ask people for money, so this is the one point where we check who you are. Givers never do this.
           </p>
+          {SHOW_SIMULATED && (
+            <p className="mt-2 max-w-[52ch] text-meta text-muted">
+              In this prototype the NIN lookup is not connected, and the face check plays a recorded clip.
+            </p>
+          )}
 
-          <div className="mt-6 border-b border-line pb-5">
-            <label className="text-[13px] font-bold text-muted">NIN</label>
+          <label className="mt-6 block max-w-[20rem]">
+            <span className="mb-1.5 block text-[14px] font-medium">NIN</span>
             <input
               value={nin}
-              onChange={(e) =>
-                setNin(e.target.value.replace(/\D/g, "").slice(0, 11))
-              }
+              onChange={(e) => setNin(e.target.value.replace(/\D/g, "").slice(0, 11))}
               placeholder="11 digits"
               inputMode="numeric"
+              autoComplete="off"
               disabled={idState !== "idle"}
-              className="mt-2 w-full rounded-xl border border-line bg-transparent px-4 py-3 text-[15px] outline-none focus:border-accent"
+              className={`${field} amount tracking-[0.06em]`}
             />
-            <p className="mt-2 text-[13px] text-muted">
-              Enter your 11-digit National Identification Number to continue.
-            </p>
-          </div>
+            <span className="mt-1.5 block text-meta text-muted">{nin.length} of 11 digits</span>
+          </label>
 
-          <div className="mt-6 flex flex-col gap-5 min-[420px]:flex-row">
-            <div className="relative h-[232px] w-[174px] shrink-0 overflow-hidden rounded-xl border border-line bg-background">
+          <div className="mt-6 flex flex-col gap-6 min-[420px]:flex-row">
+            <div className="relative h-[232px] w-[174px] shrink-0 overflow-hidden rounded-[10px] bg-wash">
               {idState === "idle" ? (
-                <div
-                  className="flex h-full flex-col items-center justify-center gap-3 bg-surface px-4 text-center text-muted"
-                  aria-label="Face check ready to start"
-                >
-                  <svg
-                    viewBox="0 0 48 48"
-                    className="h-12 w-12"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    aria-hidden="true"
-                  >
+                <div className="flex h-full flex-col items-center justify-center gap-3 px-4 text-center text-muted" aria-label="Face check ready to start">
+                  <svg viewBox="0 0 48 48" className="h-12 w-12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                     <path d="M16 7H9a2 2 0 0 0-2 2v7m25-9h7a2 2 0 0 1 2 2v7M7 32v7a2 2 0 0 0 2 2h7m16 0h7a2 2 0 0 0 2-2v-7" />
-                    <path d="M17 24h14m-7-7v14" />
+                    <circle cx="24" cy="21" r="6" />
+                    <path d="M14 36c2-5 6-7 10-7s8 2 10 7" />
                   </svg>
-                  <p className="text-xs leading-relaxed">
-                    {nin.length === 11
-                      ? "Ready for face check"
-                      : "Enter your NIN to begin"}
-                  </p>
+                  <p className="text-[13px] leading-snug">{nin.length === 11 ? "Ready" : "Enter your NIN first"}</p>
                 </div>
               ) : (
                 <>
-                <video
-                  ref={faceVideoRef}
-                  id="face-clip"
-                  muted
-                  playsInline
-                  preload="auto"
-                  onPlaying={() => setFacePreviewUnavailable(false)}
-                  className="h-full w-full object-cover"
-                >
-                  <source
-                    src="/demo/face-check.mp4?v=omohuma-20261118"
-                    type="video/mp4"
-                  />
-                  <source
-                    src="/demo/face-check.webm?v=omohuma-20261118"
-                    type="video/webm"
-                  />
-                </video>
-                {(idState === "opening" || facePreviewUnavailable) && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black px-3 text-center text-white/70" role="status">
-                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/20 border-t-white/70 motion-reduce:animate-none" aria-hidden="true" />
-                    <p className="text-xs">{facePreviewUnavailable ? "Camera preview unavailable" : "Opening camera…"}</p>
-                  </div>
-                )}
+                  <video
+                    ref={faceVideoRef}
+                    id="face-clip"
+                    muted
+                    playsInline
+                    preload="auto"
+                    onPlaying={() => setFacePreviewUnavailable(false)}
+                    className="h-full w-full object-cover"
+                  >
+                    <source src="/demo/face-check.mp4?v=omohuma-20261118" type="video/mp4" />
+                    <source src="/demo/face-check.webm?v=omohuma-20261118" type="video/webm" />
+                  </video>
+                  {(idState === "opening" || facePreviewUnavailable) && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#0e1124] px-3 text-center text-white/75" role="status">
+                      <KairosMark size={22} className="animate-breathe text-white/80" />
+                      <p className="text-[13px]">{facePreviewUnavailable ? "Camera preview unavailable" : "Opening the camera"}</p>
+                    </div>
+                  )}
                 </>
               )}
               {(idState === "scanning" || idState === "matched") && (
                 <div className="pointer-events-none absolute inset-0">
-                  <div className="absolute inset-x-3 top-3 bottom-3 rounded-lg border-2 border-accent/70" />
-                  {idState === "scanning" && (
-                    <div className="absolute inset-x-3 h-[2px] bg-accent shadow-[0_0_12px_2px] shadow-accent animate-scanline" />
-                  )}
+                  <div className="absolute inset-3 rounded-[8px] border-2 border-white/80" />
+                  {idState === "scanning" && <div className="animate-scanline absolute inset-x-3 h-[2px] bg-white/90" />}
                 </div>
               )}
               {idState === "matched" && (
-                <div className="absolute inset-0 flex items-center justify-center bg-background/55">
-                  <span className="text-3xl text-accent">✓</span>
+                <div className="absolute inset-0 grid place-items-center bg-[#0e1124]/45">
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-paid text-white">
+                    <NavIcon name="Check" className="h-6 w-6" />
+                  </span>
                 </div>
               )}
             </div>
 
             <div className="flex-1">
-              <p className="text-[13px] font-bold uppercase tracking-wider text-muted">
-                Liveness &amp; face match
+              <h3 className="text-[16px] font-semibold">Face check</h3>
+              <p className="mt-1 text-[14.5px] text-ink-2">
+                We compare a live picture of you with the photo on your NIN record.
               </p>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                Once your NIN is entered, select Start face check to continue.
-              </p>
-
-              <div className="mt-4 space-y-2 text-[14px]">
-                <Row
-                  label="Liveness"
-                  ok={idState === "scanning" || idState === "matched"}
-                  note={
-                    idState === "idle" || idState === "opening"
-                      ? "waiting"
-                      : "live person"
-                  }
-                />
-                <Row
-                  label="Face match"
-                  ok={idState === "matched"}
-                  note={
-                    idState === "idle" || idState === "opening"
-                      ? "waiting"
-                      : idScore + "%"
-                  }
-                />
-                <Row
-                  label="Name on record"
-                  ok={idState === "matched"}
-                  note={idState === "matched" ? "exact" : "waiting"}
-                />
-              </div>
+              <dl className="mt-4 divide-y divide-line border-y border-line text-[14.5px]">
+                <Row label="Live person" ok={idState === "scanning" || idState === "matched"} note={idState === "idle" || idState === "opening" ? "Waiting" : "Yes"} />
+                <Row label="Face match" ok={idState === "matched"} note={idState === "idle" || idState === "opening" ? "Waiting" : idScore + "%"} />
+                <Row label="Name on record" ok={idState === "matched"} note={idState === "matched" ? "Matches" : "Waiting"} />
+              </dl>
 
               {idState === "idle" && (
                 <button
                   onClick={runFaceCheck}
                   disabled={nin.length < 11 || uploading}
-                  className="mt-5 w-full rounded-full bg-accent py-3 font-bold text-on-accent transition hover:bg-accent/90 disabled:opacity-40"
+                  className="mt-5 w-full rounded-full bg-indigo py-3 text-[16px] font-semibold text-on-indigo transition-colors hover:bg-indigo-hover disabled:bg-line disabled:text-muted"
                 >
-                  Start face check
+                  Start the face check
                 </button>
               )}
               {idState === "scanning" && (
-                <p className="mt-5 text-[14px] text-accent animate-pulse-soft">
-                  Saving identity check…
-                </p>
+                <p className="mt-5 text-[14.5px] text-ink-2" role="status">Saving the identity check</p>
               )}
               {idState === "matched" && (
-                <p className="mt-5 text-[14px] font-bold text-accent">
-                  Identity confirmed. Screening the cause…
-                </p>
+                <p className="mt-5 text-[14.5px] font-medium text-paid-ink" role="status">Identity confirmed. Checking the cause next.</p>
               )}
             </div>
           </div>
         </div>
       )}
 
-      {/* ---------------------- STAGE 4: FRAUD SCREEN ---------------------- */}
+      {/* ---------------------- STAGE 4: CHECKS, THEN PUBLISH ---------------------- */}
       {(stage === "checks" || stage === "publishing") && (
-        <div className="flex flex-col gap-3 p-6">
-          <h2 className="text-lg font-extrabold">
-            {title ? `Screening “${title}”` : "Screening this cause"}
-          </h2>
-          {checks.map((c, i) => (
-            <div
-              key={i}
-              className={`flex items-center gap-3 rounded-xl border p-3 text-sm transition ${
-                i < checksShown ? "border-accent/40 bg-accent/5" : "border-line"
-              }`}
-            >
-              {i < checksShown ? (
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4 shrink-0 fill-current text-accent"
-                >
-                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                </svg>
-              ) : (
-                <div className="h-4 w-4 animate-spin rounded-full border-2 border-line border-t-accent" />
-              )}
-              <div>
-                <p className="font-bold">{c.label}</p>
-                {i < checksShown && <p className="text-muted">{c.result}</p>}
-              </div>
-            </div>
-          ))}
+        <div className="px-4 py-6">
+          <h2 className="text-[21px] font-semibold tracking-[-0.02em]">Before it goes live</h2>
+          {title && <p className="mt-1 text-[15px] text-ink-2">{title}</p>}
+          <ol className="mt-5 divide-y divide-line border-y border-line">
+            {checks.map((c, i) => {
+              const done = i < checksShown;
+              return (
+                <li key={i} className="grid grid-cols-[24px_1fr] gap-x-3 py-3.5">
+                  <span className={`mt-0.5 grid h-5 w-5 place-items-center rounded-full ${done ? "bg-paid text-white" : "border border-line-strong"}`}>
+                    {done && <NavIcon name="Check" className="h-3.5 w-3.5" />}
+                  </span>
+                  <div>
+                    <p className={`font-medium ${done ? "" : "text-muted"}`}>{c.label}</p>
+                    {done && <p className="animate-rise mt-0.5 text-[14.5px] text-ink-2">{c.result}</p>}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
           {stage === "publishing" && (
-            <p className="animate-pulse-soft mt-2 text-center text-muted">
-              Publishing your cause…
+            <p className="mt-5 flex items-center gap-2 text-[15px] text-ink-2" role="status">
+              <KairosMark size={18} sand className="animate-breathe text-ink" />
+              Publishing your cause
             </p>
           )}
         </div>
@@ -834,22 +772,14 @@ export default function CreateWizard({
   );
 }
 
-function Row({
-  label,
-  ok,
-  note,
-}: {
-  label: string;
-  ok: boolean;
-  note: string;
-}) {
+function Row({ label, ok, note }: { label: string; ok: boolean; note: string }) {
   return (
-    <div className="flex items-center justify-between border-b border-line/60 pb-2">
-      <span className="text-muted">{label}</span>
-      <span className={ok ? "font-bold text-accent" : "text-muted"}>
-        {ok ? "✓ " : ""}
+    <div className="flex items-center justify-between py-2.5">
+      <dt className="text-ink-2">{label}</dt>
+      <dd className={`flex items-center gap-1.5 ${ok ? "font-medium text-paid-ink" : "text-muted"}`}>
+        {ok && <NavIcon name="Check" className="h-4 w-4" />}
         {note}
-      </span>
+      </dd>
     </div>
   );
 }

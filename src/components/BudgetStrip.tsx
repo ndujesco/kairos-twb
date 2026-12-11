@@ -34,14 +34,14 @@ export default function BudgetStrip({
   const toGo = Math.max(0, goal - raised);
 
   // escrow poured into the unpaid part of each line, in published order
-  let pool = held;
-  const segments = lines.map((l) => {
-    const paidHere = Math.min(l.spent, l.amount);
-    const room = l.amount - paidHere;
-    const heldHere = Math.min(room, pool);
-    pool -= heldHere;
-    return { ...l, paidHere, heldHere };
-  });
+  const segments = lines.reduce<{ pool: number; out: (BudgetLine & { paidHere: number; heldHere: number })[] }>(
+    (acc, l) => {
+      const paidHere = Math.min(l.spent, l.amount);
+      const heldHere = Math.min(l.amount - paidHere, acc.pool);
+      return { pool: acc.pool - heldHere, out: [...acc.out, { ...l, paidHere, heldHere }] };
+    },
+    { pool: held, out: [] },
+  ).out;
 
   const h = size === "page" ? "h-3" : "h-2.5";
 
