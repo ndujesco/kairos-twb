@@ -78,8 +78,13 @@ export default function BudgetStrip({
       <dl
         className={`figures mt-2 flex flex-wrap gap-x-4 gap-y-1 ${size === "page" ? "text-[14px]" : "text-meta"}`}
       >
-        <Key swatch="bg-paid" label="paid to providers" value={paid} strong={paid > 0} />
-        <Key swatch="held-hatch" label="held in escrow" value={held} strong={held > 0} />
+        {/* in the feed a zero is noise; on the cause page it is part of the record */}
+        {(size === "page" || paid > 0) && (
+          <Key swatch="bg-paid" label="paid to providers" value={paid} strong={paid > 0} />
+        )}
+        {(size === "page" || held > 0) && (
+          <Key swatch="held-hatch" label="held in escrow" value={held} strong={held > 0} />
+        )}
         {toGo > 0 && (
           <Key swatch="border border-line-strong bg-paper" label="still needed" value={toGo} />
         )}

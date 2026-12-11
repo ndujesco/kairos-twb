@@ -1,3 +1,4 @@
+import RailSearch from "./RailSearch";
 import Link from "next/link";
 import { dbConnect } from "@/lib/db";
 import { Cause, Disbursement } from "@/lib/models";
@@ -28,20 +29,7 @@ export default async function RightRail({ guest = false }: { guest?: boolean }) 
 
   return (
     <aside className="sticky top-0 hidden h-dvh w-[340px] shrink-0 flex-col gap-5 overflow-y-auto pb-6 pl-7 pr-2 pt-2.5 lg:flex">
-      <form
-        action="/explore"
-        className="flex shrink-0 items-center gap-3 rounded-full border border-transparent bg-wash px-4 py-2.5 text-muted focus-within:border-indigo focus-within:bg-paper"
-      >
-        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-          <path d="m20 20-4.6-4.6M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" />
-        </svg>
-        <input
-          name="q"
-          aria-label="Search causes"
-          placeholder="Search causes"
-          className="w-full min-w-0 bg-transparent text-[15px] text-ink outline-none placeholder:text-muted"
-        />
-      </form>
+      <RailSearch />
 
       <section className="shrink-0 rounded-[10px] border border-line">
         <header className="px-4 pb-1 pt-3.5">
