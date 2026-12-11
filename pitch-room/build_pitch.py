@@ -89,7 +89,7 @@ def files_dialog(content, links, presenter):
         return (f'<a class="presentation-file" href="{e(url)}" target="_blank" rel="noopener"{extra}>'
                 f'<strong>{e(label)}</strong>{sub}</a>')
     rows = [
-        item('Kairos-TWB-Demo.mp4', 'Demo video', 'The 3:16 recording, personal details blurred'),
+        item('Kairos-TWB-Demo.mp4', 'Demo video', 'The 3:16 recording of the working prototype'),
         item('Kairos-TWB-Deck-with-Demo.pptx', 'PowerPoint with the demo', 'Present from this: slide 5 plays the recording'),
         item('Kairos-TWB-Deck.pptx', 'PowerPoint', 'The same ten slides without the video'),
         item('Kairos-TWB-Deck.pdf', 'Pitch deck PDF', 'A static copy of the slides'),
@@ -194,7 +194,7 @@ def build(content, downloads=None):
     page_data = {'meta': content.META, 'slides': slides, 'scripts': scripts, 'presenters': content.PRESENTERS,
                  'defaultPresenter': presenter, 'questions': content.QUESTIONS, 'deckBase': '',
                  'demoSlide': demo['n'], 'demoVideoSeconds': demo['video_seconds'], 'demoUrl': demo_url or '',
-                 'storagePrefix': 'kairos-twb-room-v1', 'canonicalPath': '/pitch.html', 'scriptUrls': script_urls}
+                 'storagePrefix': 'kairos-twb-room-v2', 'canonicalPath': '/pitch.html', 'scriptUrls': script_urls}
     if not demo_id:
         page_data['demoPlaceholder'] = True
     data = json.dumps(page_data, ensure_ascii=False).replace('<', '\\u003c')
@@ -220,7 +220,7 @@ def build(content, downloads=None):
                                            ('Kairos-TWB-Demo.en.srt', 'Subtitles SRT ↗'), ('Kairos-TWB-Demo.en.vtt', 'Subtitles VTT ↗')]
                           if links.get(n))
     demo_panel = ('<div class="intro"><div><p class="kicker">Slide 5 · play at normal speed</p><h1>Watch the payment become a receipt.</h1>'
-                  f'<p>The {mmss(demo["video_seconds"])} recording: the APWEN finale demo with the anonymous donation, four 3-second section cards, personal details blurred.</p></div></div>'
+                  f'<p>The {mmss(demo["video_seconds"])} recording: the APWEN finale demo with the anonymous donation, four 3-second section cards.</p></div></div>'
                   + (f'<p><a class="button primary" href="{e(demo_url)}" target="_blank" rel="noopener">Open on Google Drive</a> {demo_files}</p>' if demo_url
                      else f'<p><a class="button" href="{e(folder)}" target="_blank" rel="noopener">Open the Drive folder</a></p>')
                   + '<div class="demo-tab-stage" id="demo-tab-stage"></div>')

@@ -49,7 +49,7 @@
   {
    "id": "t05",
    "question": "Is the data in the demo real?",
-   "answer": "The recording uses our own team accounts, with consent, and blurs personal details such as the NIN, the face capture, inboxes and the matriculation number. The live site uses sample people and causes. No real money moves.",
+   "answer": "The recording uses our own team accounts, with consent. The live site uses sample people and causes. No real money moves.",
    "category": "TWB AI Hackathon",
    "priority": false,
    "display_number": 5
@@ -739,24 +739,24 @@
   {
    "id": "q091",
    "category": "Pilot and team",
-   "question": "Who is participating in this competition?",
-   "answer": "Sokenu Abigail and Omohuma Miracle represent Kairos in both competitions. Abigail is the team lead and product manager; Miracle leads product design. They are the only two people named and pictured in the shared deck.",
+   "question": "Who is on the team?",
+   "answer": "Sokenu Abigail is the team lead and product manager, Omohuma Miracle is the product designer, and Ndujekwu Ugochukwu is the CTO and software engineer. Ugochukwu and Miracle are presenting.",
    "priority": true,
    "display_number": 90
   },
   {
    "id": "q092",
    "category": "Pilot and team",
-   "question": "Did the two of you write every part of the code?",
-   "answer": "We are the two people representing this entry. Kairos is an existing team project with product, design and engineering contributions documented in its history. We should describe our own contributions accurately rather than imply the code was all written by the two people on this call.",
+   "question": "Who wrote the code?",
+   "answer": "Ugochukwu leads the engineering and rebuilt this prototype for the hackathon with AI coding tools, which we disclose. Kairos is an existing team project, and its product, design and engineering contributions are recorded in its history.",
    "priority": false,
    "display_number": 91
   },
   {
    "id": "q093",
    "category": "Pilot and team",
-   "question": "Who answers technical questions if your developers aren't on the call?",
-   "answer": "Both of us should understand the core journey, what the server checks, how donor shares are calculated and what is simulated. We have the source and preparation notes to support that. If a detail needs checking, we'll say so and verify it rather than improvise an answer.",
+   "question": "Who answers the technical questions?",
+   "answer": "Ugochukwu built the prototype and takes the technical questions. Miracle can speak to the product and its design. If a detail needs checking, we will say so and verify it rather than improvise an answer.",
    "priority": false,
    "display_number": 92
   },
@@ -764,7 +764,7 @@
    "id": "q094",
    "category": "Pilot and team",
    "question": "Why are you the right people to work on this?",
-   "answer": "The idea comes from a giving problem we have encountered ourselves, and we have taken it beyond a description into a working prototype. Abigail brings product and project leadership; Miracle brings product design. Our next responsibility is to test the assumptions with real organisers and suitable payment partners.",
+   "answer": "The idea comes from a giving problem we have met ourselves, and we have taken it beyond a description into a working prototype. Abigail brings product and project leadership, Miracle brings product design and Ugochukwu brings the engineering. Our next responsibility is to test the assumptions with real organisers and suitable payment partners.",
    "priority": false,
    "display_number": 93
   },
@@ -812,7 +812,7 @@
    "id": "q100",
    "category": "Pilot and team",
    "question": "What should you ask the organisers?",
-   "answer": "Confirm the start time, meeting link and how long is available for the deck, demo and questions. Ask what they most want to see before the next stage and what support or introductions are available. The two competitions have separate logistics; the shared product pitch stays the same.",
+   "answer": "Confirm the running order on Sunday, how long is available for the pitch, demo and questions, and whether the presenting laptop can play sound. Ask what the judges most want to see and what support or introductions follow the hackathon.",
    "priority": false,
    "display_number": 99
   },

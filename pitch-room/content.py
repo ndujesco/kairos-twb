@@ -12,12 +12,12 @@ DEMO = json.loads((HERE / 'demo.json').read_text())
 QA = json.loads((HERE / 'questions.json').read_text())
 DRIVE = json.loads((HERE / 'drive.json').read_text())
 
-TEAM = 'Sokenu Abigail · Omohuma Miracle'
+TEAM = 'Sokenu Abigail · Omohuma Miracle · Ndujekwu Ugochukwu'
 PRESENTERS = {
+    'ugochukwu': {'name': 'Ugochukwu', 'full_name': 'Ndujekwu Ugochukwu'},
     'miracle': {'name': 'Miracle', 'full_name': 'Omohuma Miracle'},
-    'abigail': {'name': 'Abigail', 'full_name': 'Sokenu Abigail'},
 }
-DEFAULT_PRESENTER = 'miracle'
+DEFAULT_PRESENTER = 'ugochukwu'
 ALLOWANCE_SECONDS = 360  # six minutes, demo included
 
 
@@ -32,7 +32,7 @@ SLIDES = [
     ], 'Introduce yourself. Keep the opening in the supplied wording.'),
     section('A transfer succeeds. The doubt stays.', [
         "Our school fees went up recently, and a final year student who couldn't afford it posted an appeal so he wouldn't drop out. People gave. But then more posts appeared, and my friends and I started to wonder if they were all real, because the screenshots looked identical and very easy to edit.",
-        'Now over 63% of Nigerians are living in poverty and sometimes depend on the goodwill of others to access a need and many times people really want to help.',
+        'Over 63% of Nigerians are living in poverty and sometimes depend on the goodwill of others to access a need and many times people really want to help.',
         "But dishonest people have made skepticism the rational response, and so potential donors hold back even when the plea is legitimate, and real needs go unmet. The missing piece is not compassion. It's a trusted middle layer.",
     ], 'Let the school-fees story land, then point to the 133M card when you give the 63%. Source: NBS Multidimensional Poverty Index 2022.'),
     section('How Kairos works.', [
@@ -61,9 +61,9 @@ SLIDES = [
         "We start with school fees because they're easy to verify in Nigeria. We have spoken with our department bodies that help raise funds for students and have got very a positive response.",
         'Then we plan to move to hospitals and other service providers.',
     ], 'Retain the supplied phrasing. Departmental feedback is qualitative interest, not a completed live-money pilot.'),
-    section('Abigail and Miracle.', [
-        "And this is the team. I'm Miracle, the product designer. Abigail is our team lead and product manager.",
-    ], 'Introduce both people on the slide. Either Abigail or Miracle can lead this presentation.'),
+    section('Abigail, Miracle and Ugochukwu.', [
+        "And this is the team. I'm Miracle, the product designer. Abigail is our team lead and product manager, and Ugochukwu is our CTO and software engineer.",
+    ], 'Introduce all three people on the slide. Either Ugochukwu or Miracle can lead this presentation.'),
     section('Give with proof, not faith.', [
         'In short, Kairos turns charitable giving from an act of blind trust into one of complete transparency.',
         "We are not claiming to make fraud impossible. We're building Kairos to make it very difficult, visible, traceable, capped and unprofitable.",
@@ -86,10 +86,10 @@ for s in SLIDES:
 
 def slides_for_presenter(presenter):
     def spoken(p):
-        if presenter == 'abigail':
-            p = p.replace('My name is Omohuma Miracle,', 'My name is Sokenu Abigail,')
-            p = p.replace("I'm Miracle, the product designer. Abigail is our team lead and product manager.",
-                          "I'm Abigail, the team lead and product manager. Miracle is our product designer.")
+        if presenter == 'ugochukwu':
+            p = p.replace('My name is Omohuma Miracle,', 'My name is Ndujekwu Ugochukwu,')
+            p = p.replace("I'm Miracle, the product designer. Abigail is our team lead and product manager, and Ugochukwu is our CTO and software engineer.",
+                          "I'm Ugochukwu, the CTO and software engineer. Abigail is our team lead and product manager, and Miracle is our product designer.")
         return p
     return [dict(s, speaker=PRESENTERS[presenter]['name'], paragraphs=[spoken(p) for p in s['paragraphs']]) for s in SLIDES]
 
@@ -131,7 +131,7 @@ PAGE = dict(
               ['Presentation and demo (5)', 'The whole six minutes']],
     focus_label='Challenge 08:',
     focus_note='Kairos covers how help moves and is receipted. Private requests, matching and welfare-team approval are not built yet.',
-    source_note='Script: the APWEN finale script with the new slide 2. Deck: the Faith & Tech (Hult) design. Demo: the APWEN finale recording with the anonymous donation, personal details blurred.',
+    source_note='Script: the APWEN finale script with the new slide 2. Deck: the Faith & Tech (Hult) design. Demo: the APWEN finale recording with the anonymous donation.',
 )
 EVENT = dict(
     name='TWB AI Hackathon 2026', focus='The WaterBrook Church · Ikoyi · 11 to 13 December',
