@@ -20,28 +20,27 @@ export default function WalletTabs({
 }) {
   const [tab, setTab] = useState<"manage" | "give">("manage");
 
+  const Tab = ({ id, label }: { id: "manage" | "give"; label: string }) => (
+    <button
+      onClick={() => setTab(id)}
+      aria-selected={tab === id}
+      role="tab"
+      className={`relative flex-1 px-4 py-3.5 text-[15px] transition hover:bg-hover ${
+        tab === id ? "font-extrabold" : "font-semibold text-muted"
+      }`}
+    >
+      {label}
+      {tab === id && (
+        <span className="absolute inset-x-0 bottom-0 mx-auto h-1 w-16 rounded-full bg-accent" />
+      )}
+    </button>
+  );
+
   return (
     <>
-      <div role="tablist" className="sticky top-[57px] z-10 flex border-b border-line bg-paper/90 backdrop-blur-md">
-        {(
-          [
-            ["manage", manageLabel],
-            ["give", giveLabel],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            onClick={() => setTab(id)}
-            aria-selected={tab === id}
-            role="tab"
-            className={`relative flex-1 px-4 py-3 text-[15px] transition-colors hover:bg-wash ${
-              tab === id ? "font-semibold text-ink" : "text-muted"
-            }`}
-          >
-            {label}
-            {tab === id && <span className="absolute inset-x-0 bottom-0 mx-auto h-[3px] w-14 rounded-full bg-indigo" />}
-          </button>
-        ))}
+      <div role="tablist" className="sticky top-[57px] z-10 flex border-b border-line bg-background/70 backdrop-blur-md">
+        <Tab id="manage" label={manageLabel} />
+        <Tab id="give" label={giveLabel} />
       </div>
       <div>{tab === "manage" ? manage : give}</div>
     </>

@@ -5,8 +5,11 @@ import { useEffect, useState } from "react";
 type Mode = "system" | "light" | "dark";
 
 /**
- * Light, dark, or follow the system. A projector is rarely as dark as a laptop
- * screen, so the choice stays reachable on the day.
+ * Light and dark, with the system as the default.
+ *
+ * A projector is rarely as dark as a laptop screen, so the choice has to be
+ * reachable on the day rather than baked in. The chosen mode is remembered;
+ * "system" simply removes the attribute and lets the media query decide.
  */
 export default function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const [mode, setMode] = useState<Mode>("system");
@@ -29,30 +32,26 @@ export default function ThemeToggle({ compact = false }: { compact?: boolean }) 
   };
 
   const next: Mode = mode === "dark" ? "light" : mode === "light" ? "system" : "dark";
-  const label = mode === "system" ? "Match device" : mode === "light" ? "Light" : "Dark";
+  const label = mode === "system" ? "Theme: system" : mode === "light" ? "Theme: light" : "Theme: dark";
 
   return (
     <button
       onClick={() => choose(next)}
-      title={`Appearance: ${label}. Switch to ${next === "system" ? "match device" : next}.`}
-      aria-label={`Appearance: ${label}`}
+      title={`${label}. Click for ${next}.`}
+      aria-label={label}
       className={
         compact
-          ? "rounded-full p-2 text-ink-2 transition-colors hover:bg-wash"
-          : "flex items-center gap-4 rounded-full px-3 py-2.5 text-ink-2 transition-colors hover:bg-wash"
+          ? "rounded-full p-2 text-muted transition hover:bg-raised"
+          : "flex items-center gap-3 rounded-full p-3 text-muted transition hover:bg-raised"
       }
     >
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current">
         {mode === "light" ? (
-          <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-5v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4" />
+          <path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0-5v3m0 14v3M2 12h3m14 0h3M4.2 4.2l2.1 2.1m11.4 11.4l2.1 2.1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
         ) : mode === "dark" ? (
-          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+          <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
         ) : (
-          <>
-            <circle cx="12" cy="12" r="8" />
-            <path d="M12 4v16" />
-            <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none" />
-          </>
+          <path d="M12 3a9 9 0 000 18c1 0 1-1 1-1V4s0-1-1-1z" />
         )}
       </svg>
       {!compact && <span className="hidden text-[15px] xl:block">{label}</span>}

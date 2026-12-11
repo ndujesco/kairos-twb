@@ -9,11 +9,10 @@ import {
   type IUser,
 } from "@/lib/models";
 import { getSessionUser } from "@/lib/session";
-import { naira, timeAgo } from "@/lib/format";
+import { naira, timeAgo, gradient } from "@/lib/format";
 import Avatar from "@/components/Avatar";
 import VerifiedBadge from "@/components/VerifiedBadge";
-import BudgetStrip from "@/components/BudgetStrip";
-import NavIcon from "@/components/NavIcon";
+import ProgressBar from "@/components/ProgressBar";
 import CauseActions from "./CauseActions";
 import NoPersonalAccounts from "@/components/NoPersonalAccounts";
 import EvidenceViewer from "@/components/EvidenceViewer";
@@ -97,95 +96,132 @@ export default async function CausePage(props: {
       .lean(),
   ]);
 
-  const isOwner = Boolean(viewer) && String(cause.organizer._id) === String(viewer!._id);
-  const org = cause.organizer;
-  const paidTotal = cause.budget.reduce((n, b) => n + Math.min(b.spent ?? 0, b.amount), 0);
-  const dateFmt = (d: Date | string) =>
-    new Date(d).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" });
+  const pct = Math.min(
+    100,
+    Math.round((cause.raised / Math.max(cause.goal, 1)) * 100),
+  );
 
-  // the money story as one public ledger, newest first
+  // merge the money story into one public ledger, newest first
   const ledger = [
     ...donations.map((d) => ({
       kind: "in" as const,
       at: new Date(d.createdAt),
-      label: d.anonymous ? "Anonymous gift" : d.donor ? `Gift from @${d.donor.handle}` : "Gift",
-      detail: "into escrow",
+      label: d.anonymous
+        ? "Anonymous donation"
+        : d.donor
+          ? `@${d.donor.handle} donated`
+          : "Donation",
       amount: d.amount,
     })),
     ...disbursements.map((d) => ({
       kind: "out" as const,
       at: new Date(d.createdAt),
-      label: `Paid to ${d.vendorName}`,
-      detail: `${d.budgetLabel}, invoice ${d.invoiceNo}`,
+      label: `Paid ${d.vendorName} - ${d.budgetLabel} (Invoice ${d.invoiceNo})`,
       amount: d.amount,
     })),
   ].sort((a, b) => b.at.getTime() - a.at.getTime());
 
   return (
-    <div className="pb-10">
-      <div className="sticky top-0 z-10 flex items-center gap-4 border-b border-line bg-paper/90 px-2 py-2 backdrop-blur-md">
-        <Link href="/" className="rounded-full p-2 text-ink hover:bg-wash" aria-label="Back to the feed">
-          <NavIcon name="Back" className="h-5 w-5" />
+    <div>
+      <div className="sticky top-0 z-10 flex items-center gap-6 border-b border-line bg-background/80 px-4 py-3 backdrop-blur">
+        <Link href="/" className="rounded-full p-2 hover:bg-raised">
+          ←
         </Link>
-        <div className="min-w-0">
-          <p className="truncate text-[16px] font-semibold leading-tight">{cause.title}</p>
-          <p className="figures text-meta text-muted">
-            {cause.donorCount} {cause.donorCount === 1 ? "giver" : "givers"}, {cause.vouches?.length ?? 0} vouching
+        <div>
+          <h1 className="text-lg font-extrabold leading-tight">
+            {cause.title}
+          </h1>
+          <p className="text-[13px] text-muted">
+            {cause.category} · {cause.donorCount} donors
           </p>
         </div>
       </div>
 
-      <header className="px-4 pt-5">
-        <div className="flex items-center gap-3">
-          <Link href={`/profile/${org.handle}`}>
-            <Avatar name={org.name} color={org.avatarColor} size={11} square={org.role === "ngo"} />
-          </Link>
-          <div className="min-w-0 flex-1 leading-tight">
-            <p className="flex items-center gap-1.5 font-semibold">
-              <Link href={`/profile/${org.handle}`} className="truncate hover:underline">{org.name}</Link>
-              {org.verified?.identity && <VerifiedBadge />}
-              {org.role === "ngo" && (
-                <span className="rounded-[4px] border border-line-strong px-1 text-[11.5px] font-medium text-ink-2">NGO</span>
-              )}
-            </p>
-            <p className="mt-0.5 text-[14px] text-muted">
-              @{org.handle}, organising
+      {/* organizer */}
+      <div className="flex flex-wrap items-center gap-3 px-4 pt-4">
+        <Link href={`/profile/${cause.organizer.handle}`}>
+          <Avatar
+            emoji={cause.organizer.emoji}
+            color={cause.organizer.avatarColor}
+            size={11}
+          />
+        </Link>
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-1 font-bold">
+            {cause.organizer.name}
+            {cause.organizer.verified?.identity && <VerifiedBadge />}
+            {cause.organizer.role === "ngo" && (
+              <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-400">
+                NGO
+              </span>
+            )}
+          </p>
+          <p className="text-sm text-muted">
+            @{cause.organizer.handle} · organizer · identity on file
+          </p>
+        </div>
+        {cause.status === "completed" ? (
+          <span className="rounded-full bg-accent/15 px-3 py-1 text-sm font-bold text-accent">
+            Completed
+          </span>
+        ) : cause.status === "funded" ? (
+          <span className="rounded-full bg-sky-500/15 px-3 py-1 text-sm font-bold text-sky-400">
+            Fully funded
+          </span>
+        ) : (
+          <span className="rounded-full bg-raised px-3 py-1 text-sm font-bold">
+            Live
+          </span>
+        )}
+      </div>
+
+      {/* cover + story */}
+      <div className="px-4">
+        <div
+          className={`mt-4 flex h-52 items-center justify-center rounded-2xl border border-line bg-gradient-to-br text-7xl ${gradient(cause.coverColor)}`}
+        >
+          {cause.coverEmoji}
+        </div>
+        <p className="mt-4 whitespace-pre-line text-[15px] leading-relaxed">
+          {cause.story}
+        </p>
+      </div>
+
+      {/* progress + actions */}
+      <div className="mx-4 mt-5 rounded-2xl border border-line p-4">
+        {!viewer && (
+          <div className="mb-4 border-b border-line pb-4 text-sm leading-relaxed">
+            <p className="font-bold">Your donation will be anonymous.</p>
+            <p className="mt-1 text-muted">
+              You’re not signed in, so your name won’t appear on the public
+              ledger.{" "}
+              <Link
+                href={`/login?next=${encodeURIComponent(`/cause/${cause.slug}`)}`}
+                className="font-bold text-accent hover:underline"
+              >
+                Sign in
+              </Link>{" "}
+              for personal receipts and payment notifications, or continue as a
+              guest.
             </p>
           </div>
-          <StatusMark status={cause.status} />
-        </div>
-
-        <h1 className="mt-5 text-[27px] font-semibold leading-[1.15] tracking-[-0.02em]">{cause.title}</h1>
-        <p className="mt-2 text-[14px] text-muted">
-          {cause.category}, published {dateFmt(cause.createdAt)}
-        </p>
-
-        <div className="voice mt-5 space-y-4 text-[16.5px] text-ink">
-          {cause.story.split(/\n\s*\n/).map((para, i) => (
-            <p key={i} className="whitespace-pre-line">{para}</p>
-          ))}
-        </div>
-      </header>
-
-      {/* the money */}
-      <section className="mx-4 mt-8 border-t border-ink pt-5" aria-labelledby="money">
-        <h2 id="money" className="sr-only">The money</h2>
-        <p className="figures flex flex-wrap items-baseline gap-x-2">
-          <span className="amount text-[38px] font-semibold leading-none tracking-[-0.02em]">{naira(cause.raised)}</span>
-          <span className="text-[15px] text-ink-2">raised of {naira(cause.goal)}</span>
-        </p>
-        <div className="mt-4">
-          <BudgetStrip goal={cause.goal} raised={cause.raised} escrow={cause.escrowBalance} budget={cause.budget.map((b) => ({ label: b.label, amount: b.amount, spent: b.spent ?? 0, vendor: b.vendor?.name ?? "" }))} size="page" />
-        </div>
-        {!viewer && (
-          <p className="mt-4 rounded-[10px] bg-wash px-3.5 py-3 text-[14px] leading-relaxed text-ink-2">
-            You are not signed in, so your gift will be anonymous: your name will not appear on the ledger.{" "}
-            <Link href={`/login?next=${encodeURIComponent(`/cause/${cause.slug}`)}`} className="font-semibold text-indigo hover:underline">
-              Sign in
-            </Link>{" "}
-            to get your own receipts and payment alerts.
-          </p>
         )}
+        <div className="mb-2 flex items-baseline justify-between">
+          <span className="text-2xl font-extrabold text-accent">
+            {naira(cause.raised)}
+          </span>
+          <span className="text-muted">
+            of {naira(cause.goal)} · {pct}%
+          </span>
+        </div>
+        <ProgressBar raised={cause.raised} goal={cause.goal} />
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-muted">
+          <span>{naira(cause.escrowBalance)} currently in escrow</span>
+          <span>
+            {cause.vouches?.length ?? 0} independent vouch
+            {(cause.vouches?.length ?? 0) === 1 ? "" : "es"}
+          </span>
+        </div>
         <CauseActions
           causeId={String(cause._id)}
           causeTitle={cause.title}
@@ -194,197 +230,259 @@ export default async function CausePage(props: {
           remaining={Math.max(0, cause.goal - cause.raised)}
           upkeepTaken={cause.upkeepTaken ?? 0}
           guest={!viewer}
-          isOwner={isOwner}
+          isOwner={
+            Boolean(viewer) &&
+            String(cause.organizer._id) === String(viewer!._id)
+          }
         />
-        {!isOwner && <NoPersonalAccounts where="cause" className="mt-4" />}
-      </section>
+        {!(viewer && String(cause.organizer._id) === String(viewer._id)) && (
+          <NoPersonalAccounts where="cause" className="mt-3" />
+        )}
+      </div>
 
-      {/* the published budget */}
-      <Section id="budget" title="Where every naira goes" note="Published before the first gift. Each line can only be paid to the provider named on it.">
-        <ul className="divide-y divide-line border-y border-line">
-          {cause.budget.map((b, i) => {
-            const spent = Math.min(b.spent ?? 0, b.amount);
-            const done = spent >= b.amount;
-            return (
-              <li key={i} className="py-3.5">
-                <div className="flex items-baseline justify-between gap-3">
-                  <p className="font-medium">{b.label}</p>
-                  <p className="amount shrink-0 text-[16px] font-semibold">{naira(b.amount)}</p>
-                </div>
-                <p className="mt-0.5 text-[14px] text-ink-2">
-                  Paid only to <span className="font-medium text-ink">{b.vendor.name}</span>{" "}
-                  <span className="figures text-muted">{b.vendor.account}</span>
-                </p>
-                <div className="mt-2.5 flex items-center gap-3">
-                  <span className="flex h-1.5 flex-1 overflow-hidden rounded-[2px] bg-line" aria-hidden="true">
-                    <span className="bg-paid" style={{ width: `${(spent / b.amount) * 100}%` }} />
-                  </span>
-                  <span className={`figures shrink-0 text-meta ${done ? "font-medium text-paid-ink" : "text-muted"}`}>
-                    {done ? "Paid in full" : spent > 0 ? `${naira(spent)} paid` : "Not paid yet"}
-                  </span>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="figures mt-3 flex justify-between text-[14px]">
-          <span className="text-ink-2">Total budget</span>
-          <span className="amount font-semibold">{naira(cause.goal)}</span>
-        </p>
-        <p className="mt-3 text-[14px] text-ink-2">
-          The organiser has no withdraw button. Money leaves escrow only as a payment to one of these providers.
-        </p>
-      </Section>
-
-      {/* receipts */}
-      {disbursements.length > 0 && (
-        <Section id="receipts" title="Receipts" note={`${naira(paidTotal)} paid so far, each to a provider named above.`}>
-          <div className="space-y-4">
-            {disbursements.map((d) => (
-              <article key={String(d._id)} className="receipt-edge bg-wash px-4 pt-4">
-                <div className="flex items-baseline justify-between text-meta text-muted">
-                  <span>Payment from escrow</span>
-                  <time dateTime={new Date(d.createdAt).toISOString()}>{dateFmt(d.createdAt)}</time>
-                </div>
-                <dl className="figures mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-[14px]">
-                  <dt className="text-ink-2">Paid to</dt>
-                  <dd className="text-right font-medium">{d.vendorName}</dd>
-                  <dt className="text-ink-2">For</dt>
-                  <dd className="text-right">{d.budgetLabel}</dd>
-                  <dt className="text-ink-2">Invoice</dt>
-                  <dd className="text-right">{d.invoiceNo}</dd>
-                  <dt className="text-ink-2">Account</dt>
-                  <dd className="text-right">{d.vendorAccount}</dd>
-                </dl>
-                <div className="mt-3 flex items-baseline justify-between border-t border-dashed border-line-strong pt-3">
-                  <span className="text-[14px] font-medium">Amount</span>
-                  <span className="amount text-[22px] font-semibold text-paid-ink">{naira(d.amount)}</span>
-                </div>
-                {d.note && <p className="voice mt-2 text-[14px] text-ink-2">{d.note}</p>}
-              </article>
-            ))}
-          </div>
-        </Section>
-      )}
-
-      {/* updates */}
-      {cause.updates?.length > 0 && (
-        <Section id="updates" title="Updates from the organiser">
-          <ol className="space-y-4">
-            {cause.updates.map((u, i) => (
-              <li key={i} className="border-l-2 border-line-strong pl-4">
-                <p className="voice text-[15.5px]">{u.text}</p>
-                <p className="mt-1 text-meta text-muted">{dateFmt(u.at)}</p>
-              </li>
-            ))}
-          </ol>
-        </Section>
-      )}
-
-      {/* documents */}
-      <Section id="documents" title="Documents" note="Supplied by the organiser and open to anyone giving.">
-        {isOwner && (
-          <div className="mb-3">
-            <EvidenceUpload causeId={String(cause._id)} existingCount={cause.evidence.filter((e) => e.url).length} />
+      {/* AI verification */}
+      <section className="mx-4 mt-5 rounded-2xl border border-line p-4">
+        <h2 className="font-extrabold">Evidence & verification</h2>
+        {viewer && String(viewer._id) === String(cause.organizer._id) && (
+          <div className="mt-3">
+            <EvidenceUpload
+              causeId={String(cause._id)}
+              existingCount={cause.evidence.filter((e) => e.url).length}
+            />
           </div>
         )}
-        <ul className="space-y-2.5 text-[14.5px]">
-          {org.verified?.identity && (
-            <li className="flex items-start gap-2.5">
-              <NavIcon name="Check" className="mt-0.5 h-4 w-4 shrink-0 text-indigo" />
-              <span>Organiser&rsquo;s identity on file ({org.verified?.method ?? "NIN"})</span>
+        <ul className="mt-2 flex flex-col gap-1.5 text-sm">
+          {cause.organizer.verified?.identity && (
+            <li className="flex items-start gap-2">
+              <svg
+                viewBox="0 0 24 24"
+                className="mt-0.5 h-4 w-4 shrink-0 fill-current text-accent"
+              >
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+              </svg>
+              <span>
+                Organizer identity verified (
+                {cause.organizer.verified?.method ?? "NIN"})
+              </span>
             </li>
           )}
           {cause.evidence.map((e, i) => (
-            <li key={i} className="flex items-start gap-2.5">
-              <NavIcon name="Document" className="mt-0.5 h-4 w-4 shrink-0 text-muted" />
+            <li key={i} className="flex items-start gap-2">
+              <svg
+                viewBox="0 0 24 24"
+                className="mt-0.5 h-4 w-4 shrink-0 fill-current text-accent"
+              >
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+              </svg>
               <span>
-                {e.url ? <EvidenceViewer url={e.url} label={e.label} /> : e.label}
-                <span className="block text-meta text-muted">
-                  {e.kind === "invoice" ? "Bill or quotation" : e.kind === "photo" ? "Photo" : "Document"}
-                  {e.url ? "" : ", described by the organiser"}
+                {e.url ? (
+                  <EvidenceViewer url={e.url} label={e.label} />
+                ) : (
+                  e.label
+                )}{" "}
+                <span className="text-muted">
+                  {" "}
+                  - {e.kind}
+                  , supplied by organizer
                 </span>
               </span>
             </li>
           ))}
+          <li className="flex items-start gap-2">
+            <svg
+              viewBox="0 0 24 24"
+              className="mt-0.5 h-4 w-4 shrink-0 fill-current text-accent"
+            >
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            </svg>
+            <span>
+              Supporting documents are supplied by the organizer.
+            </span>
+          </li>
         </ul>
-      </Section>
+      </section>
+
+      {/* itemized budget */}
+      <section className="mx-4 mt-5 rounded-2xl border border-line p-4">
+        <h2 className="font-extrabold">Itemized budget</h2>
+        <p className="mt-0.5 text-[13px] text-muted">
+          Each line is paid to a named vendor, not the organizer.
+        </p>
+        <div className="mt-3 flex flex-col gap-3">
+          {cause.budget.map((b, i) => {
+            const done = b.spent >= b.amount;
+            return (
+              <div key={i} className="rounded-xl border border-line p-3">
+                <div className="flex items-baseline justify-between gap-2">
+                  <p className="font-bold">{b.label}</p>
+                  <p className="shrink-0 text-sm">
+                    <span className={done ? "text-accent" : ""}>
+                      {naira(b.spent)}
+                    </span>
+                    <span className="text-muted"> / {naira(b.amount)}</span>
+                  </p>
+                </div>
+                <p className="mt-0.5 text-sm text-muted">
+                  Paid to {b.vendor.name}{" "}
+                  {b.vendor.verified && (
+                    <span className="text-accent">verified</span>
+                  )}{" "}
+                  · acct {b.vendor.account}
+                </p>
+                <div className="mt-2">
+                  <ProgressBar raised={b.spent} goal={b.amount} />
+                </div>
+                {done && (
+                  <p className="mt-1 text-[13px] font-bold text-accent">
+                    Paid in full
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <p className="mt-3 text-[13px] text-muted">
+          Funds are released to these vendors directly, in stages. The organizer
+          cannot withdraw cash.
+        </p>
+      </section>
+
+      {/* receipts */}
+      {disbursements.length > 0 && (
+        <section className="mx-4 mt-5 rounded-2xl border border-line p-4">
+          <h2 className="font-extrabold">Receipts</h2>
+          <div className="mt-3 flex flex-col gap-3">
+            {disbursements.map((d) => (
+              <div
+                key={String(d._id)}
+                className="rounded-xl border border-dashed border-accent/40 bg-accent/5 p-4 font-mono text-sm"
+              >
+                <div className="flex justify-between text-muted">
+                  <span>KAIROS ESCROW PAYMENT</span>
+                  <span>
+                    {new Date(d.createdAt).toLocaleDateString("en-NG")}
+                  </span>
+                </div>
+                <div className="mt-2 flex justify-between">
+                  <span>Paid to</span>
+                  <b>{d.vendorName}</b>
+                </div>
+                <div className="flex justify-between">
+                  <span>For</span>
+                  <b>{d.budgetLabel}</b>
+                </div>
+                <div className="flex justify-between">
+                  <span>Invoice</span>
+                  <b>{d.invoiceNo}</b>
+                </div>
+                <div className="mt-2 flex justify-between border-t border-line pt-2 text-base">
+                  <span>Amount</span>
+                  <b className="text-accent">{naira(d.amount)}</b>
+                </div>
+                {d.note && <p className="mt-2 text-muted">“{d.note}”</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* updates */}
+      {cause.updates?.length > 0 && (
+        <section className="mx-4 mt-5 rounded-2xl border border-line p-4">
+          <h2 className="font-extrabold">Updates</h2>
+          <div className="mt-3 flex flex-col gap-4">
+            {cause.updates.map((u, i) => (
+              <div key={i}>
+                <p className="text-[15px]">{u.text}</p>
+                {u.photos?.length > 0 && (
+                  <div className="mt-2 flex gap-2">
+                    {u.photos.map((p, j) => (
+                      <div
+                        key={j}
+                        className={`flex h-24 flex-1 items-center justify-center rounded-xl border border-line bg-gradient-to-br text-4xl ${gradient(cause.coverColor)}`}
+                      >
+                        {p}
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <p className="mt-1 text-[13px] text-muted">
+                  {timeAgo(u.at)} ago
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* public ledger */}
-      <Section id="ledger" title="Public ledger" note="Every naira into escrow and every payment out of it, newest first.">
-        {ledger.length === 0 ? (
-          <p className="text-[14px] text-muted">Nothing given yet. The first gift will appear here.</p>
-        ) : (
-          <table className="figures w-full text-[14px]">
-            <tbody>
-              {ledger.map((l, i) => (
-                <tr key={i} className="border-b border-line last:border-0">
-                  <td className="py-2.5 pr-3 align-top">
-                    <span className={l.kind === "out" ? "font-medium" : ""}>{l.label}</span>
-                    <span className="block text-meta text-muted">
-                      {l.detail}, {dateFmt(l.at)}
-                    </span>
-                  </td>
-                  <td className={`amount whitespace-nowrap py-2.5 text-right align-top text-[15px] font-semibold ${l.kind === "in" ? "text-held-ink" : "text-paid-ink"}`}>
-                    {l.kind === "in" ? "+" : "\u2212"}
-                    {naira(l.amount)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </Section>
-
-      {/* comments */}
-      <Section id="comments" title="Comments">
-        {viewer && <CommentForm causeId={String(cause._id)} />}
-        <ul className="mt-2 divide-y divide-line">
-          {comments.map((c) => (
-            <li key={String(c._id)} className="flex gap-3 py-3.5">
-              <Avatar name={c.author?.name ?? ""} color={c.author?.avatarColor ?? "slate"} size={9} />
-              <div className="min-w-0">
-                <p className="text-[14px]">
-                  <span className="font-semibold">{c.author?.name}</span>{" "}
-                  <span className="text-muted">@{c.author?.handle} {timeAgo(c.createdAt)}</span>
-                </p>
-                <p className="voice mt-0.5 text-[15.5px]">{c.text}</p>
-              </div>
-            </li>
+      <section className="mx-4 mt-5 rounded-2xl border border-line p-4">
+        <h2 className="font-extrabold">Public ledger</h2>
+        <p className="mt-0.5 text-[13px] text-muted">
+          Every naira in and out of this cause.
+        </p>
+        <div className="mt-3 flex flex-col">
+          {ledger.length === 0 && (
+            <p className="text-sm text-muted">No transactions yet.</p>
+          )}
+          {ledger.map((l, i) => (
+            <div
+              key={i}
+              className="flex items-center justify-between border-b border-line/60 py-2 text-sm last:border-0"
+            >
+              <span className="flex items-center gap-2">
+                <span
+                  className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${
+                    l.kind === "in"
+                      ? "bg-accent/15 text-accent"
+                      : "bg-sky-500/15 text-sky-400"
+                  }`}
+                >
+                  {l.kind === "in" ? "↓" : "↗"}
+                </span>
+                {l.label}
+              </span>
+              <span
+                className={`font-bold ${l.kind === "in" ? "text-accent" : "text-sky-400"}`}
+              >
+                {l.kind === "in" ? "+" : "−"}
+                {naira(l.amount)}
+              </span>
+            </div>
           ))}
-        </ul>
-        {comments.length === 0 && (
-          <p className="text-[14px] text-muted">No comments yet. A word of support helps the organiser keep going.</p>
-        )}
-      </Section>
+        </div>
+      </section>
+
+      {/* Comments */}
+      <section className="mx-4 my-5 rounded-2xl border border-line p-4">
+        <h2 className="font-extrabold">Comments</h2>
+        {viewer && <CommentForm causeId={String(cause._id)} />}
+        <div className="mt-3 flex flex-col gap-3">
+          {comments.map((c) => (
+            <div key={String(c._id)} className="flex gap-2">
+              <Avatar
+                emoji={c.author?.emoji ?? "🙂"}
+                color={c.author?.avatarColor ?? "slate"}
+                size={8}
+              />
+              <div>
+                <p className="text-sm">
+                  <b>{c.author?.name}</b>{" "}
+                  <span className="text-muted">
+                    @{c.author?.handle} · {timeAgo(c.createdAt)}
+                  </span>
+                </p>
+                <p className="text-[15px]">{c.text}</p>
+              </div>
+            </div>
+          ))}
+          {comments.length === 0 && (
+            <p className="text-sm text-muted">
+              Be the first to comment.
+            </p>
+          )}
+        </div>
+      </section>
     </div>
   );
-}
-
-function Section({
-  id,
-  title,
-  note,
-  children,
-}: {
-  id: string;
-  title: string;
-  note?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section id={id} className="mx-4 mt-10 scroll-mt-16" aria-labelledby={`${id}-h`}>
-      <h2 id={`${id}-h`} className="text-[19px] font-semibold tracking-[-0.01em]">{title}</h2>
-      {note && <p className="mt-1 text-[14px] text-ink-2">{note}</p>}
-      <div className="mt-4">{children}</div>
-    </section>
-  );
-}
-
-function StatusMark({ status }: { status: string }) {
-  if (status === "completed")
-    return <span className="rounded-[4px] bg-paid-wash px-2 py-1 text-[13px] font-medium text-paid-ink">Completed</span>;
-  if (status === "funded")
-    return <span className="rounded-[4px] bg-paid-wash px-2 py-1 text-[13px] font-medium text-paid-ink">Fully funded</span>;
-  return <span className="rounded-[4px] bg-held-wash px-2 py-1 text-[13px] font-medium text-held-ink">Raising</span>;
 }

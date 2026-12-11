@@ -2,7 +2,6 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import EvidenceViewer from "./EvidenceViewer";
-import NavIcon from "./NavIcon";
 
 export type UploadedEvidence = {
   id: string;
@@ -54,13 +53,13 @@ export default function EvidenceUpload({
           throw new Error(data.error || "Could not upload this file.");
         onUploaded?.(data);
         count++;
-        setNotice(`${count} ${count === 1 ? "document" : "documents"} added.`);
+        setNotice(`${count} document${count === 1 ? "" : "s"} added.`);
       }
     } catch (e) {
       setError(
         e instanceof Error && e.name !== "TimeoutError"
           ? e.message
-          : "The upload took too long. Try again.",
+          : "Upload timed out. Please try again.",
       );
     } finally {
       setBusy(false);
@@ -70,20 +69,16 @@ export default function EvidenceUpload({
     }
   }
   return (
-    <div className="rounded-[10px] border border-dashed border-line-strong px-3.5 py-3">
+    <div className="rounded-2xl border border-dashed border-line p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <NavIcon name="Document" className="h-5 w-5 text-muted" />
-          <p className="text-[15px] font-medium">Supporting documents</p>
-          {files.length > 0 && <span className="figures text-meta text-muted">{files.length} attached</span>}
-        </div>
+        <p className="text-sm font-bold">Supporting documents</p>
         <button
           type="button"
           disabled={busy}
           onClick={() => input.current?.click()}
-          className="rounded-full border border-line-strong px-3.5 py-1.5 text-[14px] font-medium hover:bg-wash disabled:opacity-50"
+          className="rounded-full border border-accent/40 px-4 py-1.5 text-sm font-bold text-accent hover:bg-accent/10 disabled:opacity-50"
         >
-          {busy ? "Uploading" : "Add documents"}
+          {busy ? "Uploading…" : "+ Add documents"}
         </button>
       </div>
       <input
@@ -96,11 +91,12 @@ export default function EvidenceUpload({
         onChange={(e) => upload(e.target.files)}
         disabled={busy}
       />
-      <p className="mt-1.5 text-meta text-ink-2">
-        Bills, estimates, letters or photos. Up to 10 files of 3 MB each. They become public with the cause.
+      <p className="mt-2 text-[12px] leading-relaxed text-muted">
+        Bills, photos, letters or other proof. Up to 10 files, 3 MB each. Files
+        become public with your cause. You can add more after publishing.
       </p>
       {files.length > 0 && (
-        <ul className="mt-2 space-y-1 text-[14px]">
+        <ul className="mt-2 space-y-1 text-sm">
           {files.map((f) => (
             <li key={f.id} className="break-all">
               <EvidenceViewer url={f.url} label={f.label} />
@@ -109,12 +105,12 @@ export default function EvidenceUpload({
         </ul>
       )}
       {notice && (
-        <p role="status" className="mt-2 text-[14px] text-paid-ink">
+        <p role="status" className="mt-2 text-sm text-accent">
           {notice}
         </p>
       )}
       {error && (
-        <p role="alert" className="mt-2 rounded-[8px] bg-alert-wash px-3 py-2 text-[14px] text-alert">
+        <p role="alert" className="mt-2 text-sm text-rose-400">
           {error}
         </p>
       )}

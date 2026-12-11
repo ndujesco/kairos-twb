@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Elms_Sans, Literata } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { getSessionUser } from "@/lib/session";
 import { headers } from "next/headers";
@@ -12,21 +12,14 @@ import ThemeScript from "@/components/ThemeScript";
 import RightRail from "@/components/RightRail";
 import MobileNav, { MobileTopBar } from "@/components/MobileNav";
 
-/* Elms Sans (Gida Type Studio, Abuja) carries what Kairos records. Literata
-   carries what people write. Both have the naira sign and the Yoruba, Igbo and
-   Hausa letters our users' names need (₦, ẹ, ọ, ṣ, ị, ụ, tone marks). ₦ and ṣ live
-   in latin-ext, ẹ and ọ in vietnamese, so all three subsets load. */
-const record = Elms_Sans({
-  variable: "--font-record",
-  subsets: ["latin", "latin-ext", "vietnamese"],
-  display: "swap",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
 });
 
-const voice = Literata({
-  variable: "--font-voice-face",
-  subsets: ["latin", "latin-ext", "vietnamese"],
-  axes: ["opsz"],
-  display: "swap",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 const APP_URL =
@@ -38,7 +31,7 @@ const APP_URL =
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: "Kairos: giving you can trace",
+    default: "Kairos - Transparent Giving",
     template: "%s · Kairos",
   },
   description:
@@ -56,14 +49,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Kairos",
-    title: "Kairos: giving you can trace",
+    title: "Kairos - Transparent Giving",
     description:
       "Donations held in escrow, paid directly to verified vendors, with a receipt for every donor.",
     locale: "en_NG",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kairos: giving you can trace",
+    title: "Kairos - Transparent Giving",
     description:
       "Donations held in escrow, paid directly to verified vendors, with a receipt for every donor.",
   },
@@ -97,7 +90,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${record.variable} ${voice.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">
         <ThemeScript />
@@ -107,8 +100,8 @@ export default async function RootLayout({
               user={
                 user
                   ? {
-                      name: user.name,
                       handle: user.handle,
+                      emoji: user.emoji,
                       avatarColor: user.avatarColor,
                     }
                   : null
@@ -122,6 +115,7 @@ export default async function RootLayout({
                     ? {
                         name: user.name,
                         handle: user.handle,
+                        emoji: user.emoji,
                         avatarColor: user.avatarColor,
                       }
                     : null
@@ -131,7 +125,7 @@ export default async function RootLayout({
               {user && <LiveRefresh />}
               <main
                 id="main-content"
-                className="min-h-screen w-full min-w-0 max-w-[620px] border-line pb-24 sm:border-x sm:pb-0"
+                className="min-h-screen w-full min-w-0 max-w-[600px] border-line pb-24 sm:border-x sm:pb-0"
               >
                 {children}
               </main>

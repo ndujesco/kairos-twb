@@ -22,22 +22,20 @@ export default function CommentForm({ causeId }: { causeId: string }) {
   }
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="mt-3 flex gap-2">
       <input
         value={text}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && post()}
-        placeholder="Add a comment"
-        aria-label="Add a comment"
-        maxLength={500}
-        className="voice min-w-0 flex-1 rounded-[10px] border border-line-strong bg-paper px-3.5 py-2.5 text-[15px] outline-none placeholder:text-muted focus:border-indigo"
+        placeholder="Write a comment…"
+        className="flex-1 rounded-full border border-line bg-transparent px-4 py-2 text-[15px] outline-none placeholder:text-muted focus:border-accent"
       />
       <button
         onClick={post}
         disabled={busy || !text.trim()}
-        className="rounded-full bg-indigo px-4 py-2.5 text-[14px] font-semibold text-on-indigo disabled:opacity-40"
+        className="rounded-full bg-accent px-4 py-2 text-sm font-bold text-on-accent disabled:opacity-40"
       >
-        {busy ? "Posting" : "Post"}
+        Post
       </button>
     </div>
   );

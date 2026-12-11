@@ -36,32 +36,32 @@ export default function CauseActions({
   }
 
   return (
-    <div className="mt-5 flex gap-2.5">
+    <div className="mt-4 flex flex-col gap-2 sm:flex-row">
       {isOwner ? (
-        /* You cannot give to your own cause. The organiser's real action is
-           paying a provider, which lives in the wallet. */
+        /* You cannot give to your own cause. The useful action here is the
+           one the organiser actually has: paying the vendor. */
         <Link
           href="/wallet"
-          className="flex flex-1 items-center justify-center rounded-full bg-indigo py-3 text-center text-[16px] font-semibold text-on-indigo transition-colors hover:bg-indigo-hover"
+          className="flex flex-1 items-center justify-center rounded-full border border-line py-2.5 text-center font-bold transition hover:bg-surface"
         >
-          {fullyFunded ? "Pay a provider" : "Manage in your wallet"}
+          {fullyFunded ? "Pay the vendor" : "Manage in wallet"}
         </Link>
       ) : fullyFunded ? (
-        <div className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-paid-wash py-3 text-center text-[16px] font-semibold text-paid-ink">
+        <div className="flex flex-1 items-center justify-center rounded-full bg-accent/15 py-2.5 text-center font-bold text-accent">
           Fully funded
         </div>
       ) : (
         <button
           onClick={() => setDonating(true)}
-          className="flex-1 rounded-full bg-indigo py-3 text-[16px] font-semibold text-on-indigo transition-colors hover:bg-indigo-hover"
+          className="flex-1 rounded-full bg-accent py-2.5 font-bold text-on-accent transition hover:bg-accent/90"
         >
-          {guest ? "Give anonymously" : "Give to this cause"}
+          {guest ? "Donate anonymously" : "Donate"}
         </button>
       )}
       <button
         onClick={share}
-        className="rounded-full border border-line-strong px-5 py-3 text-[15px] font-medium transition-colors hover:bg-wash"
-        title="Anyone with this link can give, no account needed"
+        className="flex-1 rounded-full border border-line py-2.5 font-bold transition hover:bg-surface"
+        title="Anyone with this link can donate, no app needed"
       >
         {copied ? "Link copied" : "Copy link"}
       </button>

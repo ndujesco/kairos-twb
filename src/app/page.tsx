@@ -7,6 +7,7 @@ import CauseCard from "@/components/CauseCard";
 import type { IUser } from "@/lib/models";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
+import NavIcon from "@/components/NavIcon";
 
 export const dynamic = "force-dynamic";
 
@@ -31,9 +32,18 @@ export default async function Home({
 
   return (
     <div>
-      <div className="sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur-md">
-        <h1 className="hidden px-4 pb-1 pt-3.5 text-[20px] font-semibold tracking-[-0.01em] sm:block">Home</h1>
-        <nav className="flex text-[15px]" aria-label="Feed order">
+      <div className="sticky top-0 z-10 border-b border-line bg-background/80 backdrop-blur">
+        <div className="hidden items-center justify-between px-4 py-3 sm:flex">
+          <h1 className="text-xl font-extrabold">Home</h1>
+          <span className="flex items-center gap-1.5 text-[12px] text-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            Giving, with proof
+          </span>
+        </div>
+        <div
+          className="flex text-[15px] font-semibold text-muted"
+          aria-label="Feed order"
+        >
           {[
             { href: "/", label: "For you", active: !latest },
             { href: "/?feed=latest", label: "Latest", active: latest },
@@ -42,46 +52,58 @@ export default async function Home({
               key={tab.href}
               href={tab.href}
               aria-current={tab.active ? "page" : undefined}
-              className={`flex flex-1 justify-center pt-3 transition-colors hover:bg-wash ${tab.active ? "font-semibold text-ink" : "text-muted"}`}
+              className={`flex flex-1 justify-center pt-4 transition hover:bg-surface ${tab.active ? "text-foreground" : ""}`}
             >
-              <span className={`relative pb-3 ${tab.active ? "after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-full after:bg-indigo" : ""}`}>
+              <span
+                className={`relative pb-4 ${tab.active ? "font-bold after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:rounded-full after:bg-accent" : ""}`}
+              >
                 {tab.label}
               </span>
             </Link>
           ))}
-        </nav>
+        </div>
       </div>
 
-      <div className="flex items-start gap-3 border-b border-line px-4 py-4">
-        <Avatar name={user.name} color={user.avatarColor} />
-        <div className="min-w-0 flex-1">
-          <Link href="/create" className="voice block pt-1 text-[17px] text-muted hover:text-ink-2 sm:pt-1.5 sm:text-[19px]">
-            Who needs help, and what exactly will it cost?
-          </Link>
-          <div className="mt-3 flex items-center justify-between">
-            <p className="text-meta text-muted">Write the need, name who gets paid, and publish the budget.</p>
-            <Link
-              href="/create"
-              className="shrink-0 rounded-full bg-indigo px-4 py-1.5 text-[14px] font-semibold text-on-indigo hover:bg-indigo-hover"
-            >
-              Start a cause
+      <div className="border-b border-line px-4 pb-3 pt-4">
+        <div className="flex items-start gap-3">
+          <Avatar emoji={user.emoji} color={user.avatarColor} />
+          <div className="min-w-0 flex-1">
+            <Link href="/create" className="block py-2 text-xl text-muted">
+              What change will you make?
             </Link>
+            <p className="mb-3 mt-1 text-[13px] text-accent">
+              A real need. A clear budget. Proof it helped.
+            </p>
+            <div className="flex items-center justify-between border-t border-line pt-3">
+              <Link
+                href="/explore"
+                className="flex items-center gap-2 text-sm font-bold text-accent hover:underline"
+              >
+                <NavIcon name="Explore" className="h-[18px] w-[18px]" />
+                Find a cause
+              </Link>
+              <Link
+                href="/create"
+                className="rounded-full bg-accent px-5 py-2 text-[14px] font-bold text-on-accent hover:bg-accent/90"
+              >
+                Start a cause
+              </Link>
+            </div>
           </div>
         </div>
       </div>
 
       {causes.map((c) => (
-        <CauseCard key={String(c._id)} cause={toCardData(c, String(user._id))} />
+        <CauseCard
+          key={String(c._id)}
+          cause={toCardData(c, String(user._id))}
+        />
       ))}
 
       {causes.length === 0 && (
-        <div className="px-8 py-16 text-center">
-          <p className="text-[17px] font-semibold">No causes yet</p>
-          <p className="mt-1 text-ink-2">Start the first one: say what is needed and who should be paid.</p>
-          <Link href="/create" className="mt-4 inline-block rounded-full bg-indigo px-5 py-2 font-semibold text-on-indigo">
-            Start a cause
-          </Link>
-        </div>
+        <p className="p-8 text-center text-muted">
+          A little help can go a long way. Start the first cause.
+        </p>
       )}
     </div>
   );

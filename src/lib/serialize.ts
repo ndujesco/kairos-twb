@@ -15,13 +15,6 @@ export function toCardData(c: PopulatedCause, viewerId?: string): CauseCardData 
     coverColor: c.coverColor,
     goal: c.goal,
     raised: c.raised,
-    escrow: c.escrowBalance ?? 0,
-    budget: (c.budget ?? []).map((b) => ({
-      label: b.label,
-      amount: b.amount,
-      spent: b.spent ?? 0,
-      vendor: b.vendor?.name ?? "",
-    })),
     upkeepTaken: c.upkeepTaken ?? 0,
     isMine: Boolean(viewerId) && String(c.organizer._id) === viewerId,
     donorCount: c.donorCount,

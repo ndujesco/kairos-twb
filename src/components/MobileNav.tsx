@@ -6,38 +6,39 @@ import BellBadge from "./BellBadge";
 import KairosMark from "./KairosMark";
 import NavIcon from "./NavIcon";
 import ThemeToggle from "./ThemeToggle";
-
 const TABS = [
-  { href: "/", label: "Home", icon: "Home" },
-  { href: "/explore", label: "Explore", icon: "Explore" },
-  { href: "/notifications", label: "Alerts", icon: "Alerts" },
-  { href: "/wallet", label: "Wallet", icon: "Wallet" },
+  { href: "/", label: "Home" },
+  { href: "/explore", label: "Explore" },
+  { href: "/notifications", label: "Notifications" },
+  { href: "/wallet", label: "Wallet" },
 ];
-
 export function MobileTopBar({
   user,
 }: {
-  user?: { name: string; handle: string; avatarColor: string } | null;
+  user?: { handle: string; emoji: string; avatarColor: string } | null;
 }) {
   return (
-    <div className="relative flex h-[54px] items-center justify-between border-b border-line px-4 sm:hidden">
+    <div className="relative flex h-[56px] items-center justify-between border-b border-line px-4 sm:hidden">
       {user ? (
         <Link href={`/profile/${user.handle}`} aria-label="Your profile">
-          <Avatar name={user.name} color={user.avatarColor} size={8} />
+          <Avatar emoji={user.emoji} color={user.avatarColor} size={8} />
         </Link>
       ) : (
-        <Link href="/login" className="text-[15px] font-semibold text-indigo">
+        <Link href="/login" className="text-sm font-bold text-accent">
           Sign in
         </Link>
       )}
-      <Link href="/" aria-label="Kairos home" className="absolute left-1/2 -translate-x-1/2 text-ink">
-        <KairosMark size={26} sand />
+      <Link
+        href="/"
+        aria-label="Kairos home"
+        className="absolute left-1/2 -translate-x-1/2 text-accent"
+      >
+        <KairosMark size={28} />
       </Link>
       <ThemeToggle compact />
     </div>
   );
 }
-
 export default function MobileNav({ unread = 0 }: { unread?: number }) {
   const pathname = usePathname();
   return (
@@ -46,31 +47,33 @@ export default function MobileNav({ unread = 0 }: { unread?: number }) {
         <Link
           href="/create"
           aria-label="Start a cause"
-          className="fixed bottom-[78px] right-4 z-20 flex h-14 w-14 items-center justify-center rounded-full bg-indigo text-on-indigo shadow-[var(--lift)] sm:hidden"
+          className="fixed bottom-[84px] right-5 z-20 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-on-accent shadow-lg sm:hidden"
         >
-          <NavIcon name="Create" className="h-6 w-6" />
+          <NavIcon name="Create" />
         </Link>
       )}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-20 grid h-[calc(60px+env(safe-area-inset-bottom))] grid-cols-4 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] sm:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 flex h-[calc(56px+env(safe-area-inset-bottom))] items-start justify-around border-t border-line bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden"
       >
         {TABS.map((t) => {
-          const active = t.href === "/" ? pathname === "/" : pathname.startsWith(t.href);
+          const active =
+            t.href === "/" ? pathname === "/" : pathname.startsWith(t.href);
           return (
             <Link
               key={t.href}
               href={t.href}
+              aria-label={t.label}
               aria-current={active ? "page" : undefined}
-              className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] ${active ? "font-semibold text-ink" : "text-muted"}`}
+              className="relative flex h-14 w-16 items-center justify-center hover:bg-surface"
             >
-              <span className="relative">
-                <NavIcon name={t.icon} active={active} className="h-[22px] w-[22px]" />
-                {t.icon === "Alerts" && (
-                  <BellBadge count={unread} className="absolute -right-2.5 -top-1 h-[16px] min-w-[16px] px-1 text-[10px]" />
-                )}
-              </span>
-              {t.label}
+              <NavIcon name={t.label} active={active} />
+              {t.label === "Notifications" && (
+                <BellBadge
+                  count={unread}
+                  className="absolute right-2 top-1 h-[17px] min-w-[17px] px-1 text-[10px]"
+                />
+              )}
             </Link>
           );
         })}

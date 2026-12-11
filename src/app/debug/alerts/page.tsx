@@ -76,11 +76,11 @@ export default function AlertsDebug() {
   }, []);
 
   const btn =
-    "rounded-lg border border-line px-3 py-2 text-sm font-medium transition-colors hover:bg-wash";
+    "rounded-lg border border-line px-3 py-2 text-sm font-bold transition hover:bg-surface";
 
   return (
     <div className="mx-auto max-w-2xl p-5">
-      <h1 className="text-[20px] font-semibold">Notification diagnostics</h1>
+      <h1 className="text-xl font-extrabold">Notification diagnostics</h1>
       <p className="mt-1 text-sm text-muted">
         Every row must be green before an alert can reach the screen. Run the tests
         below in order; the first one that produces nothing is where it is dying.
@@ -94,7 +94,7 @@ export default function AlertsDebug() {
               <td className="py-2 font-mono text-[12px]">
                 <span
                   className={
-                    r.ok === true ? "text-paid-ink" : r.ok === false ? "text-alert" : ""
+                    r.ok === true ? "text-accent" : r.ok === false ? "text-rose-400" : ""
                   }
                 >
                   {r.value}
@@ -195,10 +195,10 @@ export default function AlertsDebug() {
       )}
 
       <div className="mt-5 rounded-lg border border-line p-4 text-sm leading-relaxed text-muted">
-        <b className="text-ink">If every row is green and 2 and 3 still show nothing</b>,
+        <b className="text-foreground">If every row is green and 2 and 3 still show nothing</b>,
         the browser is doing its job and the operating system is swallowing it. On a Mac,
         check System Settings, Notifications, Google Chrome: it must be set to
-        <b className="text-ink"> Allow Notifications</b>, with the style set to
+        <b className="text-foreground"> Allow Notifications</b>, with the style set to
         Alerts or Banners. Also turn off Do Not Disturb and any Focus mode, and do not
         present in fullscreen, since macOS hides notifications over a fullscreen window.
       </div>

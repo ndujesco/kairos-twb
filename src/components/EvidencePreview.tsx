@@ -9,16 +9,16 @@ export default function EvidencePreview({ files }: { files: UploadedEvidence[] }
   if (!file) return null;
   const pdf = /\.pdf$/i.test(file.label);
   return (
-    <section className="overflow-hidden rounded-[10px] border border-line" aria-label="Document preview">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3.5 py-3">
+    <section className="overflow-hidden rounded-xl border border-line" aria-label="Document preview">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line p-3">
         <div className="min-w-0">
-          <h3 className="text-[15px] font-medium">Document preview</h3>
-          <p className="break-all text-meta text-muted">{file.label}</p>
+          <h3 className="text-sm font-bold">Document preview</h3>
+          <p className="break-all text-xs text-muted">{file.label}</p>
         </div>
-        <a href={file.url} target="_blank" rel="noreferrer" className="text-[14px] font-medium text-indigo hover:underline">Open the document</a>
+        <a href={file.url} target="_blank" rel="noreferrer" className="text-sm font-bold text-accent">Open document</a>
       </div>
       {files.length > 1 && (
-        <select aria-label="Choose document to preview" value={file.id} onChange={(e) => setSelected(e.target.value)} className="m-3 max-w-[90%] rounded-[8px] border border-line-strong bg-paper p-2 text-[14px]">
+        <select aria-label="Choose document to preview" value={file.id} onChange={(e) => setSelected(e.target.value)} className="m-3 max-w-[90%] rounded-lg border border-line bg-background p-2 text-sm">
           {files.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
         </select>
       )}
@@ -29,7 +29,7 @@ export default function EvidencePreview({ files }: { files: UploadedEvidence[] }
         // eslint-disable-next-line @next/next/no-img-element
         <img src={file.url} alt={file.label} className="max-h-[420px] w-full bg-white object-contain" />
       ) : (
-        <p className="p-4 text-[14px] text-ink-2">This file is attached. Open it to see what is inside.</p>
+        <p className="p-4 text-sm text-muted">This file is attached. Open the document to view its contents.</p>
       )}
     </section>
   );

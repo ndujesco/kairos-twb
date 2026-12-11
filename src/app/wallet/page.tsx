@@ -3,8 +3,7 @@ import { redirect } from "next/navigation";
 import { dbConnect } from "@/lib/db";
 import { Cause, Disbursement, Donation } from "@/lib/models";
 import { getSessionUser } from "@/lib/session";
-import { naira } from "@/lib/format";
-import BudgetStrip from "@/components/BudgetStrip";
+import { naira, timeAgo, gradient } from "@/lib/format";
 import DisburseForm from "./DisburseForm";
 import WalletTabs from "./WalletTabs";
 
@@ -16,13 +15,10 @@ export const metadata = {
 };
 
 const STATUS: Record<string, { label: string; cls: string }> = {
-  live: { label: "Raising", cls: "bg-held-wash text-held-ink" },
-  funded: { label: "Funded", cls: "bg-paid-wash text-paid-ink" },
-  completed: { label: "Paid out", cls: "bg-paid-wash text-paid-ink" },
+  live: { label: "Raising", cls: "bg-raised text-foreground" },
+  funded: { label: "Funded", cls: "bg-sky-500/15 text-sky-400" },
+  completed: { label: "Paid out", cls: "bg-accent/15 text-accent" },
 };
-
-const dateFmt = (d: Date | string) =>
-  new Date(d).toLocaleDateString("en-NG", { day: "numeric", month: "short" });
 
 export default async function WalletPage() {
   const user = await getSessionUser();
@@ -33,7 +29,9 @@ export default async function WalletPage() {
     Cause.find({ organizer: user._id }).sort({ createdAt: -1 }).lean(),
     Donation.find({ donor: user._id })
       .sort({ createdAt: -1 })
-      .populate<{ cause: { _id: unknown; title: string; slug: string } }>("cause")
+      .populate<{ cause: { title: string; slug: string; coverEmoji: string; coverColor: string } }>(
+        "cause"
+      )
       .lean(),
   ]);
   const payouts = await Disbursement.find({ cause: { $in: myCauses.map((c) => c._id) } })
@@ -50,35 +48,67 @@ export default async function WalletPage() {
   const manage =
     myCauses.length === 0 ? (
       <Empty
-        title="No causes yet"
-        line="Start one: say what is needed and name the provider who should be paid."
+        line="You are not managing any causes yet."
         href="/create"
         cta="Start a cause"
+        solid
       />
     ) : (
       <div>
         {myCauses.map((c) => {
           const st = STATUS[c.status] ?? STATUS.live;
+          const pct = c.goal > 0 ? Math.min(100, Math.round((c.raised / c.goal) * 100)) : 0;
           const paid = payouts.filter((p) => String(p.cause) === String(c._id));
           return (
-            <section key={String(c._id)} className="border-b border-line px-4 py-5">
-              <div className="flex items-start justify-between gap-3">
-                <Link href={`/cause/${c.slug}`} className="min-w-0 text-[16px] font-semibold leading-snug hover:underline">
-                  {c.title}
-                </Link>
-                <span className={`shrink-0 rounded-[4px] px-2 py-0.5 text-[12.5px] font-medium ${st.cls}`}>{st.label}</span>
-              </div>
-              <p className="figures mt-0.5 text-meta text-muted">
-                {c.donorCount} {c.donorCount === 1 ? "giver" : "givers"}
-              </p>
+            <div key={String(c._id)} className="border-b border-line px-4 py-4">
+              <div className="flex gap-3">
+                <div
+                  className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-xl ${gradient(
+                    c.coverColor
+                  )}`}
+                >
+                  {c.coverEmoji}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-3">
+                    <Link
+                      href={`/cause/${c.slug}`}
+                      className="min-w-0 text-[15px] font-bold leading-snug hover:underline"
+                    >
+                      {c.title}
+                    </Link>
+                    <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${st.cls}`}>
+                      {st.label}
+                    </span>
+                  </div>
 
-              <div className="mt-3">
-                <BudgetStrip
-                  goal={c.goal}
-                  raised={c.raised}
-                  escrow={c.escrowBalance}
-                  budget={c.budget.map((b) => ({ label: b.label, amount: b.amount, spent: b.spent ?? 0, vendor: b.vendor?.name ?? "" }))}
-                />
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-raised">
+                    <div className="h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
+                  </div>
+                  <div className="mt-1.5 flex items-baseline justify-between text-[13px]">
+                    <span className="tabular-nums text-muted">
+                      <b className="text-foreground">{naira(c.raised)}</b> of {naira(c.goal)}
+                    </span>
+                    <span className="tabular-nums text-muted">{pct}%</span>
+                  </div>
+
+                  <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[13px]">
+                    <div className="flex gap-1.5">
+                      <dt className="text-muted">In escrow</dt>
+                      <dd className="font-bold tabular-nums text-accent">{naira(c.escrowBalance)}</dd>
+                    </div>
+                    <div className="flex gap-1.5">
+                      <dt className="text-muted">Paid out</dt>
+                      <dd className="font-bold tabular-nums">
+                        {naira(paid.reduce((s, p) => s + p.amount, 0))}
+                      </dd>
+                    </div>
+                    <div className="flex gap-1.5">
+                      <dt className="text-muted">Donors</dt>
+                      <dd className="font-bold tabular-nums">{c.donorCount}</dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
 
               {c.status !== "completed" && c.escrowBalance > 0 ? (
@@ -98,24 +128,24 @@ export default async function WalletPage() {
               ) : null}
 
               {paid.length > 0 && (
-                <div className="mt-4">
-                  <h3 className="text-[14px] font-medium text-ink-2">Payments made</h3>
-                  <ul className="mt-1.5 divide-y divide-line">
-                    {paid.map((p) => (
-                      <li key={String(p._id)} className="figures flex items-baseline justify-between gap-3 py-2 text-[14px]">
-                        <span className="min-w-0">
-                          <span className="block truncate">{p.vendorName}</span>
-                          <span className="block text-meta text-muted">
-                            Invoice {p.invoiceNo}, {dateFmt(p.createdAt)}
-                          </span>
-                        </span>
-                        <span className="amount shrink-0 font-semibold text-paid-ink">{naira(p.amount)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <ul className="mt-3 border-t border-line pt-3">
+                  {paid.map((p) => (
+                    <li
+                      key={String(p._id)}
+                      className="flex items-baseline justify-between gap-3 py-1 text-[13px]"
+                    >
+                      <span className="min-w-0 truncate text-muted">
+                        <span className="text-foreground">Paid</span> {p.vendorName}
+                        <span className="text-muted"> · {p.invoiceNo}</span>
+                      </span>
+                      <span className="shrink-0 tabular-nums text-muted">
+                        &minus;{naira(p.amount)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               )}
-            </section>
+            </div>
           );
         })}
       </div>
@@ -124,116 +154,161 @@ export default async function WalletPage() {
   /* ------------------------------- giving ------------------------------- */
   const give =
     myDonations.length === 0 ? (
-      <Empty
-        title="Nothing given yet"
-        line="When you give, each payment from your gift comes back to you here and in your alerts."
-        href="/explore"
-        cta="Find a cause"
-      />
+      <Empty line="You have not given to anything yet." href="/explore" cta="Explore causes" />
     ) : (
       <div>
-        <ul>
-          {myDonations.map((d) => {
-            const net = d.net ?? d.amount;
-            const upkeep = d.upkeep ?? 0;
-            return (
-              <li key={String(d._id)} className="border-b border-line">
-                <Link
-                  href={`/cause/${d.cause?.slug ?? ""}`}
-                  className="figures grid grid-cols-[1fr_auto] gap-x-4 px-4 py-3.5 transition-colors hover:bg-wash"
-                >
-                  <span className="min-w-0">
-                    <span className="block truncate text-[15px] font-medium">{d.cause?.title ?? "Cause"}</span>
-                    <span className="block text-meta text-muted">
-                      {dateFmt(d.createdAt)}
-                      {d.anonymous ? ", given anonymously" : ""}
-                    </span>
+        {myDonations.map((d) => {
+          const net = d.net ?? d.amount;
+          const upkeep = d.upkeep ?? 0;
+          return (
+            <Link
+              key={String(d._id)}
+              href={`/cause/${d.cause?.slug ?? ""}`}
+              className="flex gap-3 border-b border-line px-4 py-3.5 transition hover:bg-hover"
+            >
+              <div
+                className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-lg ${gradient(
+                  d.cause?.coverColor ?? "emerald"
+                )}`}
+              >
+                {d.cause?.coverEmoji ?? "💚"}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="min-w-0 truncate text-[15px] font-semibold">
+                    {d.cause?.title ?? "Cause"}
+                  </p>
+                  <span className="shrink-0 font-bold tabular-nums">&minus;{naira(d.amount)}</span>
+                </div>
+                <div className="mt-0.5 flex items-baseline justify-between gap-3 text-[13px] text-muted">
+                  <span className="truncate">
+                    Given · {timeAgo(d.createdAt)}
+                    {d.anonymous ? " · anonymous" : ""}
                   </span>
-                  <span className="text-right">
-                    <span className="amount block text-[15px] font-semibold">{naira(d.amount)}</span>
-                    <span className="block text-meta text-muted">
-                      {naira(net)} to escrow{upkeep > 0 ? `, ${naira(upkeep)} upkeep` : ""}
-                    </span>
+                  <span className="shrink-0 tabular-nums">
+                    {naira(net)} to the cause
+                    {upkeep > 0 ? ` · ${naira(upkeep)} upkeep` : ""}
                   </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="figures px-4 py-4 text-[14px] text-ink-2">
-          {naira(totalGiven)} given in total. <span className="font-medium text-ink">{naira(totalToCauses)}</span> reached the causes; the rest was upkeep, capped at {naira(5000)} per cause.
+                </div>
+              </div>
+            </Link>
+          );
+        })}
+        <p className="px-4 py-4 text-[13px] text-muted">
+          {naira(totalGiven)} given in total, of which{" "}
+          <b className="tabular-nums text-foreground">{naira(totalToCauses)}</b> reached causes.
+          The difference is upkeep, capped at {naira(5000)} per cause.
         </p>
       </div>
     );
 
   return (
     <div>
-      <header className="sticky top-0 z-20 flex h-[57px] items-center border-b border-line bg-paper/90 px-4 backdrop-blur-md">
+      <header className="sticky top-0 z-20 flex h-[57px] items-center border-b border-line bg-background/70 px-4 backdrop-blur-md">
         <div>
-          <h1 className="text-[20px] font-semibold leading-tight">Wallet</h1>
-          <p className="text-meta leading-tight text-muted">@{user.handle}</p>
+          <h1 className="text-xl font-extrabold leading-tight">Wallet</h1>
+          <p className="text-[12px] leading-tight text-muted">@{user.handle}</p>
         </div>
       </header>
 
       {/* the one number that matters, which depends on who is asking */}
-      <section className="border-b border-line px-4 pb-5 pt-6">
-        <p className="text-[14px] text-ink-2">
-          {isOrganizer ? "Held in escrow for your causes" : "You have given"}
+      <section className="border-b border-line px-4 py-5">
+        <p className="text-[13px] text-muted">
+          {isOrganizer ? "Held in escrow across your causes" : "You have given"}
         </p>
-        <p className={`amount mt-1.5 text-[44px] font-semibold leading-none tracking-[-0.025em] ${isOrganizer ? "text-held-ink" : ""}`}>
+        <p className="mt-1 text-[40px] font-extrabold leading-none tracking-tight tabular-nums">
           {naira(isOrganizer ? totalEscrow : totalGiven)}
         </p>
-        <p className="mt-3 max-w-[46ch] text-[14.5px] leading-relaxed text-ink-2">
+
+        <div className="mt-3 flex items-start gap-2 rounded-xl border border-line bg-surface p-3">
+          <span aria-hidden className="mt-0.5 text-accent">&#9679;</span>
+          <p className="text-[13px] leading-snug text-muted">
+            {isOrganizer ? (
+              <>
+                <b className="text-foreground">
+                  There is no withdraw button, and that is the point.
+                </b>{" "}
+                Escrow never touches your account. It can only be paid to the verified vendors on
+                each cause&rsquo;s published budget, and every donor gets a receipt when it moves.
+              </>
+            ) : (
+              <>
+                <b className="text-foreground">
+                  {naira(totalToCauses)} of that reached the causes themselves.
+                </b>{" "}
+                Nothing you give can be withdrawn as cash. It is paid to verified vendors, and you
+                get a receipt for your exact share of every payment.
+              </>
+            )}
+          </p>
+        </div>
+
+        <dl className="mt-3 grid grid-cols-3 gap-2">
           {isOrganizer ? (
             <>
-              <span className="font-medium text-ink">There is no withdraw button, and that is the point.</span>{" "}
-              This money can only be paid to the providers in each cause&rsquo;s published budget, and every giver is told when it moves.
+              <Stat label="Raise limit" value={naira(user.raiseLimit)} accent />
+              <Stat label="You have given" value={naira(totalGiven)} />
+              <Stat label="You have paid out" value={naira(totalPaidOut)} />
             </>
           ) : (
             <>
-              <span className="font-medium text-ink">{naira(totalToCauses)} of it reached the causes.</span>{" "}
-              None of it can be withdrawn as cash. It is paid to the providers named in each budget, and you get a receipt for your share of every payment.
+              <Stat label="Reached causes" value={naira(totalToCauses)} accent />
+              <Stat label="Causes backed" value={String(myDonations.length)} />
+              <Stat label="Raise limit" value={naira(user.raiseLimit)} />
             </>
           )}
-        </p>
-
-        <dl className="figures mt-5 divide-y divide-line border-y border-line text-[14.5px]">
-          {(isOrganizer
-            ? [
-                ["Paid to providers", naira(totalPaidOut)],
-                ["You have given", naira(totalGiven)],
-                ["You can raise up to", naira(user.raiseLimit)],
-              ]
-            : [
-                ["Reached causes", naira(totalToCauses)],
-                ["Causes you back", String(new Set(myDonations.map((d) => String(d.cause?._id ?? d.cause))).size)],
-                ["You can raise up to", naira(user.raiseLimit)],
-              ]
-          ).map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between py-2.5">
-              <dt className="text-ink-2">{k}</dt>
-              <dd className="amount font-medium">{v}</dd>
-            </div>
-          ))}
         </dl>
+
       </section>
 
       <WalletTabs
-        manageLabel={`Managing${myCauses.length ? ` ${myCauses.length}` : ""}`}
-        giveLabel={`Giving${myDonations.length ? ` ${myDonations.length}` : ""}`}
+        manageLabel={`Managing${myCauses.length ? ` (${myCauses.length})` : ""}`}
+        giveLabel={`Giving${myDonations.length ? ` (${myDonations.length})` : ""}`}
         manage={manage}
         give={give}
       />
+
     </div>
   );
 }
 
-function Empty({ title, line, href, cta }: { title: string; line: string; href: string; cta: string }) {
+function Stat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
-    <div className="px-8 py-12 text-center">
-      <p className="text-[17px] font-semibold">{title}</p>
-      <p className="mx-auto mt-1 max-w-[36ch] text-[14.5px] text-ink-2">{line}</p>
-      <Link href={href} className="mt-4 inline-block rounded-full bg-indigo px-5 py-2 text-[15px] font-semibold text-on-indigo hover:bg-indigo-hover">
+    <div className="min-w-0 rounded-xl border border-line p-3">
+      <dt className="truncate text-[11px] uppercase tracking-wide text-muted">{label}</dt>
+      <dd
+        className={`mt-1 truncate text-[15px] font-extrabold tabular-nums ${
+          accent ? "text-accent" : ""
+        }`}
+      >
+        {value}
+      </dd>
+    </div>
+  );
+}
+
+function Empty({
+  line,
+  href,
+  cta,
+  solid,
+}: {
+  line: string;
+  href: string;
+  cta: string;
+  solid?: boolean;
+}) {
+  return (
+    <div className="px-4 py-10 text-center">
+      <p className="text-muted">{line}</p>
+      <Link
+        href={href}
+        className={
+          solid
+            ? "mt-3 inline-block rounded-full bg-accent px-5 py-2 text-sm font-bold text-on-accent transition hover:bg-accent/90"
+            : "mt-2 inline-block text-sm font-bold text-accent hover:underline"
+        }
+      >
         {cta}
       </Link>
     </div>
