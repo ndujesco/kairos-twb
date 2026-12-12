@@ -1,18 +1,18 @@
 // Offline storage is opt-in and scoped to /audio.html only.
-const REVISION = "084fe52d32e5";
-const CACHE = "kairos-twb-audio-084fe52d32e5-5fb0f63d";
+const REVISION = "11520078e3cf";
+const CACHE = "kairos-twb-audio-11520078e3cf-b156b6ca";
 const FILES = [
   "/audio.html",
   "/audio/tracks/01-intro.m4a?v=2e3fa06803e0",
-  "/audio/tracks/02-problem.m4a?v=d8373433cc46",
-  "/audio/tracks/03-solution.m4a?v=d866411f8f8d",
+  "/audio/tracks/02-problem.m4a?v=8a9e50de3552",
+  "/audio/tracks/03-solution.m4a?v=e909a681fb15",
   "/audio/tracks/04-demo.m4a?v=fb2944dfae6f",
   "/audio/tracks/05-responsible-operation.m4a?v=afce3dfd1e07",
-  "/audio/tracks/06-where-we-start.m4a?v=04d2de33c11d",
+  "/audio/tracks/06-where-we-start.m4a?v=4fd1fb99b275",
   "/audio/tracks/07-meet-the-team.m4a?v=2d8104976888",
   "/audio/tracks/08-conclusion.m4a?v=945c28b71da1",
-  "/audio/all.m4a?v=c420d546aa40",
-  "/audio/without-demo.m4a?v=211c10c9eff4"
+  "/audio/all.m4a?v=edd5b0339daf",
+  "/audio/without-demo.m4a?v=83379740420d"
 ];
 const COMPLETE = '/audio/.complete?cache=' + CACHE;
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
