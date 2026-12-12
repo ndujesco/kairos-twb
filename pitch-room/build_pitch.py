@@ -91,7 +91,7 @@ def files_dialog(content, links, presenter):
     rows = [
         item('Kairos-TWB-Demo.mp4', 'Demo video', 'The 3:16 recording of the working prototype'),
         item('Kairos-TWB-Deck-with-Demo.pptx', 'PowerPoint with the demo', 'Present from this: slide 5 plays the recording'),
-        item('Kairos-TWB-Deck.pptx', 'PowerPoint', 'The same ten slides without the video'),
+        item('Kairos-TWB-Deck.pptx', 'PowerPoint', f'The same {len(content.SLIDES)} slides without the video'),
         item('Kairos-TWB-Deck.pdf', 'Pitch deck PDF', 'A static copy of the slides'),
         f'<a class="presentation-file" href="#" target="_blank" rel="noopener" data-file-script hidden><strong>Pitch script</strong><span data-file-script-name>For {e(content.PRESENTERS[presenter]["name"])}</span></a>',
         item('Kairos-TWB-QA.md', 'Questions and answers', f'All {len(content.QUESTIONS)} rehearsal questions'),
@@ -163,6 +163,11 @@ def build(content, downloads=None):
             else:
                 images.append(f'<div class="slideimage slidemedia demo-placeholder demo-slide" data-slide="{s["n"]}"{hidden}>'
                               f'<div><h2>Demo</h2><p>The {mmss(demo["video_seconds"])} recording plays here once it is on Drive.</p></div></div>')
+        elif s.get('local_only'):
+            # The QR slide (demo logins) stays in the decks only; it is not published on the website.
+            images.append(f'<div class="slideimage slidemedia demo-placeholder" data-slide="{s["n"]}"{hidden}>'
+                          f'<div><h2>QR code</h2><p>Slide {s["n"]}: the QR code and the demo logins. '
+                          'It is in the PowerPoint and the PDF, not on this page.</p></div></div>')
         else:
             data = base64.b64encode((HERE / 'slides' / f'slide{s["n"]:02}.jpg').read_bytes()).decode()
             images.append(f'<img class="slideimage slidemedia" data-slide="{s["n"]}" width="1440" height="810" '

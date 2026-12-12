@@ -1,20 +1,18 @@
 // Offline storage is opt-in and scoped to /audio.html only.
-const REVISION = "ba44d9312556";
-const CACHE = "kairos-twb-audio-ba44d9312556-aa788458";
+const REVISION = "084fe52d32e5";
+const CACHE = "kairos-twb-audio-084fe52d32e5-5fb0f63d";
 const FILES = [
   "/audio.html",
   "/audio/tracks/01-intro.m4a?v=2e3fa06803e0",
   "/audio/tracks/02-problem.m4a?v=d8373433cc46",
   "/audio/tracks/03-solution.m4a?v=d866411f8f8d",
-  "/audio/tracks/04-business-model.m4a?v=227b8e77a9db",
-  "/audio/tracks/05-demo.m4a?v=fb2944dfae6f",
-  "/audio/tracks/06-responsible-operation.m4a?v=afce3dfd1e07",
-  "/audio/tracks/07-what-runs-today.m4a?v=6a0a18f2d28f",
-  "/audio/tracks/08-where-we-start.m4a?v=04d2de33c11d",
-  "/audio/tracks/09-meet-the-team.m4a?v=2d8104976888",
-  "/audio/tracks/10-conclusion.m4a?v=945c28b71da1",
-  "/audio/all.m4a?v=6ba6e2d23cec",
-  "/audio/without-demo.m4a?v=77f6af60f495"
+  "/audio/tracks/04-demo.m4a?v=fb2944dfae6f",
+  "/audio/tracks/05-responsible-operation.m4a?v=afce3dfd1e07",
+  "/audio/tracks/06-where-we-start.m4a?v=04d2de33c11d",
+  "/audio/tracks/07-meet-the-team.m4a?v=2d8104976888",
+  "/audio/tracks/08-conclusion.m4a?v=945c28b71da1",
+  "/audio/all.m4a?v=c420d546aa40",
+  "/audio/without-demo.m4a?v=211c10c9eff4"
 ];
 const COMPLETE = '/audio/.complete?cache=' + CACHE;
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));

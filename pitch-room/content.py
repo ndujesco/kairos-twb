@@ -19,6 +19,7 @@ PRESENTERS = {
 }
 DEFAULT_PRESENTER = 'ugochukwu'
 ALLOWANCE_SECONDS = 360  # six minutes, demo included
+QR_HOLD_SECONDS = 10    # slide 4: no words, just time to scan
 
 
 def section(title, paragraphs, cue, **extra):
@@ -41,10 +42,9 @@ SLIDES = [
         'Second, everyone can easily donate once they have the link and the organiser cannot touch any of this donation since the money sits in escrow with a licensed partner and can only be paid directly to verified recipients.',
         'Third, every donor gets a receipt showing their own share of each payment.',
     ], 'This is the intended live giving flow. Actual provider payment, custody and independent checks are simulated or unbuilt.'),
-    section('How we keep Kairos running.', [
-        'Kairos is built to be run, not sold.',
-        "We aim to cover running costs through donations and grants from NGOs. Without that support, we'd tentatively take two percent per donation, capped at five thousand naira per cause. Donors see the fee before confirming.",
-    ], 'NGO support is not secured. Upkeep is tentative and the cap is per cause.'),
+    section('Scan to try Kairos.', [], 'Slide 4 is the QR code and the demo logins. Leave it up for a few seconds so people can scan it, '
+            'then move to the demo. It is in the PowerPoint and the PDF but not on this page.',
+            hold_seconds=QR_HOLD_SECONDS, local_only=True),
     section('Watch the payment become a receipt.', [
         'The next slide shows a quick demonstration of how it works.',
     ], 'Play the recording once at normal speed. Its pace and the four 3-second section cards are already in the file. The transcript below is the recording, not extra live narration.',
@@ -53,10 +53,6 @@ SLIDES = [
     section('Responsible operation', [
         'It is worth reiterating that we store no sensitive data and do not keep any money. Since we are integrating the services with licensed and verified third parties, our product is easily scalable and secure.',
     ], 'Supplied wording is preserved. The slide identifies this as the intended operating model. The prototype uses hosted account, cause and evidence services; a partnership does not by itself guarantee security.'),
-    section('What runs today.', [
-        'The accounting, donor shares, notifications and public ledger are running.',
-        'Every integration with third parties is simulated for now.',
-    ], 'Distinguish simulated identity, custody and settlement from the real Claude interview and hosted application and data services.'),
     section('Where we start. Where we go next.', [
         "We start with school fees because they're easy to verify in Nigeria. We have spoken with our department bodies that help raise funds for students and have got a very positive response.",
         'We will also target church communities where there is already some level of trust. Each community can shape Kairos to fit its needs. In a church like TWB, the admin approves every request, and the person being helped stays anonymous to the givers.',
@@ -77,12 +73,13 @@ def words(paragraphs):
     return sum(len(p.split()) for p in paragraphs)
 
 
-# Plan the six minutes: the demo plays in full; the live words share the rest evenly.
+# Plan the six minutes: the demo plays in full, the QR slide is held, and the live words share the rest evenly.
 LIVE_WORDS = sum(words(s['paragraphs']) for s in SLIDES)
-LIVE_SECONDS = ALLOWANCE_SECONDS - DEMO['duration_seconds']
+LIVE_SECONDS = ALLOWANCE_SECONDS - DEMO['duration_seconds'] - sum(s.get('hold_seconds', 0) for s in SLIDES)
 WORDS_PER_MINUTE = LIVE_WORDS / LIVE_SECONDS * 60
 for s in SLIDES:
-    s['seconds'] = words(s['paragraphs']) / LIVE_WORDS * LIVE_SECONDS + s.get('video_seconds', 0)
+    s['seconds'] = (words(s['paragraphs']) / LIVE_WORDS * LIVE_SECONDS + s.get('video_seconds', 0)
+                    + s.get('hold_seconds', 0))
 
 
 def slides_for_presenter(presenter):
@@ -108,8 +105,8 @@ PAGE = dict(
     hero_status='Working prototype · simulated settlement',
     footer='Team Kairos · TWB AI Hackathon 2026',
     script_title='Kairos: TWB AI Hackathon pitch script',
-    script_intro=(f'Ten slides, six minutes including the {DEMO["duration_seconds"] / 60:.0f}:{DEMO["duration_seconds"] % 60:02.0f} demo. '
-                  'The script is the APWEN finale script with the new slide 2. The recorded demo transcript sits under slide 5 and is not extra live narration.'),
+    script_intro=(f'{len(SLIDES)} slides, six minutes including the {DEMO["duration_seconds"] // 60:.0f}:{DEMO["duration_seconds"] % 60:02.0f} demo. '
+                  'Slide 4 is the QR code and the demo logins, with nothing to say. The recorded demo transcript sits under slide 5 and is not extra live narration.'),
     qa_title=f'Kairos: {len(QUESTIONS)} questions for the TWB judges',
     qa_intro='Answers keep the working prototype, the simulated steps and the launch plans apart. Start with the TWB group, then the questions marked “Rehearse first”.',
     qa_page_intro=f'{len(QUESTIONS)} questions across {len(GROUPS)} topics. Start with the TWB group and the {sum(q["priority"] for q in QUESTIONS)} marked “Rehearse first”.',
@@ -120,15 +117,16 @@ PAGE = dict(
     checklist=[
         'Download the PowerPoint with the demo from Drive and open it on the presenting laptop.',
         'Play slide 5 once before going on stage to check the sound. Play it at normal speed.',
+        'Slide 4 has the QR code and the demo logins. Hold it for a few seconds so people can scan it.',
         'Choose the presenter on this page; the opening and team lines follow that choice.',
         'Rehearse with the timer: live speech needs a brisk pace to land at six minutes.',
         'Keep the simulated steps explicit: bank transfer, Remita settlement and NIN lookup.',
         'Read the TWB questions first, then the ones marked “Rehearse first”.',
         'Have the Drive folder open as a backup for the deck PDF and the demo.',
     ],
-    criteria=[['Practical relevance and impact (25)', 'Slides 2 and 8'], ['Innovation and use of AI (20)', 'Slides 3 and 5'],
-              ['How well the prototype works (20)', 'Slides 5 and 7'], ['User experience and design (15)', 'Slide 5'],
-              ['Feasibility and room to grow (10)', 'Slides 4 and 8'], ['Responsible AI, privacy and security (5)', 'Slides 6 and 7'],
+    criteria=[['Practical relevance and impact (25)', 'Slides 2 and 7'], ['Innovation and use of AI (20)', 'Slides 3 and 5'],
+              ['How well the prototype works (20)', 'Slides 4 and 5'], ['User experience and design (15)', 'Slides 4 and 5'],
+              ['Feasibility and room to grow (10)', 'Slide 7'], ['Responsible AI, privacy and security (5)', 'Slide 6'],
               ['Presentation and demo (5)', 'The whole six minutes']],
     focus_label='Challenge 08:',
     focus_note='Kairos covers how help moves and is receipted. Private requests, matching and welfare-team approval are not built yet.',
@@ -137,7 +135,7 @@ PAGE = dict(
 EVENT = dict(
     name='TWB AI Hackathon 2026', focus='The WaterBrook Church · Ikoyi · 11 to 13 December',
     schedule=[f'Six minutes in total. The demo takes {DEMO["duration_seconds"]:.0f} seconds; the live script has {LIVE_WORDS} words, about {WORDS_PER_MINUTE:.0f} words a minute.',
-              'Demo 5, responsible operation 6, what runs today 7, where we start 8, team 9, closing 10.'],
+              'QR code and logins 4, demo 5, responsible operation 6, where we start 7, team 8, closing 9.'],
     assess='Judged out of 100: relevance and impact 25, AI 20, prototype 20, design 15, feasibility 10, responsible AI 5, presentation 5.',
     spoken='The published budget, the named provider payment and the personal receipt connect the need to each giver.',
     follow_up='Play the demo at 1x. The section cards and pace are already in the file.',
