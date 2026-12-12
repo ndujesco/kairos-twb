@@ -1,0 +1,220 @@
+{
+  "title": "Ugochukwu\u2019s TWB pitch rehearsal",
+  "date": "2026-12-12",
+  "tracks": [
+    {
+      "id": "intro",
+      "number": 1,
+      "title": "Intro",
+      "duration": 13.525333,
+      "samples": 649216,
+      "file": "tracks/01-intro.m4a",
+      "sha256": "2e3fa06803e0909bacdc7c8879b3993386ce3c827ed21483db30712b69e6bb97"
+    },
+    {
+      "id": "problem",
+      "number": 2,
+      "title": "Problem",
+      "duration": 39.726,
+      "samples": 1907712,
+      "file": "tracks/02-problem.m4a",
+      "sha256": "d8373433cc46e7e98eb89e7b1f762c1fa14cc5356ae48d067939df0176a00681",
+      "note": "New 63% line and \u201cBut dishonest people\u2026\u201d generated in your voice"
+    },
+    {
+      "id": "solution",
+      "number": 3,
+      "title": "Solution",
+      "duration": 28.936,
+      "samples": 1389568,
+      "file": "tracks/03-solution.m4a",
+      "sha256": "d866411f8f8dba82acb26b04c2b136ff2f9b1e2941578c125acc798263916d47",
+      "note": "Two new lines generated in your voice"
+    },
+    {
+      "id": "business-model",
+      "number": 4,
+      "title": "Business Model",
+      "duration": 16.533333,
+      "samples": 793600,
+      "file": "tracks/04-business-model.m4a",
+      "sha256": "227b8e77a9dbb3621f289feda2c00f4f42cd01351b7d3e8b3fa726c933db8dc3"
+    },
+    {
+      "id": "demo",
+      "number": 5,
+      "title": "Demo",
+      "duration": 199.283,
+      "samples": 9566208,
+      "file": "tracks/05-demo.m4a",
+      "sha256": "fb2944dfae6fde17a66022aac04aa9cc95bc55387eca29e84802ab630369da2d",
+      "note": "Lead-in line generated, then the 3:16 TWB demo"
+    },
+    {
+      "id": "responsible-operation",
+      "number": 6,
+      "title": "Responsible Operation",
+      "duration": 12.874,
+      "samples": 618496,
+      "file": "tracks/06-responsible-operation.m4a",
+      "sha256": "afce3dfd1e0745ab15ec2fbc9355e7e1c4053da79b09e561b30371baa1139780",
+      "note": "Your recording, dropped sentence cut out"
+    },
+    {
+      "id": "what-runs-today",
+      "number": 7,
+      "title": "What runs today",
+      "duration": 9.043,
+      "samples": 434176,
+      "file": "tracks/07-what-runs-today.m4a",
+      "sha256": "6a0a18f2d28f82a1b6c4c9b416c83200a0a12265bf436edd4de16d3a87f936e4",
+      "note": "Your recording, extra \u201call\u201d cut out"
+    },
+    {
+      "id": "where-we-start",
+      "number": 8,
+      "title": "Where we start",
+      "duration": 27.801,
+      "samples": 1335296,
+      "file": "tracks/08-where-we-start.m4a",
+      "sha256": "04d2de33c11d79d4b2cd556a637a8ca101cbf1fd9ce90630b8c1713cc219df60",
+      "note": "Church paragraph generated in your voice"
+    },
+    {
+      "id": "meet-the-team",
+      "number": 9,
+      "title": "Meet the team",
+      "duration": 9.34,
+      "samples": 448512,
+      "file": "tracks/09-meet-the-team.m4a",
+      "sha256": "2d8104976888bf00c42c519cbd11728070c5854b26f4ffad70d8f183744c83ae",
+      "note": "Your role and Miracle generated in your voice"
+    },
+    {
+      "id": "conclusion",
+      "number": 10,
+      "title": "Conclusion",
+      "duration": 19.029333,
+      "samples": 913408,
+      "file": "tracks/10-conclusion.m4a",
+      "sha256": "945c28b71da1c9ae43f405336fdbbadd281ade6fb383092bc006a939ca9fb6a1"
+    }
+  ],
+  "sessions": {
+    "all": {
+      "file": "all.m4a",
+      "duration": 376.17,
+      "chapters": [
+        {
+          "id": "intro",
+          "start": 0.0,
+          "end": 13.525333333333334
+        },
+        {
+          "id": "problem",
+          "start": 13.525333333333334,
+          "end": 53.269333333333336
+        },
+        {
+          "id": "solution",
+          "start": 53.269333333333336,
+          "end": 82.21866666666666
+        },
+        {
+          "id": "business-model",
+          "start": 82.21866666666666,
+          "end": 98.752
+        },
+        {
+          "id": "demo",
+          "start": 98.752,
+          "end": 298.048
+        },
+        {
+          "id": "responsible-operation",
+          "start": 298.048,
+          "end": 310.93333333333334
+        },
+        {
+          "id": "what-runs-today",
+          "start": 310.93333333333334,
+          "end": 319.97866666666664
+        },
+        {
+          "id": "where-we-start",
+          "start": 319.97866666666664,
+          "end": 347.7973333333333
+        },
+        {
+          "id": "meet-the-team",
+          "start": 347.7973333333333,
+          "end": 357.1413333333333
+        },
+        {
+          "id": "conclusion",
+          "start": 357.1413333333333,
+          "end": 376.17066666666665
+        }
+      ],
+      "sha256": "6ba6e2d23cec8e28db821e225a17e6b406910d529a4c882840757067e7cb5148"
+    },
+    "without-demo": {
+      "file": "without-demo.m4a",
+      "duration": 179.624,
+      "chapters": [
+        {
+          "id": "intro",
+          "start": 0.0,
+          "end": 13.525333333333334
+        },
+        {
+          "id": "problem",
+          "start": 13.525333333333334,
+          "end": 53.269333333333336
+        },
+        {
+          "id": "solution",
+          "start": 53.269333333333336,
+          "end": 82.21866666666666
+        },
+        {
+          "id": "business-model",
+          "start": 82.21866666666666,
+          "end": 98.752
+        },
+        {
+          "id": "demo",
+          "start": 98.752,
+          "end": 101.502
+        },
+        {
+          "id": "responsible-operation",
+          "start": 101.502,
+          "end": 114.38733333333333
+        },
+        {
+          "id": "what-runs-today",
+          "start": 114.38733333333333,
+          "end": 123.43266666666666
+        },
+        {
+          "id": "where-we-start",
+          "start": 123.43266666666666,
+          "end": 151.25133333333332
+        },
+        {
+          "id": "meet-the-team",
+          "start": 151.25133333333332,
+          "end": 160.59533333333334
+        },
+        {
+          "id": "conclusion",
+          "start": 160.59533333333334,
+          "end": 179.62466666666666
+        }
+      ],
+      "sha256": "77f6af60f4951c32c83f6d5aff8010bb1a62d1f4a9f6cf638b484e09c8a36e70"
+    }
+  },
+  "revision": "ba44d9312556"
+}
