@@ -37,8 +37,8 @@ SLIDES = [
     ], 'Let the school-fees story land, then point to the 133M card when you give the 63%. Source: NBS Multidimensional Poverty Index 2022.'),
     section('How Kairos works.', [
         'Kairos is that trusted middle layer.',
-        'First, an AI interviewer helps the organizer explain the need and publish an itemised budget naming the school, hospital or whomever is to be paid.',
-        "Second, the cause is shared as a link, so donors can see the story, budget and payment history. A licensed partner holds donations in escrow and pays only those verified providers, never the organizer's personal account.",
+        'As we will see in the demo, our AI interviewer first guides the organizer to create the cause and publish it.',
+        'Second, everyone can easily donate once they have the link and the organiser cannot touch any of this donation.',
         'Third, every donor gets a receipt showing their own share of each payment.',
     ], 'This is the intended live giving flow. Actual provider payment, custody and independent checks are simulated or unbuilt.'),
     section('How we keep Kairos running.', [
