@@ -38,7 +38,7 @@ SLIDES = [
     section('How Kairos works.', [
         'Kairos is that trusted middle layer.',
         'As we will see in the demo, our AI interviewer first guides the organizer to create the cause and publish it.',
-        'Second, everyone can easily donate once they have the link and the organiser cannot touch any of this donation.',
+        'Second, everyone can easily donate once they have the link and the organiser cannot touch any of this donation since the money sits in escrow with a licensed partner and can only be paid directly to verified recipients.',
         'Third, every donor gets a receipt showing their own share of each payment.',
     ], 'This is the intended live giving flow. Actual provider payment, custody and independent checks are simulated or unbuilt.'),
     section('How we keep Kairos running.', [
