@@ -71,12 +71,20 @@
    "display_number": 7
   },
   {
+   "id": "t08",
+   "question": "Can a church like TWB run Kairos its own way?",
+   "answer": "That is the plan, not something the prototype does yet. Each community could set its own rules. In a church, the admin or welfare team would verify and approve every request, and the person being helped would stay anonymous to the givers, while the money still goes only to the named school or hospital. Today a donor can already give anonymously. Community admin approval and anonymous recipients are not built.",
+   "category": "TWB AI Hackathon",
+   "priority": true,
+   "display_number": 8
+  },
+  {
    "id": "q111",
    "question": "How do you bootstrap trust before you have a track record, and how do you earn revenue?",
    "answer": "We'd start with a few school-fee bills confirmed directly with the school, then show the school's receipt and each donor's share. People can inspect the evidence before relying on our reputation. For revenue, we aim for NGO donations and grants; without that support, we'd tentatively charge 2%, capped at ₦5,000 per cause, to maintain the app rather than make a profit. The funding and live pilot are planned, not secured.",
    "category": "Judges' feedback",
    "priority": true,
-   "display_number": 8
+   "display_number": 9
   },
   {
    "id": "q112",
@@ -84,7 +92,7 @@
    "answer": "We would start small, with school-fee bills confirmed through official school channels rather than relying only on documents supplied by a fundraiser. Donors should be able to check the budget, named destination, independent payment receipt and their own recorded share. Appropriate redaction would protect private details. A few completed, reconciled payments would build the track record. We have not run that live pilot yet.",
    "category": "Judges' feedback",
    "priority": true,
-   "display_number": 9
+   "display_number": 10
   },
   {
    "id": "q081",
@@ -92,7 +100,7 @@
    "question": "How do you earn revenue to keep Kairos running?",
    "answer": "Our first aim is donations and grants from NGOs to cover running costs. Without that support, the tentative revenue model is 2% upkeep per donation, capped at ₦5,000 for the whole cause and shown before the donor confirms. The intention is maintaining the app, not making a profit. No NGO funding is secured, and we still need to test the real operating costs. The prototype demonstrates the fee calculation, not a grant-dependent fee switch.",
    "priority": true,
-   "display_number": 10
+   "display_number": 11
   },
   {
    "id": "q076",
@@ -110,7 +118,7 @@
      "https://www.cbn.gov.ng/PaymentsSystem/PSPs.html"
     ]
    ],
-   "display_number": 11
+   "display_number": 12
   },
   {
    "id": "q113",
@@ -118,7 +126,7 @@
    "answer": "We would begin with a small set of schools, then a limited set of hospitals. Provider onboarding can be reused for later bills, with fresh checks for changed accounts or risk signals and periodic review. Each invoice and payment still needs its own checks; reuse is not permission to trust a provider forever. Human review would handle exceptions. We have no measured verification cost yet, so the pilot must record checks, review time and partner charges before we expand.",
    "category": "Judges' feedback",
    "priority": true,
-   "display_number": 12
+   "display_number": 13
   },
   {
    "id": "q085",
@@ -126,7 +134,7 @@
    "question": "Will capped upkeep actually cover verification and running costs?",
    "answer": "We have not proved that. The cap is a proposed fairness limit, not evidence that every cause will break even. We would measure onboarding cost per provider, checks and review per bill, payment charges and donor-notification costs. NGO support could cover shared costs. If the model falls short, we would reduce the pilot scope or secure support before expanding, rather than quietly reduce verification.",
    "priority": true,
-   "display_number": 13
+   "display_number": 14
   },
   {
    "id": "q049",
@@ -134,7 +142,7 @@
    "question": "Does a payment receipt prove delivery, and are staged releases already enforced?",
    "answer": "A receipt records a payment; it does not by itself prove treatment or service delivery. The intended flow needs independent evidence and review before later releases where appropriate. The prototype enforces payment permissions, balances and budget-line limits and generates donor receipts, but a complete proof-of-delivery and staged-release operating process is not implemented. We should demonstrate the checks that run today and identify the planned controls separately.",
    "priority": true,
-   "display_number": 14
+   "display_number": 15
   },
   {
    "id": "q001",
@@ -142,7 +150,7 @@
    "question": "What is Kairos, in one sentence?",
    "answer": "Kairos is a transparent giving platform where contributions are tied to a published budget, providers are the intended payees, and each donor gets a receipt for their own share of every recorded payment.",
    "priority": true,
-   "display_number": 15
+   "display_number": 16
   },
   {
    "id": "q002",
@@ -150,7 +158,7 @@
    "question": "What problem are you solving?",
    "answer": "People want to help with a stranger's bill but cannot easily check the appeal or follow the money after transferring. Honest fundraisers struggle to earn support, and donors are left guessing. We connect the need, the named provider, the payment and each giver's own contribution.",
    "priority": true,
-   "display_number": 16
+   "display_number": 17
   },
   {
    "id": "q003",
@@ -158,7 +166,7 @@
    "question": "Why does this belong in a payments hackathon?",
    "answer": "The gap sits in the payment flow. We connect collection to a stated expense, restrict recorded payouts to its budget item, and attribute the payout back to the donors. The product is still transparent giving; the payments theme helps us explain how that accountability works.",
    "priority": true,
-   "display_number": 17
+   "display_number": 18
   },
   {
    "id": "q004",
@@ -166,7 +174,7 @@
    "question": "What makes your approach different?",
    "answer": "We bring the published budget, direct provider payment and each donor's personal receipt into one giving flow. The donor can see what their contribution helped cover. We can show that relationship in the prototype without making an unsupported claim that no one else has ever built something similar.",
    "priority": true,
-   "display_number": 18
+   "display_number": 19
   },
   {
    "id": "q005",
@@ -174,7 +182,7 @@
    "question": "Is this working software or a design concept?",
    "answer": "It is working software, deployed on the web. Cause creation, escrow accounting, budget checks, donor-share calculations, notifications and the public history run in code. The money movement and external verification are not live, so we describe the stage as a working prototype.",
    "priority": true,
-   "display_number": 19
+   "display_number": 20
   },
   {
    "id": "q006",
@@ -182,7 +190,7 @@
    "question": "What exactly is simulated?",
    "answer": "The bank transfer, Remita settlement and NIN lookup. CAC and bank account-name verification are unbuilt, rather than working external checks. General uploads and automated document verification are also not complete. We have not signed a custody partner or processed real donations.",
    "priority": true,
-   "display_number": 20
+   "display_number": 21
   },
   {
    "id": "q007",
@@ -190,7 +198,7 @@
    "question": "Are you holding anybody's money today?",
    "answer": "No. The escrow figures are balances calculated from demo records, not balances held in a bank account. The intended production arrangement is for an appropriately licensed partner to hold and settle funds under agreed controls. That arrangement has not been signed.",
    "priority": true,
-   "display_number": 21
+   "display_number": 22
   },
   {
    "id": "q008",
@@ -198,7 +206,7 @@
    "question": "Can you explain the whole journey quickly?",
    "answer": "The organiser describes the need and names the providers in a budget. Donors contribute to that cause. The organiser requests payment against a budget item. The prototype checks the balance and line limit, records the payout, and generates each donor's share with an invoice reference and a public entry.",
    "priority": true,
-   "display_number": 22
+   "display_number": 23
   },
   {
    "id": "q009",
@@ -206,7 +214,7 @@
    "question": "What have you actually validated?",
    "answer": "We have demonstrated that the software can connect a contribution to a budget payment and a personalised donor update. The problem also comes from our experience of appeals and informal conversations with peers. We have not established product-market fit, a measured conversion improvement, or a completed pilot with real donations.",
    "priority": true,
-   "display_number": 23
+   "display_number": 24
   },
   {
    "id": "q010",
@@ -214,7 +222,7 @@
    "question": "What do you need next?",
    "answer": "A suitable custody and payments partner, external identity and provider checks, and a few communities willing to pilot the flow. Engineering also needs reliable settlement handling, reconciliation, refunds and security work before real donations. We want to take a few real bills through the full loop and measure what happens.",
    "priority": true,
-   "display_number": 24
+   "display_number": 25
   },
   {
    "id": "q021",
@@ -222,7 +230,7 @@
    "question": "Who is the first user?",
    "answer": "An organiser in a community that already collects support, such as a student welfare fund, alumni group or church, with a real school bill and existing supporters. That gives us a clear first journey to test. We have not yet confirmed a pilot group.",
    "priority": false,
-   "display_number": 25
+   "display_number": 26
   },
   {
    "id": "q022",
@@ -230,7 +238,7 @@
    "question": "Who benefits besides the donor?",
    "answer": "The person whose bill needs paying, the organiser who needs an accountable record, and the hospital, school or supplier intended to receive the payment. Honest NGOs and community groups could use the same record to update their supporters without reconstructing the spending later.",
    "priority": false,
-   "display_number": 26
+   "display_number": 27
   },
   {
    "id": "q023",
@@ -238,7 +246,7 @@
    "question": "Why not just send money to someone you trust?",
    "answer": "You may already have enough confidence to do that. Kairos is useful where the donor wants a clearer connection between an appeal, a bill and the eventual payment. It also helps organisers show many supporters the same evidence and each person's own contribution.",
    "priority": false,
-   "display_number": 27
+   "display_number": 28
   },
   {
    "id": "q024",
@@ -246,7 +254,7 @@
    "question": "Can an ordinary person create a cause, or only an NGO?",
    "answer": "An ordinary person can create one. The original idea deliberately includes people moved to organise help without becoming an NGO. The prototype also represents organisations. For a live launch, both the organiser's authority and the destination of payments need appropriate checks.",
    "priority": false,
-   "display_number": 28
+   "display_number": 29
   },
   {
    "id": "q025",
@@ -254,7 +262,7 @@
    "question": "Do people have to install an app?",
    "answer": "No. Kairos is a web app and causes are shareable links. Anyone can view the public cause page without installing software. The current prototype requires sign-in to record a donation; we should not describe that part as guest checkout.",
    "priority": false,
-   "display_number": 29
+   "display_number": 30
   },
   {
    "id": "q026",
@@ -262,7 +270,7 @@
    "question": "Why use a familiar social feed?",
    "answer": "People already discover appeals through social posts and group chats. A familiar feed makes causes easy to browse, while the cause page carries the budget and payment record. The interface supports the giving flow; the important difference is how the contribution is accounted for afterward.",
    "priority": false,
-   "display_number": 30
+   "display_number": 31
   },
   {
    "id": "q027",
@@ -270,7 +278,7 @@
    "question": "Why begin with school fees?",
    "answer": "There is a specific institution, student and payable bill to check. We can work toward paying an institutional reference and reconciling the receipt rather than handing cash to the organiser. The reference lookup and settlement are simulated today; they still need to be integrated and tested.",
    "priority": true,
-   "display_number": 31
+   "display_number": 32
   },
   {
    "id": "q028",
@@ -278,7 +286,7 @@
    "question": "Are hospital bills still part of the idea?",
    "answer": "Yes. They remain a central use case. Our proposed sequence is school fees first, followed by a small checked hospital list. That keeps the first live scope manageable while preserving the broader transparent-giving product.",
    "priority": false,
-   "display_number": 32
+   "display_number": 33
   },
   {
    "id": "q029",
@@ -286,7 +294,7 @@
    "question": "What about a cause that genuinely needs cash?",
    "answer": "The current design is strongest where there is a provider or bill that can be paid directly. We should say when a need does not fit. Supplies or transport might be arranged through a suitable provider, but we should not disguise a cash withdrawal as a verified provider payment.",
    "priority": false,
-   "display_number": 33
+   "display_number": 34
   },
   {
    "id": "q030",
@@ -294,7 +302,7 @@
    "question": "What would success feel like to a donor?",
    "answer": "They open a cause, understand the need and costs, see the charge before giving, then receive a clear account of the payment their contribution helped fund. We want to test whether they understand that receipt and feel comfortable supporting another cause afterward.",
    "priority": false,
-   "display_number": 34
+   "display_number": 35
   },
   {
    "id": "q031",
@@ -302,7 +310,7 @@
    "question": "What is the technology stack?",
    "answer": "Next.js, React and TypeScript, with MongoDB through Mongoose, Tailwind CSS, and an Anthropic Claude integration for the intake interview. It is deployed on Vercel. The stack supports a working prototype; using those tools is not evidence that the payment system is production-ready.",
    "priority": false,
-   "display_number": 35
+   "display_number": 36
   },
   {
    "id": "q032",
@@ -310,7 +318,7 @@
    "question": "What does the AI actually do?",
    "answer": "It interviews the organiser and turns the conversation into structured fields: the story, category, budget, named providers and an evidence list. It can report consistency findings about what was typed. It does not independently verify a hospital, read uploaded evidence end to end, or authorise a real payment.",
    "priority": true,
-   "display_number": 36
+   "display_number": 37
   },
   {
    "id": "q033",
@@ -318,7 +326,7 @@
    "question": "Is the AI live or scripted?",
    "answer": "The interviewer has a live Claude integration when configured and reachable. It also has a scripted fallback. We can identify which source a demo used, and we should say so. A functioning fallback keeps the journey available; it is not a live model response.",
    "priority": false,
-   "display_number": 37
+   "display_number": 38
   },
   {
    "id": "q034",
@@ -326,7 +334,7 @@
    "question": "Can the AI prove that an appeal is genuine?",
    "answer": "No. A consistent story is not proof that the story happened. AI helps collect specific, checkable information. Production approval would also need independent provider and invoice checks and appropriate human review. The current prototype is not an autonomous fraud investigation system.",
    "priority": false,
-   "display_number": 38
+   "display_number": 39
   },
   {
    "id": "q035",
@@ -334,7 +342,7 @@
    "question": "Does it detect reused photos and forged invoices today?",
    "answer": "No. Some demo evidence statuses are constants. The model can reason about the conversation, but independent image reuse detection, document reading and forgery checks have not been built into a complete verification workflow. We will not describe a green demo status as proof that a document was checked.",
    "priority": false,
-   "display_number": 39
+   "display_number": 40
   },
   {
    "id": "q036",
@@ -342,7 +350,7 @@
    "question": "Can people upload any supporting document now?",
    "answer": "General file uploads are simulated. Some demonstration documents already exist in the app, which is different from a complete upload, storage, access-control and verification pipeline. That pipeline still needs implementation before sensitive evidence is handled in a real pilot.",
    "priority": false,
-   "display_number": 40
+   "display_number": 41
   },
   {
    "id": "q037",
@@ -350,7 +358,7 @@
    "question": "Does an AI finding automatically stop a cause?",
    "answer": "The current prototype displays findings but does not implement a dependable end-to-end review queue or evidence gate. The intended launch process is to hold questionable cases for review. We should explain that as work to build, not an operational safeguard that exists today.",
    "priority": false,
-   "display_number": 41
+   "display_number": 42
   },
   {
    "id": "q038",
@@ -358,7 +366,7 @@
    "question": "What if the model invents a provider or amount?",
    "answer": "The organiser reviews the extracted fields before publishing, and the prompt asks the model not to invent facts. Those are useful controls, not a guarantee. Before live use, the provider, bill and amount need independent checks, and the model must not have authority to settle payments.",
    "priority": false,
-   "display_number": 42
+   "display_number": 43
   },
   {
    "id": "q039",
@@ -366,7 +374,7 @@
    "question": "Is the face scan a live identity verification?",
    "answer": "No. The NIN lookup and matching presentation are simulated. The prototype stores the outcome of that simulated check. A live identity partner and a tested verification process are still needed; a scan animation is not evidence that a government record was queried.",
    "priority": false,
-   "display_number": 43
+   "display_number": 44
   },
   {
    "id": "q040",
@@ -374,7 +382,7 @@
    "question": "What can you show us immediately?",
    "answer": "A cause with a budget and named providers, a demo contribution with the upkeep shown, the organiser's budget payment flow, the public payment entry, and the donor's calculated share. We will identify the seeded records and simulated parts before showing them.",
    "priority": false,
-   "display_number": 44
+   "display_number": 45
   },
   {
    "id": "q041",
@@ -382,7 +390,7 @@
    "question": "How will you know the hospital account is really the hospital's?",
    "answer": "The launch design requires independent checks of the institution, the receiving account and the invoice together. An account-name lookup is one part of that, alongside institution records and contact through independently obtained details. Those checks are not integrated today.",
    "priority": true,
-   "display_number": 45
+   "display_number": 46
   },
   {
    "id": "q042",
@@ -390,7 +398,7 @@
    "question": "Is CAC verification already built?",
    "answer": "No. The prototype has provider records and a verified flag used by the payout rule, but it does not run a live CAC lookup. The flag in a seeded or newly created demo cause is not an independent company verification.",
    "priority": false,
-   "display_number": 46
+   "display_number": 47
   },
   {
    "id": "q043",
@@ -398,7 +406,7 @@
    "question": "What would a company registry check prove?",
    "answer": "It can help establish that an entity exists and identify relevant registration information. It would not by itself prove the organiser is authorised, the payout account belongs to the entity, the invoice is genuine, or the service was delivered. We need those questions checked separately.",
    "priority": false,
-   "display_number": 47
+   "display_number": 48
   },
   {
    "id": "q044",
@@ -406,7 +414,7 @@
    "question": "What if the organiser names themselves as the provider?",
    "answer": "That is an attack the launch process must detect through account ownership, authorisation and related-party checks. The current prototype's verified flag is not enough to stop that deception on its own. We would restrict the first pilot to independently checked institutional destinations.",
    "priority": false,
-   "display_number": 48
+   "display_number": 49
   },
   {
    "id": "q045",
@@ -414,7 +422,7 @@
    "question": "What if the organiser and a real hospital collude?",
    "answer": "Direct payment does not eliminate collusion. Independent invoice confirmation, price review, staged exposure where appropriate and a dispute process can reduce risk, but none makes collusion impossible. We should name that limit rather than claim that a registered provider cannot commit fraud.",
    "priority": false,
-   "display_number": 49
+   "display_number": 50
   },
   {
    "id": "q046",
@@ -422,7 +430,7 @@
    "question": "What about an informal supplier without a CAC record?",
    "answer": "That is harder, which is why we would not start there. Later we could assess personal identity, account ownership, independence and delivery with controlled exposure. If a destination cannot be checked adequately, we should decline that payment or use a properly verified alternative.",
    "priority": false,
-   "display_number": 50
+   "display_number": 51
   },
   {
    "id": "q047",
@@ -430,7 +438,7 @@
    "question": "Can someone steal a patient's story and fundraise with it?",
    "answer": "They could. Paying a genuine provider reduces diversion of the money but does not solve permission or dignity. We need the beneficiary's consent, or an appropriate authorised process, and confirmation that the bill really relates to the intended person. That consent workflow is not complete.",
    "priority": false,
-   "display_number": 51
+   "display_number": 52
   },
   {
    "id": "q048",
@@ -438,7 +446,7 @@
    "question": "What stops two causes funding the same invoice?",
    "answer": "Production needs a unique obligation reference, invoice checks across causes and a fresh settlement-status check before payment. That must also be protected against concurrent requests. The current prototype does not provide a production guarantee against duplicate funding or settlement.",
    "priority": false,
-   "display_number": 52
+   "display_number": 53
   },
   {
    "id": "q050",
@@ -446,7 +454,7 @@
    "question": "Can you guarantee there will be no fraud?",
    "answer": "No. The aim is to reduce diversion and make money use easier to check. Live provider checks, limits, settlement records and review processes would add safeguards. We can show what the prototype enforces and explain what remains; we cannot promise a fraud-free service.",
    "priority": false,
-   "display_number": 53
+   "display_number": 54
   },
   {
    "id": "q051",
@@ -454,7 +462,7 @@
    "question": "Where would a naira physically sit in production?",
    "answer": "The intended flow is collection through suitable payment infrastructure, custody with an appropriately licensed partner under an agreed arrangement, then payment to the named provider. Kairos would maintain the cause and donor records and reconcile them to partner records. No such live arrangement is signed today.",
    "priority": true,
-   "display_number": 54
+   "display_number": 55
   },
   {
    "id": "q052",
@@ -462,7 +470,7 @@
    "question": "Is a virtual account automatically escrow?",
    "answer": "We would not assume so. An account identifier can help route a contribution, but the actual custody, release authority, segregation and refund obligations depend on the partner arrangement. We need those terms established explicitly rather than treating a virtual account label as protection.",
    "priority": false,
-   "display_number": 55
+   "display_number": 56
   },
   {
    "id": "q053",
@@ -470,7 +478,7 @@
    "question": "Who can request a payment?",
    "answer": "In the prototype, only the signed-in organiser of that cause can call the payout route successfully. That route also checks the budget item, verified flag, positive amount, available balance and unspent line amount. Independent verification and live settlement remain separate work.",
    "priority": false,
-   "display_number": 56
+   "display_number": 57
   },
   {
    "id": "q054",
@@ -478,7 +486,7 @@
    "question": "What if the cause doesn't reach its goal?",
    "answer": "We need a clear rule agreed before fundraising: whether a fully funded budget item can proceed, or whether the cause is all-or-refund. The prototype demonstrates a full-bill school-fee flow, but it does not implement a complete live expiry and refund service. We would settle that policy before a pilot.",
    "priority": false,
-   "display_number": 57
+   "display_number": 58
   },
   {
    "id": "q055",
@@ -486,7 +494,7 @@
    "question": "What if the student withdraws or the patient's situation changes?",
    "answer": "The intended response is to pause further payouts, confirm what changed, notify donors and apply the agreed refund or revised-budget process. We cannot quietly move the money to a different purpose. That full operational workflow has not been implemented or tested with real money.",
    "priority": false,
-   "display_number": 58
+   "display_number": 59
   },
   {
    "id": "q056",
@@ -494,7 +502,7 @@
    "question": "Can donors get refunds today?",
    "answer": "No live donations are being handled, and there is no complete live refund integration. We intend unused funds to be returned under clear terms, including how upkeep is treated. Money already settled to a provider would depend on that provider's refund terms and the dispute process.",
    "priority": false,
-   "display_number": 59
+   "display_number": 60
   },
   {
    "id": "q057",
@@ -502,7 +510,7 @@
    "question": "What if the reference has already been paid by someone else?",
    "answer": "The production flow should confirm status immediately before settlement, recognise a duplicate or already-paid reference, and stop another payment. It should then notify the cause and handle unused contributions under the agreed terms. The lookup and settlement are simulated today.",
    "priority": false,
-   "display_number": 60
+   "display_number": 61
   },
   {
    "id": "q058",
@@ -510,7 +518,7 @@
    "question": "What if the payment partner is unavailable?",
    "answer": "A request timing out must not be treated as either a confirmed failure or a success. We need a pending state, a way to query status and a controlled retry using the same payment identity. The current demo doesn't prove that recovery path is implemented.",
    "priority": false,
-   "display_number": 61
+   "display_number": 62
   },
   {
    "id": "q059",
@@ -518,7 +526,7 @@
    "question": "What if a provider takes the money but doesn't deliver?",
    "answer": "A payment record alone cannot prevent that. Production needs service confirmation, dispute ownership, appropriate release conditions and clear escalation and refund terms. Any later release should depend on the agreed evidence. We should not promise recovery of money already paid out.",
    "priority": false,
-   "display_number": 62
+   "display_number": 63
   },
   {
    "id": "q060",
@@ -526,7 +534,7 @@
    "question": "What if Kairos or the custody partner closes?",
    "answer": "The partner agreement should define access to records, outstanding balances, instructions and how unused funds are returned if either party stops operating. We cannot promise insolvency protection before those arrangements and legal implications are established. That is part of selecting and contracting the partner.",
    "priority": false,
-   "display_number": 63
+   "display_number": 64
   },
   {
    "id": "q061",
@@ -534,7 +542,7 @@
    "question": "How is a donor's share calculated?",
    "answer": "For the current prototype, the recorded payout is divided by total net contributions raised for the cause. That fraction is multiplied by each donor's net contribution. The notification carries the rounded share, provider and invoice. Our illustrative ₦7,000 example assumes upkeep is covered separately.",
    "priority": true,
-   "display_number": 64
+   "display_number": 65
   },
   {
    "id": "q062",
@@ -542,7 +550,7 @@
    "question": "Is the attribution calculated from the gift or the amount after upkeep?",
    "answer": "The net amount credited to the cause. If upkeep comes out of a ₦7,000 payment, less than ₦7,000 reaches the cause. The deck assumes the donor covers upkeep separately, so the full ₦7,000 is credited and 70% is ₦4,900. The displayed demo amount should always be read from that actual run.",
    "priority": false,
-   "display_number": 65
+   "display_number": 66
   },
   {
    "id": "q063",
@@ -550,7 +558,7 @@
    "question": "What if donors join after an earlier payout?",
    "answer": "They are not retroactively notified for a payout already recorded. However, the current formula uses cumulative contributions for subsequent payouts, so production needs better tracking of each donor's unspent contribution across successive rounds. We should not claim that this multi-round allocation problem is fully solved.",
    "priority": false,
-   "display_number": 66
+   "display_number": 67
   },
   {
    "id": "q064",
@@ -558,7 +566,7 @@
    "question": "Do all the donor shares add up exactly?",
    "answer": "The prototype rounds individual shares to whole naira, so the sum can differ slightly from the payout. Before real money, we need consistent minor-unit arithmetic and a deterministic remainder allocation so donor amounts reconcile exactly. The illustration avoids that rounding edge case.",
    "priority": false,
-   "display_number": 67
+   "display_number": 68
   },
   {
    "id": "q065",
@@ -566,7 +574,7 @@
    "question": "What prevents a double payment on retry?",
    "answer": "A production payout needs an idempotency key, atomic accounting updates and settlement reconciliation. Those are not fully implemented in the current prototype. Its balance and budget checks are useful, but they do not by themselves protect against every concurrent request or retried payment.",
    "priority": false,
-   "display_number": 68
+   "display_number": 69
   },
   {
    "id": "q066",
@@ -574,7 +582,7 @@
    "question": "What if your database update succeeds but the bank payment fails?",
    "answer": "Production must track the payment state separately and reconcile it to the partner's confirmed outcome before showing a settled receipt. It needs to handle pending, failed and reversed payments. The demo records a simulated payout, so it is not evidence that this distributed failure case has been solved.",
    "priority": false,
-   "display_number": 69
+   "display_number": 70
   },
   {
    "id": "q067",
@@ -582,7 +590,7 @@
    "question": "Can somebody edit your public ledger?",
    "answer": "Someone with database privileges could alter the prototype's records. We do not claim cryptographic immutability. Production needs restricted access, an audit trail and reconciliation against independent settlement records. A public page helps inspection; it does not remove the need for those controls.",
    "priority": false,
-   "display_number": 70
+   "display_number": 71
   },
   {
    "id": "q068",
@@ -590,7 +598,7 @@
    "question": "Can someone bypass the interface and call your API?",
    "answer": "They can call it, but the payout checks run on the server against the session and cause record. That includes organiser ownership and balance and line limits. This does not amount to a complete security audit; production still needs further validation, abuse controls and testing.",
    "priority": false,
-   "display_number": 71
+   "display_number": 72
   },
   {
    "id": "q069",
@@ -598,7 +606,7 @@
    "question": "How will notifications scale?",
    "answer": "Today, payout processing writes a notification per donor and can send email. At larger scale we would separate delivery into a queue with retries and deduplication. An alert delivery failure must not change the payment result. We have not demonstrated a large-scale donor notification service.",
    "priority": false,
-   "display_number": 72
+   "display_number": 73
   },
   {
    "id": "q070",
@@ -606,7 +614,7 @@
    "question": "Are these real push notifications?",
    "answer": "The desktop alert uses the browser notification API, with the open page polling for new records. That needs the page open. There is also an in-app record and an email path when configured. We have not implemented a general push service that works with the browser closed.",
    "priority": false,
-   "display_number": 73
+   "display_number": 74
   },
   {
    "id": "q071",
@@ -614,7 +622,7 @@
    "question": "What identity data do you store?",
    "answer": "The prototype stores the result and method of its simulated identity check, not a raw NIN in that verification route. A live identity integration still needs a data-flow review, appropriate consent, retention rules and access controls. The current design choice is not proof that launch privacy work is complete.",
    "priority": false,
-   "display_number": 74
+   "display_number": 75
   },
   {
    "id": "q072",
@@ -622,7 +630,7 @@
    "question": "Will medical documents be public?",
    "answer": "They should not be published by default. The production plan needs consent, redaction and access controls so donors can see appropriate proof without exposing diagnoses, identifiers or private family details. The existing demo documents are not a model for publishing every real patient's complete records.",
    "priority": false,
-   "display_number": 75
+   "display_number": 76
   },
   {
    "id": "q073",
@@ -630,7 +638,7 @@
    "question": "Can a donor be anonymous?",
    "answer": "The prototype supports hiding the donor's name publicly while keeping the donation associated with their account for attribution. That is public anonymity, not an absence of records. Any identity requirements imposed by a future payment partner would need to be communicated separately.",
    "priority": false,
-   "display_number": 76
+   "display_number": 77
   },
   {
    "id": "q074",
@@ -638,7 +646,7 @@
    "question": "Do donors need to provide NIN?",
    "answer": "The prototype's organiser verification step is separate from giving; it does not require a donor NIN to record a demo contribution. Live payment or cross-border requirements will depend on the selected partner and rules. We should not promise donors will never face a verification requirement.",
    "priority": false,
-   "display_number": 77
+   "display_number": 78
   },
   {
    "id": "q075",
@@ -646,7 +654,7 @@
    "question": "Have you completed legal registration and approvals?",
    "answer": "We should not claim that. The current materials do not establish completed registrations, a signed custody contract or a completed legal review. Before launch, we need to determine the applicable obligations with qualified advice and the partner, then complete the required work.",
    "priority": false,
-   "display_number": 78
+   "display_number": 79
   },
   {
    "id": "q077",
@@ -654,7 +662,7 @@
    "question": "Are you already a registered nonprofit?",
    "answer": "The intended model is nonprofit cost recovery, but we should not claim a completed nonprofit registration unless we can show it. The presentation describes our operating intention and tentative upkeep model. Legal form and registration need to be confirmed as part of launch preparation.",
    "priority": false,
-   "display_number": 79
+   "display_number": 80
   },
   {
    "id": "q078",
@@ -662,7 +670,7 @@
    "question": "Who handles disputes and human reviews?",
    "answer": "That operating process still needs to be built and staffed. The intended pilot would have a named person responsible for holds, beneficiary confirmation, provider evidence and escalation. It would need documented response times and decisions; the current prototype is not an established review service.",
    "priority": false,
-   "display_number": 80
+   "display_number": 81
   },
   {
    "id": "q079",
@@ -670,7 +678,7 @@
    "question": "How would you handle a suspicious or harmful appeal?",
    "answer": "The live service needs reporting, moderation, temporary holds and a fair review and appeal process. It also needs a way to protect beneficiaries from unauthorised disclosure. Those are requirements for launch; we should not present every one as a completed prototype capability.",
    "priority": false,
-   "display_number": 81
+   "display_number": 82
   },
   {
    "id": "q080",
@@ -678,7 +686,7 @@
    "question": "Will sponsors get access to donors or preferential treatment?",
    "answer": "Our intended model does not sell donor data or let sponsorship buy ranking or easier verification. A sponsor could cover upkeep with clear attribution. Those principles need to be reflected in the agreements, access controls and operating policies before sponsorship goes live.",
    "priority": false,
-   "display_number": 82
+   "display_number": 83
   },
   {
    "id": "q082",
@@ -686,7 +694,7 @@
    "question": "Is the ₦5,000 cap per donor or per cause?",
    "answer": "Per cause, across the contributions to that cause. It is not a fresh ₦5,000 allowance for each donor or each payout. The code tracks upkeep already taken against that cause so the demo charge stops when the cap has been reached.",
    "priority": false,
-   "display_number": 83
+   "display_number": 84
   },
   {
    "id": "q083",
@@ -694,7 +702,7 @@
    "question": "What does the donor actually pay?",
    "answer": "They see the amount before confirming. If upkeep is deducted from the chosen payment, the cause receives the net amount. If they choose to cover upkeep, the total is adjusted so the intended gift reaches the cause. The prototype shows that breakdown; real processing charges need partner terms.",
    "priority": false,
-   "display_number": 84
+   "display_number": 85
   },
   {
    "id": "q086",
@@ -702,7 +710,7 @@
    "question": "Where does the ₦2,820 cost estimate come from?",
    "answer": "It is an internal planning example: ₦100 for identity, ₦600 for three provider checks, ₦120 for intake AI and ₦2,000 for 80 donor messages. It is not measured pilot cost or a current supplier quote. It also excludes important shared costs, so we should not present it as proven profitability.",
    "priority": false,
-   "display_number": 85
+   "display_number": 86
   },
   {
    "id": "q087",
@@ -710,7 +718,7 @@
    "question": "What if hundreds of small donors support one cause?",
    "answer": "Message delivery, support and reconciliation work can grow with donor count while upkeep stays capped. We need to measure that, use efficient channels and appropriate batching, and secure sponsored support where needed. The cap is a fairness choice, not evidence that costs will always fit under it.",
    "priority": false,
-   "display_number": 86
+   "display_number": 87
   },
   {
    "id": "q088",
@@ -718,7 +726,7 @@
    "question": "Who pays the people building and running it?",
    "answer": "The capped upkeep is intended to cover cause-level costs, not a reliable salary budget. Grants, sponsorship and other appropriate support would need to cover shared work. Those are intended funding sources, not confirmed commitments. We should be honest if the project remains part-time until that support exists.",
    "priority": false,
-   "display_number": 87
+   "display_number": 88
   },
   {
    "id": "q089",
@@ -726,7 +734,7 @@
    "question": "Would NGOs pay to use it?",
    "answer": "The current intended model lets NGOs use the giving flow and bring their supporters, while partners may sponsor upkeep for batches of causes. It does not assume an NGO subscription or guaranteed sponsorship income. We would test willingness and costs with actual partner conversations.",
    "priority": false,
-   "display_number": 88
+   "display_number": 89
   },
   {
    "id": "q090",
@@ -734,7 +742,7 @@
    "question": "What would you spend prize money on?",
    "answer": "We would prioritise partner and verification setup, production payment reliability, privacy and security work, and the costs of a tightly scoped pilot. We do not have a quoted budget to defend yet, so we should not invent percentage allocations or promise a launch date that depends on unconfirmed partners.",
    "priority": false,
-   "display_number": 89
+   "display_number": 90
   },
   {
    "id": "q091",
@@ -742,7 +750,7 @@
    "question": "Who is on the team?",
    "answer": "Sokenu Abigail is the team lead and product manager, Omohuma Miracle is the product designer, and Ndujekwu Ugochukwu is the CTO and software engineer. Ugochukwu and Miracle are presenting.",
    "priority": true,
-   "display_number": 90
+   "display_number": 91
   },
   {
    "id": "q092",
@@ -750,7 +758,7 @@
    "question": "Who wrote the code?",
    "answer": "Ugochukwu leads the engineering and rebuilt this prototype for the hackathon with AI coding tools, which we disclose. Kairos is an existing team project, and its product, design and engineering contributions are recorded in its history.",
    "priority": false,
-   "display_number": 91
+   "display_number": 92
   },
   {
    "id": "q093",
@@ -758,7 +766,7 @@
    "question": "Who answers the technical questions?",
    "answer": "Ugochukwu built the prototype and takes the technical questions. Miracle can speak to the product and its design. If a detail needs checking, we will say so and verify it rather than improvise an answer.",
    "priority": false,
-   "display_number": 92
+   "display_number": 93
   },
   {
    "id": "q094",
@@ -766,7 +774,7 @@
    "question": "Why are you the right people to work on this?",
    "answer": "The idea comes from a giving problem we have met ourselves, and we have taken it beyond a description into a working prototype. Abigail brings product and project leadership, Miracle brings product design and Ugochukwu brings the engineering. Our next responsibility is to test the assumptions with real organisers and suitable payment partners.",
    "priority": false,
-   "display_number": 93
+   "display_number": 94
   },
   {
    "id": "q095",
@@ -774,7 +782,7 @@
    "question": "How will you get the first donors?",
    "answer": "We would start with organisers who already have a community: a welfare fund, alumni group or church supporting a specific bill. They bring existing supporters to a clearer process. We have not signed those groups, and we should not describe a proposed distribution route as established traction.",
    "priority": false,
-   "display_number": 94
+   "display_number": 95
   },
   {
    "id": "q096",
@@ -782,7 +790,7 @@
    "question": "What will you measure in the pilot?",
    "answer": "Bills successfully settled and reconciled, whether donors understand their receipts, repeat giving, time and cost per completed cause, and failures or disputes. We'd set a small scope and explicit success criteria with the pilot partners before starting, rather than claim numerical targets are already agreed.",
    "priority": false,
-   "display_number": 95
+   "display_number": 96
   },
   {
    "id": "q097",
@@ -790,7 +798,7 @@
    "question": "What is your biggest unresolved risk?",
    "answer": "Getting a reliable live operating arrangement and proving that people actually want to use it. A working demo does not establish either. Provider collusion, payment failures, privacy and the cost of supporting each cause also need attention. We would keep the first pilot narrow enough to learn responsibly.",
    "priority": false,
-   "display_number": 96
+   "display_number": 97
   },
   {
    "id": "q098",
@@ -798,7 +806,7 @@
    "question": "What can you finish before the office hour or final?",
    "answer": "We can rehearse and demonstrate the existing prototype, make the implementation limits clear, and prepare a concrete integration and pilot plan. Any extra sandbox integration depends on confirmed access. We should commit only to work that is feasible and distinguish a new plan from progress already made.",
    "priority": false,
-   "display_number": 97
+   "display_number": 98
   },
   {
    "id": "q099",
@@ -806,7 +814,7 @@
    "question": "What would make you change your mind about the idea?",
    "answer": "If donors cannot understand or value the receipt, organisers will not use a provider-directed flow, or operating costs and dispute burdens are too high. A small pilot should test those points. We would use the evidence to improve the current giving flow rather than assume the prototype proves demand.",
    "priority": false,
-   "display_number": 98
+   "display_number": 99
   },
   {
    "id": "q100",
@@ -814,7 +822,7 @@
    "question": "What should you ask the organisers?",
    "answer": "Confirm the running order on Sunday, how long is available for the pitch, demo and questions, and whether the presenting laptop can play sound. Ask what the judges most want to see and what support or introductions follow the hackathon.",
    "priority": false,
-   "display_number": 99
+   "display_number": 100
   },
   {
    "id": "q102",
@@ -822,7 +830,7 @@
    "question": "What is the social innovation rather than just another app?",
    "answer": "The important change is the giving arrangement: a published budget, the provider as the intended payee, and each donor's share of the resulting payment. The feed is just how people find the cause. We can demonstrate the accounting behind that arrangement in the prototype.",
    "priority": true,
-   "display_number": 100
+   "display_number": 101
   },
   {
    "id": "q103",
@@ -830,7 +838,7 @@
    "question": "Who in the community would you work with first?",
    "answer": "A student welfare fund, alumni group or other community already raising support for a specific school bill. They bring an organiser, a real need and existing supporters. That is a proposed pilot route; no community partnership has been confirmed.",
    "priority": false,
-   "display_number": 101
+   "display_number": 102
   },
   {
    "id": "q104",
@@ -838,7 +846,7 @@
    "question": "How could women benefit from this?",
    "answer": "Women facing urgent bills, women organising community support and women donating could use the same giving flow. We have not built a separate women-only product or measured gender-specific outcomes. A pilot should include the people who actually experience the problem and examine whether access and benefit are fair.",
    "priority": false,
-   "display_number": 102
+   "display_number": 103
   },
   {
    "id": "q105",
@@ -846,7 +854,7 @@
    "question": "How would you include someone who finds the technology difficult?",
    "answer": "The intention is for an organiser to help explain a need through the guided interview and share a web link with supporters. Accessibility still needs testing, including plain language and low-data use. We should not claim completed local-language, voice or offline payment features.",
    "priority": false,
-   "display_number": 103
+   "display_number": 104
   },
   {
    "id": "q106",
@@ -854,7 +862,7 @@
    "question": "What community impact can you prove already?",
    "answer": "We can demonstrate the software connecting a contribution, a budget payment and a donor receipt. We cannot yet prove bills settled with real donations or improved community giving rates. Those are outcomes the pilot needs to measure.",
    "priority": true,
-   "display_number": 104
+   "display_number": 105
   },
   {
    "id": "q107",
@@ -862,7 +870,7 @@
    "question": "How do you protect the dignity of someone asking for help?",
    "answer": "The launch process needs consent, careful wording and control over sensitive documents. A beneficiary should not have to expose an entire medical or family history publicly to make a payment checkable. Those privacy and consent controls still need to be completed.",
    "priority": false,
-   "display_number": 105
+   "display_number": 106
   },
   {
    "id": "q108",
@@ -870,7 +878,7 @@
    "question": "How will you know this improved giving rather than just added paperwork?",
    "answer": "Measure whether people understand the receipt, whether organisers can use the flow without excessive work, what it costs per completed cause, and whether donors return. Compare those findings with the communities' current process. We should not assume more visible records automatically mean more donations.",
    "priority": false,
-   "display_number": 106
+   "display_number": 107
   }
  ]
 }
