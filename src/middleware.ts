@@ -15,5 +15,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|demo/|sw.js|icon-|badge-|audio-ptch[.]html$|pitch[.]mp3$|audio/|audio[.]html$|audio-sw[.]js$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|demo/|sw.js|icon-|badge-|audio-ptch[.]html$|pitch[.]mp3$|audio/|audio[.]html$|audio-sw[.]js$|audio-lines/|audio-lines[.]html$).*)"],
 };

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairos | Ugo’s three new lines</title><meta name="robots" content="noindex"><meta name="color-scheme" content="light">
+<style>
+:root{color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1b322a;background:#f3f6f3;font-synthesis:none;--green:#153f32;--muted:#65766e;--line:#dde5de;--accent:#cbe998}
+*{box-sizing:border-box}body{margin:0}
+.shell{max-width:860px;margin:0 auto;padding:28px 22px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.14em;font-size:14px;text-decoration:none;color:var(--green)}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--green);color:var(--accent)}.mark svg{width:20px;height:20px}
+.back{color:var(--green);font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px}
+.back:hover{border-color:#9db9a6}
+.intro{margin:44px 0 26px}.eyebrow{font-size:14px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.08;letter-spacing:-.02em;color:var(--green);margin:10px 0 12px}
+.intro p{margin:0;color:var(--muted);font-size:17px;line-height:1.5;max-width:60ch}
+.all{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.all button{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;border:0;background:var(--green);color:#fff;font:inherit;font-size:15px;font-weight:650;cursor:pointer}
+.all button.stop{background:#fff;color:var(--green);border:1px solid var(--line)}.all button[hidden]{display:none}.all span{color:var(--muted);font-size:14px}
+.line{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 24px 20px;margin:0 0 16px}
+.line.now{border-color:#77a647;box-shadow:0 0 0 3px #e6f3d3}
+.where{margin:0 0 10px;font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.words p{margin:0 0 10px;font-size:18px;line-height:1.55;color:#1b322a;max-width:68ch}.words p:last-child{margin-bottom:16px}
+.controls{display:flex;align-items:center;gap:14px}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--green);color:#fff;display:grid;place-items:center;cursor:pointer}
+.play svg{width:22px;height:22px;fill:currentColor}.play svg[hidden]{display:none}
+.track{flex:1;min-width:0}.seek{width:100%;accent-color:var(--green);margin:0}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:4px}
+.status{color:#4d7a24;font-weight:650}
+.reps{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);flex:none}
+.reps select{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);padding:0 8px;font:inherit;font-size:14px;min-height:40px}
+.reps select.on{border-color:#77a647;color:var(--green);font-weight:650;background:#f1f8e6}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #77a647;outline-offset:2px}
+@media(max-width:560px){.controls{flex-wrap:wrap}.track{flex-basis:calc(100% - 66px)}.reps{margin-left:66px}.words p{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="shell">
+<header><a class="brand" href="./pitch.html" aria-label="Kairos presenter room"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></span>KAIROS</a>
+<a class="back" href="./audio.html">Back to the full rehearsal</a></header>
+<div class="intro"><span class="eyebrow">Three new lines</span><h1>Practise the new lines.</h1>
+<p>Each line is from your 13 December recordings, word for word as in the script. Set how many times each plays, then play one or all three.</p></div>
+<div class="all"><button type="button" id="play-all"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 4v16l13-8z"/></svg>Play all three</button>
+<button type="button" class="stop" id="stop" hidden>Stop</button><span>0:53 once through</span></div>
+
+<article class="line" data-id="63-percent">
+ <p class="where">Slide 2 · The problem</p>
+ <div class="words"><p>Over 63% of Nigerians are living in poverty and sometimes depend on the goodwill of others to access a need and many times people really want to help.</p></div>
+ <audio preload="metadata" src="./audio-lines/01-63-percent.m4a?v=7eec8142eb5e"></audio>
+ <div class="controls">
+  <button type="button" class="play" aria-label="Play: The problem"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l13-8z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg></button>
+  <div class="track"><input class="seek" type="range" min="0" max="10.37" step="0.05" value="0" aria-label="Position in The problem">
+   <div class="meta"><span class="time">0:00 / 0:10</span><span class="status" aria-live="polite"></span></div></div>
+  <label class="reps">Repeat <span class="select"><select aria-label="Times to play The problem"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option><option value="10">10×</option><option value="loop">Loop</option></select></span></label>
+ </div>
+</article>
+<article class="line" data-id="how-kairos-works">
+ <p class="where">Slide 3 · How Kairos works</p>
+ <div class="words"><p>Kairos is that trusted middle layer.</p><p>As we will see in the demo, our AI interviewer first guides the organizer to create the cause and publish it.</p><p>Second, everyone can easily donate once they have the link and the organiser cannot touch any of this donation since the money sits in escrow with a licensed partner and can only be paid directly to verified recipients.</p><p>Third, every donor gets a receipt showing their own share of each payment.</p></div>
+ <audio preload="metadata" src="./audio-lines/02-how-kairos-works.m4a?v=219b9c1a82bf"></audio>
+ <div class="controls">
+  <button type="button" class="play" aria-label="Play: How Kairos works"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l13-8z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg></button>
+  <div class="track"><input class="seek" type="range" min="0" max="26.45" step="0.05" value="0" aria-label="Position in How Kairos works">
+   <div class="meta"><span class="time">0:00 / 0:26</span><span class="status" aria-live="polite"></span></div></div>
+  <label class="reps">Repeat <span class="select"><select aria-label="Times to play How Kairos works"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option><option value="10">10×</option><option value="loop">Loop</option></select></span></label>
+ </div>
+</article>
+<article class="line" data-id="church-communities">
+ <p class="where">Slide 7 · Where we start</p>
+ <div class="words"><p>We will also target church communities where there is already some level of trust. Each community can shape Kairos to fit its needs. In a church like TWB, the admin approves every request, and the person being helped stays anonymous to the givers.</p></div>
+ <audio preload="metadata" src="./audio-lines/03-church-communities.m4a?v=f04ca3bd43fc"></audio>
+ <div class="controls">
+  <button type="button" class="play" aria-label="Play: Where we start"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l13-8z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg></button>
+  <div class="track"><input class="seek" type="range" min="0" max="15.79" step="0.05" value="0" aria-label="Position in Where we start">
+   <div class="meta"><span class="time">0:00 / 0:16</span><span class="status" aria-live="polite"></span></div></div>
+  <label class="reps">Repeat <span class="select"><select aria-label="Times to play Where we start"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option><option value="10">10×</option><option value="loop">Loop</option></select></span></label>
+ </div>
+</article>
+</div>
+<script>
+const KEY='kairos-twb-audio-lines-reps';
+const saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})();
+const cards=[...document.querySelectorAll('.line')];
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+let chain=false;
+const stopBtn=document.getElementById('stop');
+function reps(card){const v=card.querySelector('select').value;return v==='loop'?Infinity:Number(v)}
+function setStatus(card){const n=reps(card),el=card.querySelector('.status');el.textContent=n>1&&!card.audio.paused?(n===Infinity?`Loop · play ${card.pass}`:`Repeat ${card.pass} of ${n}`):''}
+function start(card){for(const c of cards)if(c!==card){c.audio.pause();c.audio.currentTime=0;c.pass=1;c.classList.remove('now');setStatus(c)}
+ card.pass=1;card.audio.currentTime=0;card.classList.add('now');card.audio.play()}
+function stopAll(){chain=false;for(const c of cards){c.audio.pause();c.classList.remove('now');setStatus(c)}stopBtn.hidden=true}
+cards.forEach((card,i)=>{
+ const a=card.audio=card.querySelector('audio'),btn=card.querySelector('.play'),seek=card.querySelector('.seek'),time=card.querySelector('.time'),sel=card.querySelector('select');
+ card.pass=1;
+ if(saved[card.dataset.id])sel.value=saved[card.dataset.id];
+ sel.classList.toggle('on',sel.value!=='1');
+ sel.addEventListener('change',()=>{saved[card.dataset.id]=sel.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}sel.classList.toggle('on',sel.value!=='1');setStatus(card)});
+ btn.addEventListener('click',()=>{if(a.paused){if(a.currentTime>0&&a.currentTime<a.duration-.05){for(const c of cards)if(c!==card)c.audio.pause();card.classList.add('now');a.play()}else{chain=false;stopBtn.hidden=true;start(card)}}else a.pause()});
+ a.addEventListener('play',()=>{btn.querySelector('.i-play').hidden=true;btn.querySelector('.i-pause').hidden=false;btn.setAttribute('aria-label','Pause');setStatus(card)});
+ a.addEventListener('pause',()=>{btn.querySelector('.i-play').hidden=false;btn.querySelector('.i-pause').hidden=true;btn.setAttribute('aria-label','Play');setStatus(card)});
+ a.addEventListener('loadedmetadata',()=>{seek.max=a.duration;time.textContent=`0:00 / ${fmt(a.duration)}`});
+ a.addEventListener('timeupdate',()=>{seek.value=a.currentTime;time.textContent=`${fmt(a.currentTime)} / ${fmt(a.duration)}`});
+ seek.addEventListener('input',()=>{a.currentTime=Number(seek.value)});
+ a.addEventListener('ended',()=>{
+  if(card.pass<reps(card)){card.pass++;a.currentTime=0;a.play();return}
+  card.pass=1;card.classList.remove('now');setStatus(card);
+  if(chain&&cards[i+1])start(cards[i+1]);else{chain=false;stopBtn.hidden=true}
+ });
+});
+document.getElementById('play-all').addEventListener('click',()=>{chain=true;stopBtn.hidden=false;start(cards[0])});
+stopBtn.addEventListener('click',stopAll);
+</script></body></html>

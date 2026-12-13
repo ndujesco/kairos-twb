@@ -1,6 +1,6 @@
 // Offline storage is opt-in and scoped to /audio.html only.
 const REVISION = "11520078e3cf";
-const CACHE = "kairos-twb-audio-11520078e3cf-b156b6ca";
+const CACHE = "kairos-twb-audio-11520078e3cf-e9c0a531";
 const FILES = [
   "/audio.html",
   "/audio/tracks/01-intro.m4a?v=2e3fa06803e0",
