@@ -1,0 +1,76 @@
+{
+  "title": "Ugochukwu’s three new lines",
+  "date": "2026-12-13",
+  "tracks": [
+    {
+      "id": "63-percent",
+      "number": 1,
+      "slide": 2,
+      "title": "The 63% line",
+      "note": "Slide 2 · The problem",
+      "script": [
+        "Over 63% of Nigerians are living in poverty and sometimes depend on the goodwill of others to access a need and many times people really want to help."
+      ],
+      "duration": 10.369,
+      "samples": 498688,
+      "file": "tracks/01-63-percent.m4a",
+      "sha256": "7eec8142eb5ed358eae63c5928f0d5ffcdad9a4aacaaf67fbafc973c1c663c2f"
+    },
+    {
+      "id": "how-kairos-works",
+      "number": 2,
+      "slide": 3,
+      "title": "How Kairos works",
+      "note": "Slide 3 · The solution",
+      "script": [
+        "Kairos is that trusted middle layer.",
+        "As we will see in the demo, our AI interviewer first guides the organizer to create the cause and publish it.",
+        "Second, everyone can easily donate once they have the link and the organiser cannot touch any of this donation since the money sits in escrow with a licensed partner and can only be paid directly to verified recipients.",
+        "Third, every donor gets a receipt showing their own share of each payment."
+      ],
+      "duration": 26.454,
+      "samples": 1270784,
+      "file": "tracks/02-how-kairos-works.m4a",
+      "sha256": "219b9c1a82bfdded42314d8e889f9f0e35aa99a1f4e412330cde41abf941b46c"
+    },
+    {
+      "id": "church-communities",
+      "number": 3,
+      "slide": 7,
+      "title": "Church communities",
+      "note": "Slide 7 · Where we start",
+      "script": [
+        "We will also target church communities where there is already some level of trust. Each community can shape Kairos to fit its needs. In a church like TWB, the admin approves every request, and the person being helped stays anonymous to the givers."
+      ],
+      "duration": 15.788,
+      "samples": 758784,
+      "file": "tracks/03-church-communities.m4a",
+      "sha256": "f04ca3bd43fcbf94bfab8760b2974b4cbe5935408930550fa9a9c35a7757c243"
+    }
+  ],
+  "sessions": {
+    "all": {
+      "file": "all.m4a",
+      "duration": 52.672,
+      "chapters": [
+        {
+          "id": "63-percent",
+          "start": 0.0,
+          "end": 10.389333333333333
+        },
+        {
+          "id": "how-kairos-works",
+          "start": 10.389333333333333,
+          "end": 36.864
+        },
+        {
+          "id": "church-communities",
+          "start": 36.864,
+          "end": 52.672
+        }
+      ],
+      "sha256": "71343cd79810863c61d1b54a51e0228c847b38218d02da0f1d79166929ea2d2f"
+    }
+  },
+  "revision": "7f9048d6261c"
+}
